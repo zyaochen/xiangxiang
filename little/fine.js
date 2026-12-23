@@ -360,7 +360,7 @@ function owlFine() {
   const R = seeded(20261233);
   const D = "#8A6648", L = "#F0D5B2";
   let chest = "";
-  const rows = [[24, 30, 3], [42, 32, 3], [60, 30, 3], [78, 24, 2], [94, 14, 1]];
+  const rows = [[32, 30, 3], [50, 32, 3], [68, 30, 3], [86, 24, 2], [103, 14, 1]];
   for (const [y, half, n] of rows) {
     const step = (half * 2) / n;
     for (let i = 0; i < n; i++) {
@@ -368,20 +368,20 @@ function owlFine() {
       chest += `M${num(x - step / 2)},${y} q${num(step / 2)},13 ${num(step)},0`;
     }
   }
-  const wing = (m) => `<g transform="scale(${m},1)"><path d="M50,14 Q86,18 104,48 Q104,64 94,62 Q98,80 84,78 Q76,92 66,84 Q60,96 50,88 Q44,60 50,14Z" fill="url(#xg-owl)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/><path d="M58,34 Q80,40 94,54 M56,52 Q74,58 86,68 M54,70 Q66,76 74,80" stroke="#9A7450" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".5"/></g>`;
-  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-14" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-18.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="-7.6" r="1.6" fill="#fff" opacity=".85"/><path d="M${x - 12.5},-19 Q${x},-30 ${x + 12.5},-18" stroke="#6B4A30" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  const eyeShut = (x) => `<path d="M${x - 12.5},-13 q12.5,10.5 25,0" stroke="#6B4A30" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  const foot = (m) => `<g transform="translate(${m * 28},16)"><path d="M-9,72 Q-17,78 -13,88 Q-9,94 -4,89 Q0,98 5,92 Q10,98 14,90 Q20,94 22,86 Q23,76 9,72Z" fill="#F0A143" stroke="#C97A25" stroke-width="2" stroke-linejoin="round"/></g>`;
+  const wing = (m) => `<g transform="scale(${m},1.15) translate(0,10)"><path d="M50,14 Q86,18 104,48 Q104,64 94,62 Q98,80 84,78 Q76,92 66,84 Q60,96 50,88 Q44,60 50,14Z" fill="url(#xg-owl)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/><path d="M58,34 Q80,40 94,54 M56,52 Q74,58 86,68 M54,70 Q66,76 74,80" stroke="#9A7450" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".5"/></g>`;
+  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-18" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-22.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="-11.6" r="1.6" fill="#fff" opacity=".85"/><path d="M${x - 12.5},-23 Q${x},-34 ${x + 12.5},-22" stroke="#6B4A30" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const eyeShut = (x) => `<path d="M${x - 12.5},-17 q12.5,10.5 25,0" stroke="#6B4A30" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const foot = (m) => `<g transform="translate(${m * 24},30)"><path d="M-9,72 Q-17,78 -13,88 Q-9,94 -4,89 Q0,98 5,92 Q10,98 14,90 Q20,94 22,86 Q23,76 9,72Z" fill="#F0A143" stroke="#C97A25" stroke-width="2" stroke-linejoin="round"/></g>`;
   return `${wing(-1)}${wing(1)}${foot(-1)}${foot(1)}
-  <path d="M-40,-40 L-46,-68 Q-32,-62 -22,-50Z M40,-40 L46,-68 Q32,-62 22,-50Z" fill="url(#xg-owl)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>
-  <ellipse cy="26" rx="60" ry="62" fill="url(#xg-owl)" stroke="${D}" stroke-width="2"/>
-  <ellipse cy="54" rx="44" ry="40" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="1.8"/>
+  <path d="M-40,-44 L-46,-72 Q-32,-66 -22,-54Z M40,-44 L46,-72 Q32,-66 22,-54Z" fill="url(#xg-owl)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cy="36" rx="60" ry="78" fill="url(#xg-owl)" stroke="${D}" stroke-width="2"/>
+  <ellipse cy="64" rx="44" ry="46" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="1.8"/>
   <path d="${chest}" fill="none" stroke="#B08A62" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
-  <ellipse cx="-28" cy="-12" rx="28" ry="29" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="5"/><ellipse cx="28" cy="-12" rx="28" ry="29" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="5"/>
+  <ellipse cx="-28" cy="-16" rx="28" ry="29" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="5"/><ellipse cx="28" cy="-16" rx="28" ry="29" fill="url(#xg-owlbelly)" stroke="#CBA87F" stroke-width="5"/>
   <g class="eyes-open">${eyeOpen(-28)}${eyeOpen(28)}</g><g class="eyes-shut">${eyeShut(-28)}${eyeShut(28)}</g>
   <circle cx="-56" cy="16" r="11" fill="url(#xg-blush)"/><circle cx="56" cy="16" r="11" fill="url(#xg-blush)"/>
-  <path d="M0,2 L10,12 L0,22 L-10,12Z" fill="#F0A143" stroke="#C97A25" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M0,22 v3 M-9,30 q9,7 18,0" stroke="#8A6648" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  <path d="M0,-4 L10,6 L0,16 L-10,6Z" fill="#F0A143" stroke="#C97A25" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0,16 v3 M-9,24 q9,7 18,0" stroke="#8A6648" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 }
 
 // Duck: pale yellow fluffy down, flat orange bill, little tuft on top. Down is
