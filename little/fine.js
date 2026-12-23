@@ -93,6 +93,11 @@ function buildSharedDefs() {
   linear("xg-hillnight1", "#5E8078", "#476761");
   linear("xg-hillnight2", "#4C6E66", "#395650");
   radial("xg-skyhaze", [[0, "#7E8EC0", 0.42], [0.7, "#7E8EC0", 0.2], [1, "#7E8EC0", 0]], 0.5, 0.5, 0.5);
+  radial("xg-leaf", [[0, "#B5D88F"], [0.6, "#8FBB78"], [1, "#6F9E60"]], 0.38, 0.28, 0.85);
+  linear("xg-bark", "#BE9268", "#93694A");
+  linear("xg-card", "#E6BA84", "#C99560");
+  linear("xg-cardflap", "#F2D1A0", "#DDB07A");
+  radial("xg-apple", [[0, "#F28C7C"], [1, "#D9605A"]], 0.38, 0.32, 0.8);
   return defs.join("");
 }
 // Skin outline for the two people, same warm tan as their cheek shadow.
@@ -325,6 +330,53 @@ function treeBranchFine() {
     <path d="M-10,492 Q240,444 520,468 T810,454" stroke="#8A7160" stroke-width="4" fill="none" opacity=".7"/>
     <g fill="#5E8F7E" stroke="#47705F" stroke-width="2"><ellipse cx="86" cy="440" rx="48" ry="21"/><ellipse cx="690" cy="430" rx="52" ry="21"/><ellipse cx="744" cy="478" rx="42" ry="18"/><ellipse cx="150" cy="486" rx="34" ry="15"/></g>
     <path d="M52,440 q34,-10 68,0 M658,430 q32,-10 64,0 M712,478 q30,-8 62,0" stroke="#7FB29F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+}
+
+// -- Props -----------------------------------------------------------------------
+// The big apple tree peekaboo page 2 hides the bear behind. The whole tree is the
+// sliding lid, so it must cover the bear completely until tapped: trunk at least
+// x 336..464 down to y 500, canopy over the face above y 360. Seed fixes leaf placement.
+function treeFine() {
+  const R = seeded(20261238);
+  let leaves = "";
+  for (let i = 0; i < 34; i++) {
+    const a = R() * 6.283, d = Math.sqrt(R());
+    const x = 400 + Math.cos(a) * d * 150, y = 200 + Math.sin(a) * d * 120;
+    if (y > 150 && Math.abs(x - 400) < 80) continue;
+    leaves += `M${num(x)},${num(y)}q6,-10 14,-8 M${num(x + 6)},${num(y - 12)}q7,-8 15,-4`;
+  }
+  const apple = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><circle r="15" fill="url(#xg-apple)" stroke="#B4544A" stroke-width="2"/><path d="M0,-14 q3,-8 9,-10" stroke="#7A563D" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-5" cy="-5" rx="4.5" ry="3" fill="#fff" opacity=".55" transform="rotate(-30 -5 -5)"/></g>`;
+  return `<g><ellipse cx="400" cy="500" rx="150" ry="20" fill="#6B8F55" opacity=".35"/>
+    <path d="M300,498 Q326,486 324,446 L318,330 Q318,290 350,272 H450 Q482,290 482,330 L476,446 Q474,486 500,498 Q400,512 300,498Z" fill="url(#xg-bark)" stroke="#7A563D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M338,282 L332,424 M368,276 q-4,66 0,136 M400,274 v140 M432,276 q4,66 0,136 M462,282 L468,424" stroke="#7A563D" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="398" cy="390" rx="11" ry="15" fill="#7A563D" opacity=".35"/><ellipse cx="398" cy="390" rx="5.5" ry="8" fill="#6A4832" opacity=".55"/>
+    <circle cx="400" cy="196" r="118" fill="url(#xg-leaf)" stroke="#5F8F52" stroke-width="3"/>
+    <circle cx="302" cy="246" r="82" fill="url(#xg-leaf)" stroke="#5F8F52" stroke-width="3"/><circle cx="498" cy="246" r="82" fill="url(#xg-leaf)" stroke="#5F8F52" stroke-width="3"/>
+    <ellipse cx="400" cy="300" rx="86" ry="70" fill="url(#xg-leaf)" stroke="#5F8F52" stroke-width="3"/>
+    <circle cx="400" cy="196" r="112" fill="url(#xg-leaf)"/><circle cx="302" cy="246" r="78" fill="url(#xg-leaf)"/><circle cx="498" cy="246" r="78" fill="url(#xg-leaf)"/><ellipse cx="400" cy="300" rx="82" ry="66" fill="url(#xg-leaf)"/>
+    <path d="${leaves}" stroke="#8FBE78" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".65"/>
+    <path d="M312,150 Q344,110 392,102" stroke="#C4E0A2" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+    ${apple(330, 186, 1)}${apple(454, 156, 1.05)}${apple(478, 258, 1)}${apple(350, 300, 0.95)}${apple(430, 268, 0.9)}${apple(408, 340, 0.9)}</g>`;
+}
+
+// Cardboard box peekaboo page 3 pops the cat out of. Drawn in front of the cat, so
+// the cat sits behind it until the riser lifts. Keeps the old footprint (245..555).
+function boxFine() {
+  const R = seeded(20261239);
+  let corrug = "";
+  for (let i = 0; i < 9; i++) corrug += `M${258 + i * 33},236 v6`;
+  return `<g><ellipse cx="400" cy="486" rx="190" ry="22" fill="#B9895A" opacity=".32"/>
+    <path d="M240,240 L196,198 H376 L400,240Z" fill="url(#xg-cardflap)" stroke="#A97A4D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M560,240 L604,198 H424 L400,240Z" fill="url(#xg-cardflap)" stroke="#A97A4D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M252,232 H548 V240 H252Z" fill="#B98550"/>
+    <rect x="240" y="236" width="320" height="244" rx="10" fill="url(#xg-card)" stroke="#A97A4D" stroke-width="3"/>
+    <path d="${corrug}" stroke="#B9895A" stroke-width="2" opacity=".7"/>
+    <path d="M262,252 Q274,300 268,360 Q262,430 272,470" stroke="#C99560" stroke-width="2" fill="none" opacity=".5"/>
+    <rect x="378" y="240" width="44" height="236" fill="#F3D9B2" stroke="#D9B78C" stroke-width="2"/>
+    <path d="M382,248 v220" stroke="#E4C49B" stroke-width="2" opacity=".8"/>
+    <path d="M244,470 Q400,482 556,470" stroke="#A97A4D" stroke-width="2" fill="none" opacity=".4"/>
+    ${heart(318, 382, 1.55, "#C4875B")}${heart(318, 382, 0.75, "#E4B58A")}
+    ${heart(494, 330, 0.8, "#D9A873")}</g>`;
 }
 
 // -- Bunny ---------------------------------------------------------------------

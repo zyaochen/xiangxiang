@@ -85,17 +85,17 @@ const BOOKS = [
       {
         text: ["小兔说：“来找我呀！”", "一、二、三！"],
         tip: "用手捂住眼睛，一起慢慢数一、二、三。",
-        art: meadow + tap("小兔", "来找我呀！", animal("bunny", 400, 280, 1.35)),
+        art: meadowFine() + tap("小兔", "来找我呀！", at(400, 280, 1.35, bunnyFine())),
       },
       {
         text: ["在大树后面吗？", "不是，是小熊！"],
         tip: "先只读第一句，等孩子点开大树，再读第二句。",
-        art: meadow + peek("大树", "是我呀！", animal("bear", 400, 300, 1.1), `<rect x="355" y="270" width="90" height="215" rx="24" fill="#A9795A"/><g fill="#7FB07A"><circle cx="400" cy="170" r="115"/><circle cx="300" cy="235" r="85"/><circle cx="500" cy="235" r="85"/><circle cx="400" cy="265" r="95"/></g><g fill="#E9736A"><circle cx="330" cy="190" r="14"/><circle cx="455" cy="150" r="14"/><circle cx="480" cy="250" r="14"/></g>`),
+        art: meadowFine() + peek("大树", "是我呀！", at(400, 300, 1.1, bearFine()), treeFine()),
       },
       {
         text: ["在纸箱里面吗？", "不是，是小猫！"],
         tip: "“里面”“后面”边说边用手比一比，比讲解更好懂。",
-        art: dayRoom + rise("纸箱", "喵！", animal("cat", 400, 320, 0.92), `<rect x="245" y="235" width="310" height="240" rx="16" fill="#D9A873"/><path d="M245,250 L205,205 H375 L400,250Z M555,250 L595,205 H425 L400,250Z" fill="#E8BE8D"/><rect x="380" y="250" width="40" height="225" fill="#F3D8B2"/>${heart(310, 380, 1.5, "#C4875B")}`),
+        art: dayRoomFine() + rise("纸箱", "喵！", at(400, 320, 0.92, catFine()), boxFine()),
       },
       {
         text: ["在荷叶下面吗？", "不是，是小青蛙！"],
