@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>想想的小小绘本</title>
+  <meta name="description" content="给两岁半的想想：三本短短的亲子绘本，每页一两句话，点一点会有回应。">
+  <meta name="theme-color" content="#FBF3E6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="shelf">
+    <a href="../">‹ 回到六馆书架</a>
+    <h1>想想的小小绘本</h1>
+    <p class="lead">坐到怀里来，选一本。大人慢慢读，想想来点图。</p>
+    <div id="books"></div>
+    <section class="grown">
+      <h2>给大人</h2>
+      <p>一次一本就够，读几页停下也可以。孩子想反复读同一本，就反复读。画面不会自动翻页，也没有分数；每页下面的“给大人”是可选的小互动。</p>
+      <p>动物声音的作者与许可见 <a href="CREDITS.md">声音来源</a>。</p>
+    </section>
+  </main>
+
+  <main id="reader" hidden>
+    <div class="bar">
+      <button id="home" type="button" aria-label="回到书架">⌂</button>
+      <div id="dots" role="img"></div>
+      <button id="mute" type="button">🔈</button>
+    </div>
+    <div class="stage">
+      <div id="scene"></div>
+      <div id="say" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button id="prev" type="button" aria-label="上一页">‹</button>
+      <div id="words"></div>
+      <button id="next" type="button" aria-label="下一页">›</button>
+    </div>
+    <details class="tip"><summary>给大人</summary><span id="tip-text"></span></details>
+  </main>
+
+  <script src="art.js"></script>
+  <script src="books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
