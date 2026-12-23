@@ -31,7 +31,7 @@ const BOOKS = [
       {
         text: ["天黑黑，星星亮。", "月亮出来啦。"],
         tip: "把灯调暗，声音放轻。问“月亮在哪里？”，等孩子自己指。",
-        art: nightSky() + tap("月亮", "晚上好", moon(560, 190, 1.25)) + animal("bunny", 210, 330, 0.85),
+        art: nightSkyFine() + tap("月亮", "晚上好", moonFine(560, 190, 1.25)) + at(210, 330, 0.85, bunnyFine()),
       },
       {
         text: ["小猫困了。", "盖被被，晚安，小猫。"],
@@ -41,17 +41,23 @@ const BOOKS = [
       {
         text: ["小熊困了。", "盖被被，晚安，小熊。"],
         tip: "句子和上一页一样。停在“晚安”后面，让孩子接“小熊”。",
-        art: nightRoom + sleepy("小熊", "呼……", "bear", "#8FB9A8"),
+        art: nightRoomFine() + bed() + tap("小熊", "呼……", at(400, 288, 1.12, bearFine()) + quilt(222, 372, 356, [
+          { x: 354, fill: "url(#xg-bearfur)", stroke: "#AD7E4E" },
+          { x: 446, fill: "url(#xg-bearfur)", stroke: "#AD7E4E" },
+        ]), { mode: "sleep" }),
       },
       {
         text: ["小青蛙困了。", "盖被被，晚安，小青蛙。"],
         tip: "打一个大大的哈欠，看看孩子会不会跟着打。",
-        art: nightRoom + sleepy("小青蛙", "呱……", "frog", "#F3C46F", "chinese-edible-frog"),
+        art: nightRoomFine() + bed() + tap("小青蛙", "呱……", at(400, 288, 1.12, frogFine()) + quilt(222, 372, 356, [
+          { x: 354, fill: "url(#xg-frogskin)", stroke: "#6E9E58", toes: false },
+          { x: 446, fill: "url(#xg-frogskin)", stroke: "#6E9E58", toes: false },
+        ]), { mode: "sleep", sound: "chinese-edible-frog" }),
       },
       {
         text: ["猫头鹰不困。", "他在树上，陪着大家。"],
         tip: "怕黑的孩子可以多停一会儿：“有人陪着我们呢。”",
-        art: nightSky("#4F6B66") + `<path d="M0,470 Q300,430 800,455 v40 Q400,470 0,505Z" fill="#7A5A48"/><g fill="#6F9A80"><ellipse cx="90" cy="440" rx="44" ry="20"/><ellipse cx="690" cy="430" rx="48" ry="20"/><ellipse cx="740" cy="480" rx="40" ry="17"/></g>` + tap("猫头鹰", "呜——呜——", animal("owl", 400, 255, 1.35), { sound: "owl" }),
+        art: nightSkyFine() + treeBranchFine() + tap("猫头鹰", "呜——呜——", at(400, 306, 1.35, owlFine()), { sound: "owl" }),
       },
       {
         text: ["想想也困了。", "亲亲左边，亲亲右边。"],

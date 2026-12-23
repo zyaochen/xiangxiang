@@ -318,6 +318,15 @@ function moonFine(x, y, s) {
     <path d="M-13,22 Q0,35 13,22" stroke="#8A6234" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`;
 }
 
+// Branch the owl sits on in goodnight page 5: one thick limb with a smaller
+// twig, leaves that read as dark teal in the night palette.
+function treeBranchFine() {
+  return `<path d="M-10,486 Q240,438 520,462 T810,448 V520 Q500,500 240,504 T-10,530Z" fill="#6B5346" stroke="#4E3C33" stroke-width="3"/>
+    <path d="M-10,492 Q240,444 520,468 T810,454" stroke="#8A7160" stroke-width="4" fill="none" opacity=".7"/>
+    <g fill="#5E8F7E" stroke="#47705F" stroke-width="2"><ellipse cx="86" cy="440" rx="48" ry="21"/><ellipse cx="690" cy="430" rx="52" ry="21"/><ellipse cx="744" cy="478" rx="42" ry="18"/><ellipse cx="150" cy="486" rx="34" ry="15"/></g>
+    <path d="M52,440 q34,-10 68,0 M658,430 q32,-10 64,0 M712,478 q30,-8 62,0" stroke="#7FB29F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+}
+
 // -- Bunny ---------------------------------------------------------------------
 // Milk-white short fur; separated from pale backgrounds by warm-grey shading
 // and outline, per the style notes. (0,0) is the middle of the face, same as
