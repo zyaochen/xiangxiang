@@ -128,27 +128,27 @@ const BOOKS = [
       {
         text: ["早上好！", "想想说：“我自己来！”"],
         tip: "一起举起小手，大声说一遍“我自己来！”",
-        art: dayRoom + tap("想想", "我自己来！", girl(400, 265, 1.4)),
+        art: dayRoomFine() + tap("想想", "我自己来！", at(400, 265, 1.4, girlFine())),
       },
       {
         text: ["穿袜子。", "一只，两只。"],
         tip: "点一只，数一只。穿反了也没关系，先夸“你穿上了”。",
-        art: dayRoom + tap("左脚", "一只！", foot(240, "#E9736A")) + tap("右脚", "两只！", foot(450, "#7DB4C9")),
+        art: dayRoomFine() + tap("左脚", "一只！", footFine(240, "#E9736A")) + tap("右脚", "两只！", footFine(450, "#7DB4C9")),
       },
       {
         text: ["洗小手。", "搓搓搓，泡泡飞！"],
         tip: "把泡泡一个个点破，再真的搓一搓手心和手背。",
-        art: `<rect width="800" height="560" fill="#DDF1F1"/><rect y="420" width="800" height="140" fill="#BFDFDF"/>` + girl(400, 215, 1.2) + `<rect x="130" y="470" width="540" height="90" rx="20" fill="#A9CFCF"/><g fill="#FFE1CB" stroke="#EDB99B" stroke-width="4"><ellipse cx="372" cy="338" rx="38" ry="24" transform="rotate(28 372 338)"/><ellipse cx="428" cy="338" rx="38" ry="24" transform="rotate(-28 428 338)"/></g><path d="M225,385 H575 Q565,500 470,505 H330 Q235,500 225,385Z" fill="#fff" stroke="#C9DEDE" stroke-width="6"/><g fill="#fff" opacity=".95"><circle cx="320" cy="382" r="30"/><circle cx="370" cy="370" r="36"/><circle cx="430" cy="372" r="34"/><circle cx="482" cy="384" r="28"/></g>` + bubble(130, 190, 46) + bubble(210, 90, 32) + bubble(640, 150, 52) + bubble(700, 300, 34) + bubble(110, 340, 30),
+        art: washRoomFine() + basinBackFine() + `<g transform="translate(400,215) scale(1.2)">${girlFine()}${washHandsFine()}</g>` + basinFrontFine() + sudsFine() + bubble(130, 190, 46) + bubble(210, 90, 32) + bubble(640, 150, 52) + bubble(700, 300, 34) + bubble(110, 340, 30),
       },
       {
         text: ["吃饭饭，啊——呜！", "洒了一点点，没关系。"],
         tip: "洒了就递一块布：“我们一起擦擦。”",
-        art: dayRoom + girl(400, 215, 1.2) + `<rect x="90" y="395" width="620" height="165" rx="26" fill="#D9A873"/><rect x="90" y="395" width="620" height="24" rx="12" fill="#E8BE8D"/>` + tap("小碗", "啊——呜！", `<ellipse cx="400" cy="372" rx="92" ry="30" fill="#FFF8EA"/><g fill="#F0A143"><circle cx="365" cy="360" r="11"/><circle cx="430" cy="356" r="11"/></g><g fill="#93C47A"><circle cx="398" cy="352" r="10"/><circle cx="455" cy="368" r="9"/></g><path d="M300,372 H500 Q490,448 435,450 H365 Q310,448 300,372Z" fill="#7DB4C9"/>${heart(400, 412, 1.1, "#fff")}`) + `<g fill="#F0A143"><circle cx="560" cy="440" r="9"/><circle cx="592" cy="455" r="8"/></g><circle cx="230" cy="448" r="9" fill="#93C47A"/>`,
+        art: dayRoomFine() + at(400, 215, 1.2, girlFine()) + tableFine() + tap("小碗", "啊——呜！", bowlFine()) + spillsFine(),
       },
       {
         text: ["哗啦！积木倒了。", "想想有点想哭。"],
         tip: "不急着说“不哭”。先替孩子说出来：“倒了，好难过呀。”",
-        art: dayRoom + tap("想想", "呜……", girl(300, 270, 1.25, "sad")) + tap("积木", "哗啦！", block(500, 405, "#F3C46F") + `<g transform="rotate(20 645 445)">${block(604, 400, "#8FB9A8")}</g><g transform="rotate(-14 705 470)">${block(690, 412, "#F28C82")}</g>`),
+        art: dayRoomFine() + tap("想想", "呜……", at(300, 270, 1.25, girlFine("sad"))) + tap("积木", "哗啦！", blockFine(500, 405, "#F3C46F", "#D19A3E", "#FFE9B8") + `<g transform="rotate(20 645 445)">${blockFine(604, 400, "#8FB9A8", "#5E8A78", "#D4ECE2")}</g><g transform="rotate(-14 705 470)">${blockFine(690, 412, "#F28C82", "#C45E56", "#FFD7D0")}</g>`),
       },
       {
         text: ["妈妈说：“我在这儿。”", "抱一抱，抱一抱。"],
@@ -158,12 +158,12 @@ const BOOKS = [
       {
         text: ["再来一次。", "一块，两块，三块！"],
         tip: "从下往上点，一块数一声。家里有积木就拿来搭一搭。",
-        art: dayRoom + girl(245, 280, 1.2) + tap("第一块积木", "一块！", block(500, 405, "#F3C46F")) + tap("第二块积木", "两块！", block(500, 325, "#8FB9A8")) + tap("第三块积木", "三块！", block(500, 245, "#F28C82")),
+        art: dayRoomFine() + at(245, 280, 1.2, girlFine()) + tap("第一块积木", "一块！", blockFine(500, 405, "#F3C46F", "#D19A3E", "#FFE9B8")) + tap("第二块积木", "两块！", blockFine(500, 325, "#8FB9A8", "#5E8A78", "#D4ECE2")) + tap("第三块积木", "三块！", blockFine(500, 245, "#F28C82", "#C45E56", "#FFD7D0")),
       },
       {
         text: ["会说“我自己来！”", "也会说“帮帮我”。"],
         tip: "两句都值得夸。今天想想自己做了哪件小事？",
-        art: dayRoom + tap("想想和妈妈", "真好！", girl(300, 290, 1.25) + mum(520, 260, 1.3) + `<g class="reward">${heart(408, 170, 1.5)}${heart(255, 130, 0.9)}${heart(510, 125, 0.9)}</g>`),
+        art: dayRoomFine() + tap("想想和妈妈", "真好！", at(300, 290, 1.25, girlFine()) + at(520, 260, 1.3, mumFine()) + `<g class="reward">${heart(408, 170, 1.5)}${heart(255, 130, 0.9)}${heart(510, 125, 0.9)}</g>`),
       },
     ],
   },

@@ -103,6 +103,15 @@ function buildSharedDefs() {
   radial("xg-lotus", [[0, "#B4DE9C"], [0.6, "#8DBE7C"], [1, "#6A9E68"]], 0.36, 0.24, 0.9);
   radial("xg-bush", [[0, "#B5DB9A"], [0.6, "#8EBC7E"], [1, "#6E9E66"]], 0.36, 0.26, 0.9);
   linear("xg-throw", "#FBB6AD", "#E98C86");
+  linear("xg-oak", "#F1D3A8", "#DBB07F");
+  linear("xg-oaklight", "#FAE6C6", "#EDCDA2");
+  linear("xg-washwall", "#EAF6F6", "#D2ECED");
+  linear("xg-washfloor", "#CFE8E8", "#B8DADA");
+  linear("xg-counter", "#CDE6E1", "#A9D1CB");
+  linear("xg-bowl", "#AFD8E1", "#73AEC0");
+  radial("xg-soap", [[0, "#FFFFFF", 0.95], [0.7, "#F1FAFD", 0.55], [1, "#BFE3F2", 0.45]], 0.4, 0.35, 0.75);
+  defs.push(`<linearGradient id="xg-gloss" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#5A3A2A" stop-opacity=".2"/></linearGradient>`);
+  linear("xg-ceramic", "#FFFFFF", "#D5E9E8");
   return defs.join("");
 }
 // Skin outline for the two people, same warm tan as their cheek shadow.
@@ -441,6 +450,131 @@ function throwFine() {
     ${dots}<path d="${stripes}" stroke="#D1716A" stroke-width="9" stroke-linecap="round" opacity=".55"/>
     <path d="M190,222 Q335,204 480,222" stroke="#FFE1D8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
     <path d="M240,330 Q262,356 244,392 M300,440 Q330,452 360,442 M420,360 Q446,382 428,420" stroke="#D1716A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/></g>`;
+}
+
+// -- Washroom props ----------------------------------------------------------
+// Mint-tiled washroom for myself page 3. Calm and pale so the suds stand out.
+function washRoomFine() {
+  let tiles = "";
+  for (let i = 1; i < 8; i++) tiles += `M${i * 100},0 V412`;
+  for (let i = 1; i < 4; i++) tiles += `M0,${i * 103} H800`;
+  return `<rect width="800" height="560" fill="url(#xg-washwall)"/><path d="${tiles}" stroke="#BFE0E2" stroke-width="2" opacity=".5"/>
+    <rect y="412" width="800" height="148" fill="url(#xg-washfloor)"/><path d="M0,412 H800" stroke="#EAF7F6" stroke-width="3" opacity=".85"/>
+    <path d="M58,128 H182" stroke="#D3AE86" stroke-width="8" stroke-linecap="round"/>
+    <path d="M84,134 H158 V248 Q121,260 84,248Z" fill="#F9CFC7" stroke="#D99C93" stroke-width="2.6" stroke-linejoin="round"/><path d="M96,134 V252 M121,134 V257 M146,134 V252" stroke="#FDEBE6" stroke-width="4" opacity=".8"/>
+    <path d="M620,444 q-10,-26 8,-40 q18,14 8,40Z" fill="#9FC9B4" stroke="#6F9E88" stroke-width="2"/><rect x="612" y="442" width="32" height="46" rx="9" fill="#F6D7B8" stroke="#D3A985" stroke-width="2.4"/><rect x="618" y="452" width="20" height="14" rx="4" fill="#FFF6EA" opacity=".85"/>
+    <rect x="66" y="486" width="668" height="74" fill="url(#xg-counter)" stroke="#8FBDB5" stroke-width="3"/><rect x="66" y="486" width="668" height="15" rx="7" fill="#E4F4F1" opacity=".9"/>
+    <path d="M120,520 H680 M120,540 H680" stroke="#8FBDB5" stroke-width="2" opacity=".35"/>`;
+}
+
+// Ceramic wash basin for myself page 3. Call it twice: basinBackFine() goes behind
+// the girl (rim back + water), basinFrontFine() goes in front of her, so the front
+// arc of the rim hides the lower half of her hands. Rim spans x 210..590, y 265..325;
+// the base rests on the counter at y 486.
+function basinBackFine() {
+  return `<g><ellipse cx="400" cy="490" rx="180" ry="16" fill="#6E9C98" opacity=".3"/>
+    <ellipse cx="400" cy="295" rx="190" ry="30" fill="#F7FDFC" stroke="#9FC9C7" stroke-width="3"/>
+    <ellipse cx="400" cy="298" rx="164" ry="22" fill="url(#xg-water)" stroke="#A9D4D6" stroke-width="2"/>
+    <path d="M300,290 q34,-8 68,0 M436,295 q34,-8 68,0" stroke="#EAF8F8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+}
+function basinFrontFine() {
+  return `<g><path d="M210,295 A190,30 0 0 0 590,295 L586,372 Q590,462 466,488 H334 Q210,462 214,372 Z" fill="url(#xg-ceramic)" stroke="#9FC9C7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M210,295 A190,30 0 0 0 590,295" stroke="#FFFFFF" stroke-width="5" fill="none" opacity=".85"/>
+    <path d="M236,346 Q244,432 302,468" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M264,398 Q300,420 344,434" stroke="#BFDCDC" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+}
+
+// Soap suds floating in the basin's water either side of her hands.
+function sudsFine() {
+  return `<g fill="url(#xg-soap)" stroke="#B7DDEE" stroke-width="1.6"><circle cx="288" cy="305" r="14"/><circle cx="512" cy="305" r="14"/><circle cx="322" cy="314" r="10"/><circle cx="478" cy="314" r="10"/><circle cx="350" cy="320" r="11"/><circle cx="450" cy="320" r="11"/></g>`;
+}
+
+// Arms brought forward for myself page 3, in the girl's local coordinates (drawn
+// right after girlFine() under the same at()). The sleeves cover her hanging arms
+// and the cupped hands sit just above the basin rim, which hides their lower half.
+function washHandsFine() {
+  const P = "#DB8580";
+  const arm = (m) => {
+    const d = `M${m * 26},62 Q${m * 58},62 ${m * 62},92 Q${m * 62},110 ${m * 42},110 Q${m * 30},106 ${m * 22},94`;
+    return `<path d="${d}" fill="none" stroke="${P}" stroke-width="27" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#xg-pyjama)" stroke-width="22" stroke-linecap="round"/><path d="M${m * 53},105 Q${m * 45},111 ${m * 33},106" stroke="#FFF1E4" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  };
+  const hand = (m) => `<g transform="rotate(${m * -26} ${m * 17} 88)"><ellipse cx="${m * 17}" cy="88" rx="16" ry="19" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="2.4"/><ellipse cx="${m * 30}" cy="83" rx="5" ry="7.5" transform="rotate(${m * 48} ${m * 30} 83)" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="2.2"/></g>`;
+  return `${arm(-1)}${arm(1)}${hand(-1)}${hand(1)}<path d="M-11,86 Q0,92 11,86 M-10,93 Q0,99 10,93" stroke="${SKIN_LINE}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+}
+
+// Soft sock over the foot for myself page 2. Leg + bare foot stay in the
+// un-touched picture; the sock lives in <g class="reward"> so the tap pulls it on.
+// No sole, no heel: the knit just hugs the foot, with a ribbed cuff at the ankle.
+//   x   anchor x of the leg (same as the old foot())
+//   c   sock colour; dark / light come from a fixed pair per colour
+function footFine(x, c) {
+  const pair = { "#E9736A": ["#C25850", "#FFE1DC"], "#7DB4C9": ["#5B93AA", "#DCEFF5"] }[c] || ["#8A6A5A", "#FFF1E4"];
+  const P = "#DB8580";
+  let ribs = "";
+  for (let i = 0; i < 8; i++) ribs += `M${4 + i * 12},296 v30`;
+  let knit = "";
+  for (let i = 0; i < 3; i++) knit += `M${-2 + i * 6},352 q4,52 2,104`; // soft wales down the side
+  return `<g transform="translate(${x},0)">
+    <path d="M-6,0 H92 Q96,96 92,192 Q42,206 -6,192Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-6,190 Q42,204 92,190" stroke="#FFF1E4" stroke-width="5" fill="none" opacity=".85"/>
+    <g fill="#FFF4D2"><circle cx="18" cy="58" r="7"/><circle cx="66" cy="112" r="7"/><circle cx="22" cy="156" r="7"/></g>
+    <path d="M-4,204 H90 V340 Q92,424 62,452 Q50,466 28,466 H14 Q-4,464 -4,442Z" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="2.4" stroke-linejoin="round"/>
+    <g fill="none" stroke="${SKIN_LINE}" stroke-width="2.4" stroke-linecap="round"><path d="M96,438 q-8,-6 -16,-1"/><path d="M96,452 q-7,-6 -15,-1"/></g>
+    <g class="reward"><ellipse cx="44" cy="472" rx="66" ry="9" fill="${pair[0]}" opacity=".25"/>
+      <path d="M-12,298 H98 Q102,360 98,414 Q94,454 58,470 Q36,478 16,474 Q-12,468 -12,440Z" fill="${c}" stroke="${pair[0]}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="${knit}" stroke="${pair[1]}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".45"/>
+      <path d="M78,360 Q88,404 74,444" stroke="${pair[1]}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+      <path d="M10,300 H76 Q84,452 44,464 Q12,458 10,436Z" fill="#FFFFFF" opacity=".16"/>
+      <rect x="-16" y="278" width="118" height="38" rx="16" fill="${pair[1]}" stroke="${pair[0]}" stroke-width="2.4"/>
+      <path d="${ribs}" stroke="${pair[0]}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M-8,286 Q44,280 94,286" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/></g></g>`;
+}
+
+// Low kids' table for myself page 4: oak top with a front apron, the tabletop
+// surface runs y 400..462 so a bowl can stand on it with a soft shadow.
+function tableFine() {
+  const R = seeded(20261243);
+  let grain = "";
+  for (let i = 0; i < 6; i++) grain += `M96,${num(474 + i * 14)} q160,${num(R() * 6 - 3)} 320,0 t290,0`;
+  let topgrain = "";
+  for (let i = 0; i < 3; i++) topgrain += `M110,${412 + i * 16} q150,${num(R() * 4 - 2)} 300,0 t290,0`;
+  return `<g><ellipse cx="400" cy="546" rx="350" ry="16" fill="#8B6A48" opacity=".25"/>
+    <path d="M78,404 Q78,392 92,392 H708 Q722,392 722,404 V462 H78Z" fill="url(#xg-oaklight)" stroke="#C49A66" stroke-width="3"/>
+    <path d="${topgrain}" stroke="#C49A66" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+    <path d="M84,398 H716" stroke="#FFF3DC" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M78,462 H722 V544 Q722,556 708,556 H92 Q78,556 78,544Z" fill="url(#xg-oak)" stroke="#B98A58" stroke-width="3"/>
+    <path d="${grain}" stroke="#B98A58" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"/>
+    <path d="M96,470 H704" stroke="#F7E2BF" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>`;
+}
+
+// Blue bowl of rice and veggies for myself page 4. Anchored so the base sits at
+// y 462 on the tabletop, with a soft shadow right under it.
+function bowlFine() {
+  return `<g><ellipse cx="400" cy="446" rx="70" ry="11" fill="#8B5D39" opacity=".28"/>
+    <path d="M302,378 H498 Q490,432 434,446 H366 Q310,432 302,378Z" fill="url(#xg-bowl)" stroke="#5E97A8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M326,398 Q330,424 358,436" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="400" cy="378" rx="98" ry="26" fill="url(#xg-bowl)" stroke="#5E97A8" stroke-width="3"/>
+    <ellipse cx="400" cy="381" rx="86" ry="19" fill="#FFF8EA" stroke="#E4D3BD" stroke-width="2"/>
+    <g fill="#F0A143"><circle cx="362" cy="376" r="10"/><circle cx="428" cy="372" r="10"/><circle cx="402" cy="386" r="9"/></g>
+    <g fill="#93C47A"><circle cx="396" cy="367" r="9"/><circle cx="452" cy="382" r="8"/><circle cx="336" cy="384" r="8"/></g>
+    ${heart(400, 418, 1.05, "#FFFFFF")}</g>`;
+}
+
+// Spilled bits on the tabletop (myself page 4), a few grains and peas.
+function spillsFine() {
+  return `<g><ellipse cx="560" cy="440" rx="9" ry="7" fill="#F0A143" stroke="#D3832C" stroke-width="1.6"/><ellipse cx="592" cy="452" rx="8" ry="6.5" fill="#F0A143" stroke="#D3832C" stroke-width="1.6"/><ellipse cx="230" cy="442" rx="8.5" ry="7" fill="#93C47A" stroke="#6E9E58" stroke-width="1.6"/><circle cx="542" cy="452" r="3.5" fill="#FFF8EA"/><circle cx="614" cy="438" r="3.5" fill="#FFF8EA"/><circle cx="252" cy="452" r="3" fill="#FFF8EA"/></g>`;
+}
+
+// Wooden toy block, 78 px like the old one, with a soft bevel and a painted circle.
+//   x, y  top-left;  c  face colour;  dark / light outline and highlight
+function blockFine(x, y, c, dark, light) {
+  const cx = x + 39, cy = y + 39;
+  return `<ellipse cx="${cx}" cy="${y + 80}" rx="44" ry="8" fill="#8B6A48" opacity=".25"/>
+    <rect x="${x}" y="${y}" width="78" height="78" rx="14" fill="${c}" stroke="${dark}" stroke-width="3"/>
+    <path d="M${x + 12},${y + 10} Q${x + 14},${y + 4} ${x + 24},${y + 4} H${x + 54}" stroke="${light}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M${x + 70},${y + 22} Q${x + 74},${y + 30} ${x + 74},${y + 44}" stroke="${dark}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".35"/>
+    <circle cx="${cx}" cy="${cy}" r="16" fill="${light}" opacity=".85"/><circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="${dark}" stroke-width="2" opacity=".35"/>
+    <path d="M${cx - 9},${cy - 4} Q${cx - 7},${cy - 10} ${cx - 1},${cy - 11}" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
 }
 
 // -- Bunny ---------------------------------------------------------------------
