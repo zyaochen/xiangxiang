@@ -223,61 +223,61 @@ function bunnyFine() {
 }
 
 // -- People ----------------------------------------------------------------------
-// Approved look from people.js: same face centre origin, same footprint as
-// the original girl() / mum(). Paint order: back hair -> body (neck tucked
-// under the chin) -> head -> fringe on top.
+// Approved look from people-v2.js (people-v2.png supersedes people.js): same
+// face centre origin, same footprint as the original girl() / mum(). Paint
+// order: back hair -> body (neck tucked under the chin) -> head -> fringe.
+// Copied verbatim; do not tweak features or proportions here.
 
-// One eye pair. The lid follows the top of the iris instead of crossing it.
-// dx = half the distance between the eyes, k = size.
+// One eye pair. The lid follows the top of the iris instead of crossing it, which is what
+// keeps the look friendly. dx = half the distance between the eyes, k = size.
 function personEyes(dx, y, k, line) {
-  const open = (m) => `<g transform="translate(${m * dx},${y}) scale(${k})"><ellipse rx="8" ry="9.6" fill="url(#xg-iris)"/><path d="M${m * -8.6},-3.5 Q${m * -5},-11.8 ${m * 1.5},-11 Q${m * 7.5},-10 ${m * 9.6},-3.2 l${m * 2.6},-2.2" stroke="${line}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2.6" cy="-3.8" r="3.1" fill="#fff"/><circle cx="-2.8" cy="3.4" r="1.5" fill="#fff" opacity=".85"/></g>`;
-  const shut = (m) => `<g transform="translate(${m * dx},${y + 2}) scale(${k})"><path d="M-9.5,-1 Q0,8.5 9.5,-1 M${m * 8.5},1 l${m * 3.4},2.2 M${m * 5},4 l${m * 2.4},3.2" stroke="${line}" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
+  const open = (m) => `<g transform="translate(${m * dx},${y}) scale(${k})"><ellipse rx="8" ry="9.6" fill="url(#xg-iris)"/><path d="M${m * -8.6},-3.5 Q${m * -5},-11.8 ${m * 1.5},-11 Q${m * 7.5},-10 ${m * 9.4},-3.4" stroke="${line}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2.6" cy="-3.8" r="3.1" fill="#fff"/><circle cx="-2.8" cy="3.4" r="1.5" fill="#fff" opacity=".85"/></g>`;
+  const shut = (m) => `<g transform="translate(${m * dx},${y + 2}) scale(${k})"><path d="M-9.500,-1 Q0,8.500 9.500,-1 M${m * 9},-0.5 l${m * 2.6},1.6" stroke="${line}" stroke-width="2.600" fill="none" stroke-linecap="round"/></g>`;
   return `<g class="eyes-open">${open(-1)}${open(1)}</g><g class="eyes-shut">${shut(-1)}${shut(1)}</g>`;
 }
 
-// Xiangxiang, two and a half: big round head, low wide-set eyes, two buns,
-// pink dotted pyjamas. mood: "happy" | "sad"
+// Xiangxiang, two and a half: big round head, low wide-set eyes, two buns, pink dotted pyjamas.
+// mood: "happy" | "sad"
 function girlFine(mood) {
   const H = "#3F2920", P = "#DB8580";
-  const bun = (m) => `<g transform="translate(${m * 47},-53)"><circle r="22" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.6"/><path d="M-13,-6 Q-2,-18 12,-9 M-15,4 Q-2,-9 15,2 M-10,13 Q0,2 12,11" stroke="${H}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/><path d="M-11,-10 Q-5,-16 3,-16" stroke="#B48A74" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g>`;
-  const tie = (m) => `<path d="M${m * 27},-50 Q${m * 39},-44 ${m * 47},-31" stroke="#F0857C" stroke-width="6.5" fill="none" stroke-linecap="round"/>`;
-  const leg = (m) => `<path d="M${m * 3},126 Q${m * 2},146 ${m * 8},149 H${m * 36} Q${m * 44},142 ${m * 40},122Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.8"/><ellipse cx="${m * 24}" cy="152" rx="17" ry="10.5" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"/><path d="M${m * 18},147 v4 M${m * 24},146 v4 M${m * 30},147 v4" stroke="${SKIN_LINE}" stroke-width="1.4" stroke-linecap="round"/>`;
-  const arm = (m) => `<circle cx="${m * 57}" cy="112" r="10.5" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"/><path d="M${m * 30},60 Q${m * 54},66 ${m * 67},102 Q${m * 60},111 ${m * 47},109 Q${m * 40},96 ${m * 33},88Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.8" stroke-linejoin="round"/><path d="M${m * 66},99 Q${m * 58},107 ${m * 47},105" stroke="#FFF1E4" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const bun = (m) => `<g transform="translate(${m * 47},-53)"><circle r="22" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.600"/><path d="M-13,-6 Q-2,-18 12,-9 M-15,4 Q-2,-9 15,2 M-10,13 Q0,2 12,11" stroke="${H}" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".45"/><path d="M-11,-10 Q-5,-16 3,-16" stroke="#B48A74" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g>`;
+  const tie = (m) => `<path d="M${m * 25},-54 Q${m * 36},-47 ${m * 53},-31" stroke="#F0857C" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  const leg = (m) => `<path d="M${m * 3},126 Q${m * 2},146 ${m * 8},149 H${m * 36} Q${m * 44},142 ${m * 40},122Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.800"/><ellipse cx="${m * 24}" cy="152" rx="17" ry="10.500" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"/><path d="M${m * 14},155 q${m * 3},-5 ${m * 7},-1" stroke="${SKIN_LINE}" stroke-width="1.400" fill="none" stroke-linecap="round"/>`;
+  const arm = (m) => `<g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"><ellipse cx="${m * 58}" cy="114" rx="9.500" ry="11"/><ellipse cx="${m * 49}" cy="113" rx="4" ry="6.500" transform="rotate(${m * 24} ${m * 49} 113)"/></g><path d="M${m * 26},62 Q${m * 54},66 ${m * 67},102 Q${m * 60},111 ${m * 47},109 Q${m * 40},96 ${m * 33},88Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.800" stroke-linejoin="round"/><path d="M${m * 66},99 Q${m * 58},107 ${m * 47},105" stroke="#FFF1E4" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   const dots = [[-20, 84], [17, 92], [-7, 106], [-28, 116], [26, 118], [-52, 86], [52, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#FFF4D2"/>`).join("");
   const mouth = mood === "sad"
     ? `<path d="M-8,35 Q0,27 8,35" fill="none" stroke="#B4544C" stroke-width="3" stroke-linecap="round"/><path d="M-27,26 q-6,10 0,13 q6,-3 0,-13Z" fill="#9BD0EC" stroke="#6FB4D8" stroke-width="1"/>`
-    : `<path class="eyes-shut" d="M-8,31 Q0,38 8,31" fill="none" stroke="#B4544C" stroke-width="2.8" stroke-linecap="round"/><g class="eyes-open"><path d="M-9,29 Q0,33 9,29 Q7,40 0,40 Q-7,40 -9,29Z" fill="#C9605A" stroke="#A94D48" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4.5,37.5 Q0,34 4.5,37.5 Q0,41 -4.5,37.5Z" fill="#F29C93"/></g>`; // asleep: a quiet closed smile
+    : `<path class="eyes-shut" d="M-8,31 Q0,38 8,31" fill="none" stroke="#B4544C" stroke-width="2.800" stroke-linecap="round"/><g class="eyes-open"><path d="M-9,29 Q0,33 9,29 Q7,40 0,40 Q-7,40 -9,29Z" fill="#C9605A" stroke="#A94D48" stroke-width="1.600" stroke-linejoin="round"/><path d="M-4.500,37.500 Q0,34 4.500,37.500 Q0,41 -4.500,37.500Z" fill="#F29C93"/></g>`; // asleep: a quiet closed smile
   const brow = mood === "sad" ? "M-30,-3 Q-24,-9 -16,-10 M30,-3 Q24,-9 16,-10" : "M-30,-6 Q-24,-11 -17,-9 M30,-6 Q24,-11 17,-9";
-  return `${bun(-1)}${bun(1)}<ellipse cy="-2" rx="65" ry="62" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.6"/>
-  ${leg(-1)}${leg(1)}<path d="M-32,54 Q-43,92 -43,128 Q0,140 43,128 Q43,92 32,54Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.8"/>${arm(-1)}${arm(1)}${dots}
-  <path d="M0,70 V131" stroke="${P}" stroke-width="1.5" opacity=".6"/><g fill="#FFF8EC" stroke="${P}" stroke-width="1"><circle cx="4" cy="84" r="2.6"/><circle cx="4" cy="101" r="2.6"/><circle cx="4" cy="118" r="2.6"/></g>
-  <path d="M-26,58 Q-22,76 -5,74 L0,66 L5,74 Q22,76 26,58Z" fill="#FFF1E4" stroke="${P}" stroke-width="1.6" stroke-linejoin="round"/>
-  <g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"><circle cx="-57" cy="16" r="9"/><circle cx="57" cy="16" r="9"/></g>
-  <path d="M-56,4 Q-56,-46 0,-46 Q56,-46 56,4 Q57,34 34,50 Q18,60 0,60 Q-18,60 -34,50 Q-57,34 -56,4Z" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"/>
-  <path d="M-61,8 Q-68,-60 0,-63 Q68,-60 61,8 Q53,-2 49,-19 Q42,-13 33,-12 Q34,-18 32,-24 Q20,-12 4,-12 Q7,-18 6,-24 Q-8,-11 -26,-11 Q-23,-17 -24,-23 Q-34,-15 -48,-16 Q-52,-3 -61,8Z" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M0,-61 Q-3,-44 6,-26 M-10,-59 Q-22,-44 -23,-26 M12,-60 Q28,-46 32,-27 M-24,-54 Q-42,-40 -48,-20 M26,-54 Q44,-40 49,-22" stroke="${H}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/>
-  <path d="M-38,-41 Q-24,-51 -8,-51 M12,-51 Q24,-49 33,-43" stroke="#B48A74" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>${tie(-1)}${tie(1)}
-  <path d="${brow}" stroke="#7A5442" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>${personEyes(23, 11, 1, H)}
-  <circle cx="-37" cy="28" r="13" fill="url(#xg-blush)"/><circle cx="37" cy="28" r="13" fill="url(#xg-blush)"/><path d="M-3,22 Q0,25 3,22" stroke="#D98F72" stroke-width="2.2" fill="none" stroke-linecap="round"/>${mouth}`;
+  return `${bun(-1)}${bun(1)}<ellipse cy="-2" rx="65" ry="62" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.600"/>
+  ${leg(-1)}${leg(1)}<path d="M-22,56 Q-40,64 -43,128 Q0,140 43,128 Q40,64 22,56Z" fill="url(#xg-pyjama)" stroke="${P}" stroke-width="1.800"/>${arm(-1)}${arm(1)}${dots}
+  <path d="M0,70 V131" stroke="${P}" stroke-width="1.500" opacity=".6"/><g fill="#FFF8EC" stroke="${P}" stroke-width="1"><circle cx="4" cy="84" r="2.600"/><circle cx="4" cy="101" r="2.600"/><circle cx="4" cy="118" r="2.600"/></g>
+  <path d="M-26,58 Q-22,76 -5,74 L0,66 L5,74 Q22,76 26,58Z" fill="#FFF1E4" stroke="${P}" stroke-width="1.600" stroke-linejoin="round"/>
+  <g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"><circle cx="-57" cy="16" r="9"/><circle cx="57" cy="16" r="9"/></g>
+  <path d="M-56,4 Q-56,-46 0,-46 Q56,-46 56,4 Q57,34 34,50 Q18,60 0,60 Q-18,60 -34,50 Q-57,34 -56,4Z" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"/>
+  <path d="M-61,8 Q-68,-60 0,-63 Q68,-60 61,8 Q53,-2 49,-19 Q42,-13 33,-12 Q34,-18 32,-24 Q20,-12 4,-12 Q7,-18 6,-24 Q-8,-11 -26,-11 Q-23,-17 -24,-23 Q-34,-15 -48,-16 Q-52,-3 -61,8Z" fill="url(#xg-hairgirl)" stroke="${H}" stroke-width="1.600" stroke-linejoin="round"/>
+  <path d="M0,-61 Q-3,-44 6,-26 M-10,-59 Q-22,-44 -23,-26 M12,-60 Q28,-46 32,-27 M-24,-54 Q-42,-40 -48,-20 M26,-54 Q44,-40 49,-22" stroke="${H}" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".45"/>
+  <path d="M-38,-41 Q-24,-51 -8,-51 M12,-51 Q24,-49 33,-43" stroke="#B48A74" stroke-width="3.500" fill="none" stroke-linecap="round" opacity=".7"/>${tie(-1)}${tie(1)}
+  <path d="${brow}" stroke="#7A5442" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".7"/>${personEyes(23, 11, 1, H)}
+  <circle cx="-37" cy="28" r="13" fill="url(#xg-blush)"/><circle cx="37" cy="28" r="13" fill="url(#xg-blush)"/><path d="M-3,22 Q0,25 3,22" stroke="#D98F72" stroke-width="2.200" fill="none" stroke-linecap="round"/>${mouth}`;
 }
 
-// Mum, sitting: longer face, smaller eyes, side-parted long hair resting on
-// her shoulders, green top.
+// Mum, sitting: longer face, smaller eyes, side-parted long hair resting on her shoulders, green top.
 function mumFine() {
   const H = "#4A3026", T = "#6E9C8B";
-  const arm = (m) => `<path d="M${m * 40},84 Q${m * 70},88 ${m * 76},128 Q${m * 78},150 ${m * 40},158 L${m * 24},156 Q${m * 20},146 ${m * 26},142 Q${m * 46},140 ${m * 48},128Z" fill="url(#xg-mumtop)" stroke="${T}" stroke-width="1.8" stroke-linejoin="round"/>`;
-  const lock = (m) => `<path d="M${m * 47},-14 Q${m * 70},24 ${m * 62},62 Q${m * 58},86 ${m * 68},104 Q${m * 50},112 ${m * 38},98 Q${m * 32},80 ${m * 42},52 Q${m * 50},22 ${m * 47},-14Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${m * 56},16 Q${m * 60},44 ${m * 51},68 Q${m * 47},84 ${m * 54},100 M${m * 50},30 Q${m * 52},50 ${m * 44},70 Q${m * 40},84 ${m * 45},96" stroke="${H}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/><path d="M${m * 60},34 Q${m * 61},50 ${m * 57},64" stroke="#C09A82" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  return `<path d="M-60,-6 Q-64,-70 0,-72 Q64,-70 60,-6 Q66,50 52,92 H-52 Q-66,50 -60,-6Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.6"/>
-  <path d="M-52,134 Q-98,146 -92,166 Q-88,176 -66,176 H66 Q88,176 92,166 Q98,146 52,134Z" fill="#7C8FB0" stroke="#5F7194" stroke-width="1.8"/><path d="M-70,164 Q-30,152 4,170 M74,162 Q50,154 28,160" stroke="#5F7194" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/>
-  <path d="M-20,74 Q-46,78 -54,92 Q-48,120 -52,150 Q0,162 52,150 Q48,120 54,92 Q46,78 20,74Z" fill="url(#xg-mumtop)" stroke="${T}" stroke-width="1.8"/>
+  const arm = (m) => `<path d="M${m * 40},84 Q${m * 70},88 ${m * 76},128 Q${m * 78},150 ${m * 40},158 L${m * 24},156 Q${m * 20},146 ${m * 26},142 Q${m * 46},140 ${m * 48},128Z" fill="url(#xg-mumtop)" stroke="${T}" stroke-width="1.800" stroke-linejoin="round"/>`;
+  const lock = (m) => `<path d="M${m * 47},-14 Q${m * 70},24 ${m * 62},62 Q${m * 60},88 ${m * 58},106 Q${m * 54},118 ${m * 42},122 Q${m * 47},110 ${m * 40},96 Q${m * 34},78 ${m * 42},52 Q${m * 50},22 ${m * 47},-14Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.600" stroke-linejoin="round"/><path d="M${m * 56},16 Q${m * 60},44 ${m * 51},68 Q${m * 47},84 ${m * 54},100 M${m * 50},30 Q${m * 52},50 ${m * 44},70 Q${m * 40},84 ${m * 45},96" stroke="${H}" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".45"/><path d="M${m * 60},34 Q${m * 61},50 ${m * 57},64" stroke="#C09A82" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  return `<path d="M-60,-6 Q-64,-70 0,-72 Q64,-70 60,-6 Q66,50 52,92 H-52 Q-66,50 -60,-6Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.600"/>
+  <g stroke="#5F7194" stroke-width="1.800" stroke-linejoin="round"><path d="M46,136 Q92,136 95,158 Q95,176 70,177 L-24,177 Q-34,170 -22,163 L30,156Z" fill="#7185A8"/><g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"><ellipse cx="-34" cy="172" rx="14" ry="7"/><ellipse cx="38" cy="173" rx="14" ry="7"/></g><path d="M-46,136 Q-92,136 -95,158 Q-95,176 -70,177 L22,178 Q34,171 22,163 L-30,156Z" fill="#7C8FB0"/></g><path d="M-78,152 Q-62,146 -48,152 M-60,168 Q-30,164 2,170 M78,152 Q64,147 52,152" stroke="#5F7194" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M-20,74 Q-46,78 -54,92 Q-48,120 -52,150 Q0,162 52,150 Q48,120 54,92 Q46,78 20,74Z" fill="url(#xg-mumtop)" stroke="${T}" stroke-width="1.800"/>
   <path d="M-14,50 V74 Q-14,90 0,91 Q14,90 14,74 V50Z" fill="#F9D3BA"/><path d="M-14,60 Q0,72 14,60 V54 H-14Z" fill="#E5A98A" opacity=".45"/><path d="M-20,74 Q-17,94 0,95 Q17,94 20,74" stroke="#E4F1EA" stroke-width="5" fill="none" stroke-linecap="round"/>
-  ${arm(-1)}${arm(1)}<g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"><ellipse cx="-13" cy="150" rx="15" ry="9.5" transform="rotate(8 -13 150)"/><ellipse cx="11" cy="149" rx="15" ry="9.5" transform="rotate(-10 11 149)"/></g>
-  <path d="M-51,0 Q-50,-54 0,-54 Q50,-54 51,0 Q51,32 28,52 Q14,63 0,63 Q-14,63 -28,52 Q-51,32 -51,0Z" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.6"/>
+  ${arm(-1)}${arm(1)}<g fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"><path d="M27,142 Q10,140 0,147 Q-4,154 4,158 Q18,160 28,156Z"/><path d="M-27,142 Q-8,138 8,144 Q15,147 13,151 Q12,156 4,157 Q-14,161 -28,156Z"/><path d="M12,148.500 Q4,148 -3,147 M10,153.500 Q3,153 -3,152" fill="none" stroke-width="1.300" stroke-linecap="round"/></g>
+  <path d="M-51,0 Q-50,-54 0,-54 Q50,-54 51,0 Q50,30 27,53 Q13,65 0,65 Q-13,65 -27,53 Q-50,30 -51,0Z" fill="url(#xg-face)" stroke="${SKIN_LINE}" stroke-width="1.600"/>
   ${lock(-1)}${lock(1)}
-  <path d="M-57,14 Q-68,-68 2,-71 Q68,-68 57,14 Q53,-14 38,-28 Q24,-38 14,-52 Q0,-24 -30,-16 Q-50,-10 -57,14Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M14,-55 Q2,-32 -28,-22 M9,-61 Q-10,-40 -42,-24 M-2,-66 Q-32,-54 -52,-20 M20,-58 Q30,-42 46,-28 M26,-62 Q46,-48 54,-18" stroke="${H}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/><path d="M-42,-42 Q-28,-55 -10,-58 M32,-54 Q42,-47 47,-38" stroke="#C09A82" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>
-  <path d="M-29,-9 Q-22,-14 -13,-11 M29,-9 Q22,-14 13,-11" stroke="#7A5442" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>${personEyes(21, 7, 0.88, H)}
-  <circle cx="-33" cy="25" r="12" fill="url(#xg-blush)"/><circle cx="33" cy="25" r="12" fill="url(#xg-blush)"/><path d="M-3.5,20 Q0,23.5 3.5,20" stroke="#D98F72" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-12,34 Q0,45 12,34" stroke="#B4544C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  <path d="M-57,14 Q-68,-68 2,-71 Q68,-68 57,14 Q53,-14 38,-28 Q24,-38 14,-52 Q0,-24 -30,-16 Q-50,-10 -57,14Z" fill="url(#xg-hairmum)" stroke="${H}" stroke-width="1.600" stroke-linejoin="round"/>
+  <path d="M14,-55 Q2,-32 -28,-22 M9,-61 Q-10,-40 -42,-24 M-2,-66 Q-32,-54 -52,-20 M20,-58 Q30,-42 46,-28 M26,-62 Q46,-48 54,-18" stroke="${H}" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".45"/><path d="M-42,-42 Q-28,-55 -10,-58 M32,-54 Q42,-47 47,-38" stroke="#C09A82" stroke-width="3.500" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M-29,-9 Q-22,-14 -13,-11 M29,-9 Q22,-14 13,-11" stroke="#7A5442" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".75"/>${personEyes(21, 7, 0.88, H)}
+  <circle cx="-33" cy="25" r="12" fill="url(#xg-blush)"/><circle cx="33" cy="25" r="12" fill="url(#xg-blush)"/><path d="M-3.500,20 Q0,23.500 3.500,20" stroke="#D98F72" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M-12,34 Q0,45 12,34" stroke="#B4544C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 }
 
 // -- Cat ----------------------------------------------------------------------
