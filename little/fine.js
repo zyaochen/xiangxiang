@@ -110,7 +110,6 @@ function buildSharedDefs() {
   linear("xg-counter", "#CDE6E1", "#A9D1CB");
   linear("xg-bowl", "#AFD8E1", "#73AEC0");
   radial("xg-soap", [[0, "#FFFFFF", 0.95], [0.7, "#F1FAFD", 0.55], [1, "#BFE3F2", 0.45]], 0.4, 0.35, 0.75);
-  defs.push(`<linearGradient id="xg-gloss" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#5A3A2A" stop-opacity=".2"/></linearGradient>`);
   linear("xg-ceramic", "#FFFFFF", "#D5E9E8");
   return defs.join("");
 }

@@ -100,7 +100,7 @@ const BOOKS = [
       {
         text: ["在荷叶下面吗？", "不是，是小青蛙！"],
         tip: "学一声“呱呱”，再学小青蛙蹲下、跳起来。",
-        art: pondFine() + peek("荷叶", "呱呱！", at(400, 290, 1.2, frogFine()), lotusLeafFine(), "chinese-edible-frog"),
+        art: pondFine() + peek("荷叶", "呱呱！", at(400, 268, 1.2, frogFine()), lotusLeafFine(), "chinese-edible-frog"),
       },
       {
         text: ["在花丛后面吗？", "不是，是小鸭！"],
