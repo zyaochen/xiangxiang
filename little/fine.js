@@ -80,6 +80,13 @@ const SKIN_LINE = "#DDA283";
 // out of layout while staying renderable for url(#xg-…) lookups.
 const SHARED_DEFS = `<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${buildSharedDefs()}</defs></svg>`;
 
+// Upper lid for the animals' open eyes: it hugs the top of the iris instead of crossing it.
+// x, cy, rx, ry describe the iris; the sign of x tells left from right.
+function lidLine(x, cy, rx, ry, color, w) {
+  const m = Math.sign(x), a = (k) => num(x + (m * k * rx) / 9.5), b = (k) => num(cy + (k * ry) / 11);
+  return `<path d="M${a(-9.5)},${b(-4.5)} Q${a(-5)},${b(-13)} ${a(1.5)},${b(-12.5)} Q${a(9)},${b(-11.5)} ${a(11.5)},${b(-3)}" stroke="${color}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+}
+
 // -- Fur ----------------------------------------------------------------------
 // furry(shadow) paints one tufted body part as: outline sketch -> gradient
 // ellipse -> a few hundred short hairs that hug the form. Look up toward the
@@ -287,10 +294,10 @@ function catFine() {
   const R = seeded(20261225);
   const D = "#B96F2D", L = "#FFE3BC";
   const ear = (m) => `<g transform="scale(${m},1)"><path d="M-60,-28 Q-62,-66 -50,-84 Q-30,-72 -14,-54Z" fill="url(#xg-fur)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/><path d="M-50,-40 Q-52,-62 -46,-70 Q-34,-62 -25,-52Z" fill="#F3AFA2"/><path d="M-44,-38 q-3,-12 -1,-20 M-38,-42 q-2,-10 1,-14 M-32,-46 q0,-6 3,-8" stroke="#FFF3E0" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
-  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-3" rx="11" ry="12.5" fill="url(#xg-iris)"/><circle cx="${x + 4}" cy="-8" r="4" fill="#fff"/><circle cx="${x - 4}" cy="2" r="1.8" fill="#fff" opacity=".8"/><path d="M${x - 13},-8 Q${x},-20 ${x + 13},-7" stroke="#5A371F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-3" rx="11" ry="12.5" fill="url(#xg-iris)"/><circle cx="${x + 4}" cy="-8" r="4" fill="#fff"/><circle cx="${x - 4}" cy="2" r="1.8" fill="#fff" opacity=".8"/>${lidLine(x, -3, 11, 12.5, "#5A371F", 3)}`;
   const eyeShut = (x) => `<path d="M${x - 13},-3 q13,11 26,0 M${x - 9},2 l-3,4 M${x},4.5 v5 M${x + 9},2 l3,4" stroke="#5A371F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   const stripes = `<g fill="none" stroke="#C4752F" stroke-linecap="round" opacity=".8"><path d="M0,-56 q2,12 0,20 M-15,-53 q3,9 2,15 M15,-53 q-3,9 -2,15" stroke-width="5.5"/><path d="M-63,-6 q10,1 15,5 M-64,8 q9,-1 14,2 M63,-6 q-10,1 -15,5 M64,8 q-9,-1 -14,2" stroke-width="4"/></g>`;
-  return `<path d="M44,136 Q104,132 92,86 Q88,70 78,78 Q84,112 40,118Z" fill="url(#xg-fur)" stroke="${D}" stroke-width="2"/>
+  return `<path d="M44,138 Q106,136 95,102 Q91,88 81,95 Q84,118 40,120Z" fill="url(#xg-fur)" stroke="${D}" stroke-width="2"/>
   ${furry(0, 100, 52, 56, "xg-fur", D, L, R, 119)}<ellipse cy="110" rx="31" ry="38" fill="url(#xg-cream)"/><path d="M-14,84 q3,7 7,8 M2,80 q2,8 7,9 M-8,100 q3,7 7,8 M12,98 q2,7 5,8 M-18,112 q3,6 6,7" stroke="#E3BE90" stroke-width="2" fill="none" stroke-linecap="round"/>
   ${furry(-48, 92, 14, 29, "xg-fur", D, L, R, 25, 20)}${furry(48, 92, 14, 29, "xg-fur", D, L, R, 25, -20)}
   ${[-33, 33].map((x) => `<ellipse cx="${x}" cy="150" rx="25" ry="16" fill="url(#xg-cream)" stroke="#D9A874" stroke-width="2"/><g fill="#EFA79A"><ellipse cx="${x}" cy="153" rx="8" ry="6"/><circle cx="${x - 11}" cy="145" r="3.4"/><circle cx="${x}" cy="142" r="3.4"/><circle cx="${x + 11}" cy="145" r="3.4"/></g>`).join("")}
@@ -315,7 +322,7 @@ function bearFine() {
   const R = seeded(20261231);
   const D = "#AD7E4E", L = "#FFEBC8";
   const ear = (m) => `<g transform="scale(${m},1)"><circle cx="-50" cy="-44" r="21" fill="url(#xg-bearfur)" stroke="${D}" stroke-width="2"/><circle cx="-50" cy="-44" r="11.5" fill="url(#xg-bearbelly)"/><path d="M-58,-51 q4,-5 9,-6" stroke="#FFF4DE" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></g>`;
-  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-4" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-8.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="1.4" r="1.7" fill="#fff" opacity=".8"/><path d="M${x - 12},-9 Q${x},-20 ${x + 12},-8" stroke="#7A5230" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-4" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-8.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="1.4" r="1.7" fill="#fff" opacity=".8"/>${lidLine(x, -4, 10, 11.5, "#7A5230", 2.4)}`;
   const eyeShut = (x) => `<path d="M${x - 12},-4 q12,10.5 24,0 M${x - 8},1 l-2.4,3.6 M${x},3.6 v4.4 M${x + 8},1 l2.4,3.6" stroke="#7A5230" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   return `${furry(0, 100, 53, 56, "xg-bearfur", D, L, R, 119)}<ellipse cy="110" rx="33" ry="39" fill="url(#xg-bearbelly)"/><path d="M-14,84 q3,7 7,8 M3,80 q2,8 7,9 M-8,100 q3,7 7,8 M12,98 q2,7 5,8 M-18,112 q3,6 6,7" stroke="#D8B282" stroke-width="2" fill="none" stroke-linecap="round"/>
   ${furry(-48, 92, 14, 28, "xg-bearfur", D, L, R, 25, 18)}${furry(48, 92, 14, 28, "xg-bearfur", D, L, R, 25, -18)}
@@ -334,7 +341,7 @@ function frogFine() {
   const R = seeded(20261232);
   const D = "#6E9E58", L = "#E8F7CE";
   const bump = (m) => `<circle cx="${m * 36}" cy="-46" r="21" fill="url(#xg-frogskin)" stroke="${D}" stroke-width="2"/><path d="M${m * 49},-58 q-4,-6 -10,-7" stroke="${L}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  const eyeOpen = (m) => `<ellipse cx="${m * 36}" cy="-44" rx="9.5" ry="11" fill="url(#xg-iris)"/><circle cx="${m * 36 + 3.4}" cy="-48.5" r="3.5" fill="#fff"/><circle cx="${m * 36 - 3.2}" cy="-40" r="1.6" fill="#fff" opacity=".8"/><path d="M${m * 36 - 11},-50 Q${m * 36},-61 ${m * 36 + 11},-49" stroke="#5F8E4C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const eyeOpen = (m) => `<ellipse cx="${m * 36}" cy="-44" rx="9.5" ry="11" fill="url(#xg-iris)"/><circle cx="${m * 36 + 3.4}" cy="-48.5" r="3.5" fill="#fff"/><circle cx="${m * 36 - 3.2}" cy="-40" r="1.6" fill="#fff" opacity=".8"/>${lidLine(m * 36, -44, 9.5, 11, "#5F8E4C", 2.6)}`;
   const eyeShut = (m) => `<path d="M${m * 36 - 11},-45 q11,10 22,0" stroke="#5F8E4C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   let spots = "";
   const s = [[-44, 18], [-22, -18], [4, 24], [30, -14], [46, 20], [-10, 36], [24, 34]];
@@ -369,7 +376,7 @@ function owlFine() {
     }
   }
   const wing = (m) => `<g transform="scale(${m},1.15) translate(0,10)"><path d="M50,14 Q86,18 104,48 Q104,64 94,62 Q98,80 84,78 Q76,92 66,84 Q60,96 50,88 Q44,60 50,14Z" fill="url(#xg-owl)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/><path d="M58,34 Q80,40 94,54 M56,52 Q74,58 86,68 M54,70 Q66,76 74,80" stroke="#9A7450" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".5"/></g>`;
-  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-18" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-22.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="-11.6" r="1.6" fill="#fff" opacity=".85"/><path d="M${x - 12.5},-23 Q${x},-34 ${x + 12.5},-22" stroke="#6B4A30" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-18" rx="10" ry="11.5" fill="url(#xg-iris)"/><circle cx="${x + 3.6}" cy="-22.5" r="3.7" fill="#fff"/><circle cx="${x - 3.6}" cy="-11.6" r="1.6" fill="#fff" opacity=".85"/>${lidLine(x, -18, 10, 11.5, "#6B4A30", 2.4)}`;
   const eyeShut = (x) => `<path d="M${x - 12.5},-17 q12.5,10.5 25,0" stroke="#6B4A30" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   const foot = (m) => `<g transform="translate(${m * 24},30)"><path d="M-9,72 Q-17,78 -13,88 Q-9,94 -4,89 Q0,98 5,92 Q10,98 14,90 Q20,94 22,86 Q23,76 9,72Z" fill="#F0A143" stroke="#C97A25" stroke-width="2" stroke-linejoin="round"/></g>`;
   return `${wing(-1)}${wing(1)}${foot(-1)}${foot(1)}
@@ -390,7 +397,7 @@ function duckFine() {
   const R = seeded(20261234);
   const D = "#D9A84A", L = "#FFFBD6";
   const tuft = `<path d="M-10,-56 Q-20,-82 -2,-86 Q-4,-72 6,-56Z M4,-56 Q14,-78 26,-70 Q16,-68 14,-54Z" fill="url(#xg-duck)" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`;
-  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-4" rx="9.5" ry="11" fill="url(#xg-iris)"/><circle cx="${x + 3.4}" cy="-8.5" r="3.4" fill="#fff"/><circle cx="${x - 3.2}" cy="1" r="1.6" fill="#fff" opacity=".8"/><path d="M${x - 11.5},-9 Q${x},-20 ${x + 11.5},-8" stroke="#8A6A2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const eyeOpen = (x) => `<ellipse cx="${x}" cy="-4" rx="9.5" ry="11" fill="url(#xg-iris)"/><circle cx="${x + 3.4}" cy="-8.5" r="3.4" fill="#fff"/><circle cx="${x - 3.2}" cy="1" r="1.6" fill="#fff" opacity=".8"/>${lidLine(x, -4, 9.5, 11, "#8A6A2E", 2.5)}`;
   const eyeShut = (x) => `<path d="M${x - 11.5},-5 q11.5,10 23,0" stroke="#8A6A2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
   return `<path d="M38,128 Q76,124 70,96 Q66,84 58,90 Q62,110 34,116Z" fill="url(#xg-duck)" stroke="${D}" stroke-width="2"/>
   ${furry(0, 102, 52, 55, "xg-duck", D, L, R, 119)}<ellipse cy="110" rx="31" ry="36" fill="url(#xg-duckbelly)"/>
