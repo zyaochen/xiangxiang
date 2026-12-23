@@ -100,17 +100,17 @@ const BOOKS = [
       {
         text: ["在荷叶下面吗？", "不是，是小青蛙！"],
         tip: "学一声“呱呱”，再学小青蛙蹲下、跳起来。",
-        art: `<rect width="800" height="560" fill="#CFE9EA"/><rect y="300" width="800" height="260" fill="#93CBD6"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"><path d="M80,380 h90"/><path d="M620,350 h100"/><path d="M600,510 h120"/></g>` + cushion(400, 485, 210, "#7DB787") + peek("荷叶", "呱呱！", animal("frog", 400, 290, 1.2), `<path d="M400,300 Q410,400 390,490" stroke="#5C9A6B" stroke-width="18" fill="none"/><path d="M160,330 Q190,160 400,155 Q610,160 640,330 Q600,375 540,345 Q470,390 400,350 Q330,390 260,345 Q200,375 160,330Z" fill="#74B27F"/><g stroke="#5C9A6B" stroke-width="6" fill="none"><path d="M400,165 V340"/><path d="M400,170 Q290,230 260,335"/><path d="M400,170 Q510,230 540,335"/></g>`, "chinese-edible-frog"),
+        art: pondFine() + peek("荷叶", "呱呱！", at(400, 290, 1.2, frogFine()), lotusLeafFine(), "chinese-edible-frog"),
       },
       {
         text: ["在花丛后面吗？", "不是，是小鸭！"],
         tip: "孩子抢着说“小鸭”就让他说。猜错了也接一句“我看看”。",
-        art: meadow + peek("花丛", "嘎嘎！", animal("duck", 400, 280, 1.15), `<g fill="#8DBB7C"><circle cx="265" cy="385" r="95"/><circle cx="400" cy="315" r="125"/><circle cx="535" cy="385" r="95"/><rect x="200" y="380" width="400" height="105" rx="40"/></g>${flower(270, 360, 1.7, "#F7B7AE")}${flower(375, 265, 1.7, "#fff")}${flower(465, 340, 1.8, "#F7D07A")}${flower(550, 410, 1.6, "#F7B7AE")}${flower(350, 425, 1.6, "#CDB6E6")}`),
+        art: meadowFine() + peek("花丛", "嘎嘎！", at(400, 280, 1.15, duckFine()), bushFine()),
       },
       {
         text: ["咦，两只长耳朵！", "找到啦，是小兔！"],
         tip: "先别说答案，指一指露出来的耳朵，等三秒。",
-        art: dayRoom + peek("小毯子", "找到啦！", animal("bunny", 330, 285, 1.15), `<rect x="190" y="225" width="290" height="260" rx="14" fill="#F2A49A"/><g stroke="#E08A80" stroke-width="8" stroke-linecap="round"><path d="M250,250 V465"/><path d="M335,250 V465"/><path d="M420,250 V465"/></g>`),
+        art: dayRoomFine() + peek("小毯子", "找到啦！", at(330, 285, 1.15, bunnyFine()), throwFine()),
       },
       {
         text: ["大家抱一抱。", "再玩一次，好吗？"],

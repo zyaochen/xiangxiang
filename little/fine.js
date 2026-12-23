@@ -98,6 +98,11 @@ function buildSharedDefs() {
   linear("xg-card", "#E6BA84", "#C99560");
   linear("xg-cardflap", "#F2D1A0", "#DDB07A");
   radial("xg-apple", [[0, "#F28C7C"], [1, "#D9605A"]], 0.38, 0.32, 0.8);
+  linear("xg-pondsky", "#EAF7F5", "#CBE9EA");
+  linear("xg-water", "#C6E8EC", "#9FD2DC");
+  radial("xg-lotus", [[0, "#B4DE9C"], [0.6, "#8DBE7C"], [1, "#6A9E68"]], 0.36, 0.24, 0.9);
+  radial("xg-bush", [[0, "#B5DB9A"], [0.6, "#8EBC7E"], [1, "#6E9E66"]], 0.36, 0.26, 0.9);
+  linear("xg-throw", "#FBB6AD", "#E98C86");
   return defs.join("");
 }
 // Skin outline for the two people, same warm tan as their cheek shadow.
@@ -377,6 +382,65 @@ function boxFine() {
     <path d="M244,470 Q400,482 556,470" stroke="#A97A4D" stroke-width="2" fill="none" opacity=".4"/>
     ${heart(318, 382, 1.55, "#C4875B")}${heart(318, 382, 0.75, "#E4B58A")}
     ${heart(494, 330, 0.8, "#D9A873")}</g>`;
+}
+
+// -- Props -----------------------------------------------------------------------
+// Lotus pond peekaboo page 4 sits in: pale sky over soft water, with ripples and
+// a lily pad for the frog. Seed fixes the ripple and highlight placement.
+function pondFine() {
+  const R = seeded(20261240);
+  let ripples = "", glints = "";
+  for (let i = 0; i < 14; i++) {
+    const x = 40 + R() * 700, y = 320 + R() * 210, w = 36 + R() * 50;
+    ripples += `M${num(x)},${num(y)} h${num(w)}`;
+  }
+  for (let i = 0; i < 18; i++) glints += `<circle cx="${num(R() * 800)}" cy="${num(310 + R() * 220)}" r="${num(1.5 + R() * 2)}" fill="#fff" opacity="${num(0.35 + R() * 0.3)}"/>`;
+  return `<rect width="800" height="560" fill="url(#xg-pondsky)"/><rect y="290" width="800" height="270" fill="url(#xg-water)"/><path d="M0,290 H800" stroke="#E6F6F4" stroke-width="3" opacity=".8"/>
+    <path d="${ripples}" stroke="#EAF8FA" stroke-width="5" stroke-linecap="round" opacity=".7"/>${glints}
+    <ellipse cx="400" cy="492" rx="220" ry="46" fill="#6FAE78" stroke="#5C9768" stroke-width="3"/><path d="M204,486 Q300,470 400,474 T596,482" stroke="#8FC48F" stroke-width="2.5" fill="none" opacity=".6"/><path d="M400,446 l-4,66" stroke="#5C9768" stroke-width="2" opacity=".5"/>`;
+}
+
+// Big lotus leaf lid for peekaboo page 4: covers the frog completely until the
+// tap slides it to the right. Sized to span x 150..650, y 150..485.
+function lotusLeafFine() {
+  const R = seeded(20261241);
+  let veins = "";
+  for (const [x2, y2] of [[210, 250], [240, 440], [310, 200], [480, 400], [560, 210], [610, 420]]) {
+    veins += `M400,300 Q${(400 + x2) / 2 + (R() * 20 - 10)},${(300 + y2) / 2 - 20} ${x2},${y2}`;
+  }
+  return `<g><path d="M400,478 Q406,430 400,396" stroke="#5C9768" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M394,470 Q398,430 394,404" stroke="#85B98A" stroke-width="3" fill="none" opacity=".6"/>
+    <path d="M400,150 Q560,152 640,300 Q600,420 500,470 Q400,492 300,470 Q200,420 150,300 Q230,152 400,150Z" fill="url(#xg-lotus)" stroke="#5C9768" stroke-width="4" stroke-linejoin="round"/>
+    <path d="${veins}" stroke="#5C9768" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+    <path d="M400,158 V474" stroke="#5C9768" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+    <path d="M246,232 Q300,180 372,168" stroke="#CBE9B0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g fill="#EAF6E0" opacity=".7"><circle cx="300" cy="250" r="4"/><circle cx="510" cy="240" r="4"/><circle cx="330" cy="410" r="4"/><circle cx="492" cy="420" r="4"/></g></g>`;
+}
+
+// Flower bush lid for peekaboo page 5: layered leafy mounds dotted with blossoms,
+// covering the duck until tapped. Spans x 165..625, y 190..490.
+function bushFine() {
+  const bloom = (x, y, s, c, c2) => `<g transform="translate(${x},${y}) scale(${s})"><g fill="${c}" stroke="${c2}" stroke-width="2">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-13" rx="10" ry="12" transform="rotate(${a})"/>`).join("")}</g><circle r="8" fill="#FFE08A" stroke="#E8BE55" stroke-width="1.6"/><circle cx="-3" cy="-3" r="2.2" fill="#fff" opacity=".7"/></g>`;
+  return `<g><ellipse cx="400" cy="486" rx="220" ry="20" fill="#5E8F5B" opacity=".28"/>
+    <circle cx="250" cy="360" r="105" fill="url(#xg-bush)" stroke="#5E8F5B" stroke-width="3.5"/>
+    <circle cx="550" cy="360" r="105" fill="url(#xg-bush)" stroke="#5E8F5B" stroke-width="3.5"/>
+    <circle cx="400" cy="310" r="140" fill="url(#xg-bush)" stroke="#5E8F5B" stroke-width="3.5"/>
+    <ellipse cx="400" cy="425" rx="225" ry="68" fill="url(#xg-bush)" stroke="#5E8F5B" stroke-width="3.5"/>
+    <circle cx="400" cy="310" r="132" fill="url(#xg-bush)"/><circle cx="250" cy="360" r="99" fill="url(#xg-bush)"/><circle cx="550" cy="360" r="99" fill="url(#xg-bush)"/><ellipse cx="400" cy="425" rx="219" ry="62" fill="url(#xg-bush)"/>
+    <path d="M300,206 Q336,196 366,206 M236,296 Q270,282 300,294 M500,294 Q530,282 562,296 M330,420 q34,-12 68,0 M440,440 q34,-12 68,0" stroke="#C6E4AA" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
+    ${bloom(290, 300, 1.25, "#F9B5AC", "#DB837D")}${bloom(390, 222, 1.25, "#FFFDF8", "#D9C8B4")}${bloom(482, 320, 1.3, "#F9CF7E", "#D9A84E")}${bloom(566, 392, 1.2, "#F9B5AC", "#DB837D")}${bloom(352, 412, 1.25, "#CDB6E6", "#A98FC9")}${bloom(464, 432, 1.2, "#FFFDF8", "#D9C8B4")}${bloom(240, 430, 1.05, "#F9CF7E", "#D9A84E")}</g>`;
+}
+
+// Patterned throw as the peekaboo page 6 lid: covers the bunny but lets the two
+// ears show above its top edge (y 225). Spans x 190..480, y 225..488.
+function throwFine() {
+  let dots = "", stripes = "";
+  for (let i = 0; i < 3; i++) stripes += `M${258 + i * 77},214 V476`;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) dots += `<circle cx="${218 + c * 64 + (r % 2 ? 0 : 6)}" cy="${234 + r * 43}" r="5" fill="#FFE9DC" opacity=".85"/>`;
+  return `<g><ellipse cx="335" cy="490" rx="170" ry="20" fill="#C9867C" opacity=".3"/>
+    <path d="M190,215 Q335,197 480,215 Q490,215 490,226 V468 Q490,488 470,488 Q335,498 200,488 Q190,488 190,468Z" fill="url(#xg-throw)" stroke="#C4675F" stroke-width="3.5" stroke-linejoin="round"/>
+    ${dots}<path d="${stripes}" stroke="#D1716A" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <path d="M190,222 Q335,204 480,222" stroke="#FFE1D8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M240,330 Q262,356 244,392 M300,440 Q330,452 360,442 M420,360 Q446,382 428,420" stroke="#D1716A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/></g>`;
 }
 
 // -- Bunny ---------------------------------------------------------------------
