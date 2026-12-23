@@ -1,0 +1,49 @@
+/* Paper sheets. Books: A4 landscape, two A5 pages. Cards: A4 portrait, four A6 cards. */
+@page book { size: A4 landscape; margin: 0; }
+@page cards { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #4A3528; font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+svg { display: block; width: 100%; height: auto; }
+p { margin: 0; }
+
+.sheet { position: relative; overflow: hidden; break-after: page; display: grid; }
+.sheet:last-child { break-after: auto; }
+.sheet.book { page: book; width: 297mm; height: 209.8mm; grid-template-columns: 1fr 1fr; }
+.sheet.book::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.2mm dashed #C9B8A6; }
+.half { height: 209.8mm; display: flex; flex-direction: column; align-items: center; padding: 14mm 9mm 9mm 15mm; }
+.half + .half { padding: 14mm 15mm 9mm 9mm; }
+.half .art { width: 100%; border-radius: 7mm; overflow: hidden; }
+.half .words { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; font-weight: 700; font-size: 25pt; line-height: 1.6; }
+.half .tip { font-size: 9.5pt; line-height: 1.6; color: #806A59; text-align: center; }
+.half .order { margin-top: 3mm; font-size: 7.5pt; color: #A39282; }
+.half.cover .words { font-size: 36pt; }
+.half .draw { width: 100%; height: 118mm; border: 0.6mm dashed #D9BFA5; border-radius: 7mm; }
+
+.sheet.cards { page: cards; width: 210mm; height: 296.8mm; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.sheet.cards::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.2mm dashed #C9B8A6; }
+.sheet.cards::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 0.2mm dashed #C9B8A6; }
+.card { padding: 8mm 8mm 6mm; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.card img { width: 89mm; height: 92mm; object-fit: cover; border-radius: 6mm; }
+.card.whole img { object-fit: contain; border-radius: 0; }
+.card img[src*="/owl."] { object-position: 50% 0; }
+.card img[src*="/zebra."] { object-position: 82% 50%; }
+.card img[src*="/green-sea-turtle."] { object-position: 70% 50%; }
+.card img[src*="/mute-swan."] { height: 84mm; margin: 4mm 0; object-position: 39% 50%; }
+.card img[src*="/emperor-penguin."] { width: 57.2mm; }
+.card img[src*="/cabbage-white-butterfly."] { height: 56.4mm; margin: 17.8mm 0; }
+.card strong { font-size: 30pt; line-height: 1.35; margin-top: 2mm; }
+.card .ask { font-size: 11pt; color: #806A59; }
+.card .credit { margin-top: auto; font-size: 5pt; color: #A39282; }
+
+/* State of a picture: .before = untouched, .after = touched. */
+.before .blanket, .before .reward, .before .burst, .before .eyes-shut { display: none; }
+.after .sleep .eyes-open, .after .pop .eyes-shut, .after .peek .eyes-shut { display: none; }
+.art > svg > .eyes-shut, .art > svg > g:not(.tap) .eyes-shut { display: none; }
+.lid, .riser { transform-box: fill-box; transform-origin: 100% 100%; }
+.after .peek .lid { transform: translateX(62%) rotate(9deg); }
+.after .peek .riser { transform: translateY(-150px); }
+
+@media screen {
+  body { background: #E9E1D5; padding: 12px; }
+  .sheet { background: #fff; margin: 0 auto 16px; }
+}
