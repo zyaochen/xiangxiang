@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>想想的纸书</title>
+  <link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+  <script>
+    // Print the pale night palette: fine.js reads the flag before it builds its
+    // gradients, so the paper sheets stay light on ink.
+    window.XX_PAPER = true;
+  </script>
+  <script src="../little/art.js"></script>
+  <script src="../little/fine.js"></script>
+  <script src="../little/books.js"></script>
+  <script>
+    // Keep the paper copy's <defs> identical to the reader's; only one copy may exist.
+    document.body.insertAdjacentHTML("afterbegin", SHARED_DEFS);
+  </script>
+  <script src="cards.js"></script>
+  <script src="sheet.js"></script>
+</body>
+</html>

@@ -16,6 +16,11 @@ svg { display: block; width: 100%; height: auto; }
 .book svg { pointer-events: none; }
 .book strong { display: block; font-size: 1.5rem; padding: 14px 20px 2px; }
 .book span { color: var(--muted); padding: 0 20px; }
+.print { margin-top: 30px; color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+.print h2 { color: var(--ink); font-size: 1.1rem; margin: 0 0 6px; }
+.print p { margin: 0 0 8px; }
+.print .pdfs { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 10px 0 12px; }
+.print .pdfs a { display: inline-block; background: var(--card); border-radius: 20px; padding: 8px 16px; text-decoration: none; font-weight: 700; color: var(--ink); box-shadow: 0 4px 12px rgba(90, 62, 34, 0.1); }
 .grown { margin-top: 30px; color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
 .grown h2 { color: var(--ink); font-size: 1.1rem; }
 

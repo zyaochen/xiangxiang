@@ -15,6 +15,20 @@
     <h1>想想的小小绘本</h1>
     <p class="lead">坐到怀里来，选一本。大人慢慢读，想想来点图。</p>
     <div id="books"></div>
+    <section class="print">
+      <h2>印出来玩</h2>
+      <p>想摸到纸书、想贴墙上看图？下面都能打印。</p>
+      <ul class="pdfs">
+        <li><a href="../print/pdf/goodnight.pdf">晚安，盖被被（PDF）</a></li>
+        <li><a href="../print/pdf/peekaboo.pdf">小兔，在哪里？（PDF）</a></li>
+        <li><a href="../print/pdf/myself.pdf">我自己来！（PDF）</a></li>
+        <li><a href="../print/pdf/animals.pdf">认动物（PDF）</a></li>
+        <li><a href="../print/pdf/food.pdf">水果和蔬菜（PDF）</a></li>
+        <li><a href="../print/pdf/vehicles.pdf">车车和飞机（PDF）</a></li>
+      </ul>
+      <p>绘本用 A4 纸横向单面打印，沿中线对折，印的一面朝外，就成了一本小书。认物卡用 A4 纸单面打印，沿虚线剪开。</p>
+      <p>认物卡的照片来自 Wikimedia Commons，作者与许可见 <a href="../print/CREDITS.md">照片来源</a>。</p>
+    </section>
     <section class="grown">
       <h2>给大人</h2>
       <p>一次一本就够，读几页停下也可以。孩子想反复读同一本，就反复读。画面不会自动翻页，也没有分数；每页下面的“给大人”是可选的小互动。</p>
@@ -41,7 +55,13 @@
   </main>
 
   <script src="art.js"></script>
+  <script src="fine.js"></script>
   <script src="books.js"></script>
+  <script>
+    // One shared <defs> block, written after fine.js defines it, so the reader
+    // and each page all paint against the same gradient ids.
+    document.body.insertAdjacentHTML("afterbegin", SHARED_DEFS);
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
