@@ -38,6 +38,17 @@ const num = (v) => +v.toFixed(1);
 //   owlbelly owl chest feathers   radial, cream -> warm linen
 //   duck     duck down            radial, pale yellow highlight -> gold
 //   duckbelly duck tummy          radial, cream -> soft yellow
+//   sun      day sun              radial, cream highlight -> butter
+//   moon     moon disc            radial, cream -> honey gold
+//   moonglow moon halo            radial, pale gold fading out
+//   daywall  day room wallpaper   linear, milk cream -> warm peach
+//   dayfloor day room floorboards linear, sand -> biscuit
+//   windowday day window sky      linear, pale aqua -> soft blue
+//   meadowsky meadow sky          linear, mist -> pale blue
+//   hill1    far meadow hill      linear, sage -> soft green
+//   hill2    near meadow hill     linear, green -> leaf green
+//   hillnight1 far night hill     linear, dusk teal -> deep pine
+//   hillnight2 near night hill    linear, deep teal -> night pine
 function buildSharedDefs() {
   const defs = [];
   const radial = (id, stops, cx = 0.4, cy = 0.3, r = 0.8) =>
@@ -70,6 +81,18 @@ function buildSharedDefs() {
   radial("xg-owlbelly", [[0, "#FFF8E8"], [1, "#EAD4B4"]]);
   radial("xg-duck", [[0, "#FFF6BE"], [0.6, "#FFE07A"], [1, "#EFBE55"]]);
   radial("xg-duckbelly", [[0, "#FFFBE4"], [1, "#F7E19A"]]);
+  radial("xg-sun", [[0, "#FFF7D2"], [0.6, "#FFE7A0"], [1, "#FFD977"]], 0.42, 0.38, 0.7);
+  radial("xg-moon", [[0, "#FFF9DC"], [0.55, "#FFEDA8"], [1, "#F6CE77"]], 0.38, 0.32, 0.78);
+  radial("xg-moonglow", [[0, "#FFF0B0", 0.5], [1, "#FFF0B0", 0]], 0.5, 0.5, 0.5);
+  linear("xg-daywall", "#FFF4E4", "#F7DFC2");
+  linear("xg-dayfloor", "#F4DAB6", "#E3C295");
+  linear("xg-windowday", "#D8EFF5", "#BEE3EC");
+  linear("xg-meadowsky", "#EAF7F5", "#CDE9EE");
+  linear("xg-hill1", "#D8ECBC", "#BCDD9C");
+  linear("xg-hill2", "#C4E0A2", "#A9CE88");
+  linear("xg-hillnight1", "#5E8078", "#476761");
+  linear("xg-hillnight2", "#4C6E66", "#395650");
+  radial("xg-skyhaze", [[0, "#7E8EC0", 0.42], [0.7, "#7E8EC0", 0.2], [1, "#7E8EC0", 0]], 0.5, 0.5, 0.5);
   return defs.join("");
 }
 // Skin outline for the two people, same warm tan as their cheek shadow.
@@ -202,6 +225,97 @@ function quilt(x0 = 222, y0 = 372, w = 356, pawsAt = [354, 446], pawFill = "url(
     return `<g transform="translate(${q.x},386)"><ellipse rx="19" ry="13" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${toes}</g>`;
   }).join("");
   return `<g class="blanket"><path d="M${x0},${y0 + 14} q${w / 2},-22 ${w},0 v88 q0,24 -26,26 q-${w / 2 - 26},12 -${w - 52},0 q-26,-2 -26,-26Z" fill="url(#xg-quilt)" stroke="#B9625E" stroke-width="2.5"/><path d="${seams}" stroke="#B9625E" stroke-width="2.2" fill="none" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/>${motifs}<path d="M${x0 - 3},${y0 + 14} q${w / 2 + 3},-28 ${w + 6},0 v18 q-${w / 2 + 3},-24 -${w + 6},0Z" fill="url(#xg-sheet)" stroke="#D8C3AC" stroke-width="2"/>${paws}</g>`;
+}
+
+// -- Scenes ----------------------------------------------------------------------
+// Day room, meadow and the night sky, plus the moon. Finer than the flat blocks
+// they replace, but paler and simpler than the characters so one face stays the
+// focus. Light comes from the top-left everywhere. Each scene owns a fixed seed.
+
+// Soft cloud puff made of overlapping ellipses with a pale blue underside.
+function cloudFine(x, y, s, R) {
+  const shade = `<ellipse cx="${num(x - 8 * s)}" cy="${num(y + 13 * s)}" rx="${num(62 * s)}" ry="${num(11 * s)}" fill="#BFDDE6" opacity=".55"/>`;
+  return `<g>${shade}<ellipse cx="${num(x - 46 * s)}" cy="${num(y + 2 * s)}" rx="${num(34 * s)}" ry="${num(20 * s)}" fill="#fff"/><ellipse cx="${num(x + 4 * s)}" cy="${num(y - 10 * s)}" rx="${num(40 * s)}" ry="${num(28 * s)}" fill="#fff"/><ellipse cx="${num(x + 52 * s)}" cy="${num(y + 4 * s)}" rx="${num(32 * s)}" ry="${num(19 * s)}" fill="#fff"/><ellipse cx="${num(x - 14 * s)}" cy="${num(y + 8 * s)}" rx="${num(52 * s)}" ry="${num(16 * s)}" fill="#F7FDFF"/></g>`;
+}
+
+// Daytime room the "myself" pages and peekaboo page 6 sit in: cream wallpaper
+// with faint hearts, floorboards, a sunny window with curtains, a plant and a
+// woven rug. Same footprint as the old dayRoom so page compositions keep working.
+function dayRoomFine() {
+  const R = seeded(20261235);
+  let paper = "";
+  for (let y = 40; y < 420; y += 62) {
+    for (let x = ((y / 62) % 2 | 0) * 36 + 24; x < 800; x += 72) {
+      paper += `M${x},${y} C${x - 10},${y - 9} ${x - 5},${y - 16} ${x},${y - 8} C${x + 5},${y - 16} ${x + 10},${y - 9} ${x},${y}Z`;
+    }
+  }
+  let boards = "";
+  for (let y = 446; y < 560; y += 28) boards += `M0,${y}H800`;
+  for (let i = 0; i < 12; i++) boards += `M${num(R() * 800)},${446 + (i % 4) * 28}v28`;
+  let weave = "";
+  for (let i = 0; i < 64; i++) {
+    const t = (i / 64) * 6.283;
+    weave += `M${num(400 + Math.cos(t) * 322)},${num(497 + Math.sin(t) * 40)}l${num(Math.cos(t) * 14)},${num(Math.sin(t) * 4)}`;
+  }
+  let rays = "";
+  for (let i = 0; i < 4; i++) rays += `M${592 + i * 26},236 L${430 + i * 60},470`;
+  const plant = `<g><ellipse cx="96" cy="492" rx="44" ry="11" fill="#C99E74" opacity=".35"/><path d="M74,418 Q72,380 64,356 Q86,372 92,410 M92,418 Q92,372 104,344 Q118,372 112,412 M108,420 Q124,392 142,382 Q136,410 118,424" fill="#8FB985" stroke="#6F9C6E" stroke-width="2" stroke-linejoin="round"/><path d="M62,420 Q96,412 130,420 L122,484 Q96,492 70,484Z" fill="#D9A98C" stroke="#B98367" stroke-width="2.4"/><path d="M62,420 Q96,430 130,420" stroke="#F2D3BE" stroke-width="5" fill="none" opacity=".8"/><path d="M84,444 Q96,452 108,444" stroke="#B98367" stroke-width="2" fill="none" opacity=".6"/></g>`;
+  return `<rect width="800" height="560" fill="url(#xg-daywall)"/><path d="${paper}" fill="#E2AE87" opacity=".13"/>
+    <rect y="428" width="800" height="132" fill="url(#xg-dayfloor)"/><path d="${boards}" stroke="#C49C70" stroke-width="2" opacity=".4"/><rect y="420" width="800" height="13" fill="#F7E2C6"/><path d="M0,421H800" stroke="#FFF8EC" stroke-width="2" opacity=".8"/>
+    <path d="${rays}" stroke="#FFF6DE" stroke-width="18" stroke-linecap="round" opacity=".16"/>
+    <circle cx="648" cy="104" r="120" fill="url(#xg-glow)" opacity=".55"/>
+    <rect x="560" y="52" width="180" height="172" rx="14" fill="url(#xg-windowday)"/>${cloudFine(612, 132, 0.72, R)}<circle cx="694" cy="104" r="31" fill="url(#xg-sun)" stroke="#F6D27F" stroke-width="2.4"/><path d="M694,62 v-10 M694,156 v-10 M652,104 h-10 M746,104 h-10 M664,74 l-7,-7 M731,74 l7,-7 M664,134 l-7,7 M731,134 l7,7" stroke="#F6D27F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M650,52V224M560,138H740" stroke="#FFF8EE" stroke-width="7"/><rect x="560" y="52" width="180" height="172" rx="14" fill="none" stroke="#FFF8EE" stroke-width="12"/><path d="M544,230H756" stroke="#D9B58C" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#F7D3C4" stroke="#D6A18E" stroke-width="2"><path d="M538,42 H592 Q588,126 552,162 Q562,196 554,232 H532Z"/><path d="M762,42 H708 Q712,126 748,162 Q738,196 746,232 H768Z"/></g><path d="M552,46 Q556,108 546,152 M570,46 Q570,106 554,144 M748,46 Q744,108 754,152 M730,46 Q730,106 746,144" stroke="#D6A18E" stroke-width="2" fill="none" opacity=".55"/><path d="M524,38H776" stroke="#C08E70" stroke-width="8" stroke-linecap="round"/>
+    ${heart(112, 108, 1.25, "#F6C9BA")}${heart(196, 168, 0.8, "#F6C9BA")}
+    <ellipse cx="400" cy="496" rx="326" ry="42" fill="#F4C4AE" opacity=".75"/><ellipse cx="400" cy="494" rx="304" ry="32" fill="none" stroke="#E6A892" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/><path d="${weave}" stroke="#E6A892" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    ${plant}`;
+}
+
+// Sunny meadow for peekaboo: soft gradient sky, layered clouds, two rolling hills
+// with a few grass tufts and small flowers. Seed fixed so pages match each other.
+function meadowFine() {
+  const R = seeded(20261236);
+  let tufts = "", dots = "";
+  for (let i = 0; i < 46; i++) {
+    const x = 20 + R() * 760, y = 420 + R() * 130, h = 8 + R() * 10;
+    tufts += `M${num(x)},${num(y)}q${num(-4 - R() * 3)},${num(-h * 0.6)} ${num(-7 - R() * 4)},${num(-h)} M${num(x)},${num(y)}q${num(R() * 4 - 2)},${num(-h * 0.6)} ${num(R() * 3 - 1)},${num(-h - 3)} M${num(x)},${num(y)}q${num(4 + R() * 3)},${num(-h * 0.6)} ${num(8 + R() * 4)},${num(-h + 1)}`;
+  }
+  for (let i = 0; i < 26; i++) dots += `<circle cx="${num(R() * 800)}" cy="${num(400 + R() * 150)}" r="${num(2 + R() * 2)}" fill="${["#FFF3C4", "#F9D5C8", "#FFFFFF"][i % 3]}" opacity=".85"/>`;
+  return `<rect width="800" height="560" fill="url(#xg-meadowsky)"/><circle cx="96" cy="72" r="150" fill="url(#xg-glow)" opacity=".7"/><circle cx="96" cy="72" r="46" fill="url(#xg-sun)" stroke="#F6D27F" stroke-width="2.4"/><path d="M96,14 v-10 M96,130 v10 M38,72 h-10 M154,72 h10 M55,31 l-7,-7 M137,31 l7,-7 M55,113 l-7,7 M137,113 l7,7" stroke="#F6D27F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    ${cloudFine(150, 108, 1.05, R)}${cloudFine(628, 128, 0.95, R)}${cloudFine(430, 66, 0.55, R)}
+    <path d="M0,356 Q200,300 420,342 T800,324 V560 H0Z" fill="url(#xg-hill1)" stroke="#BCDD9C" stroke-width="2"/>
+    <path d="M0,438 Q250,398 510,438 T800,424 V560 H0Z" fill="url(#xg-hill2)" stroke="#A9CE88" stroke-width="2"/>
+    <path d="${tufts}" stroke="#98C27A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>${dots}
+    ${flower(84, 492, 0.95, "#F7B7AE")}${flower(706, 500, 1.0, "#fff")}${flower(622, 466, 0.8, "#F7D07A")}${flower(246, 512, 0.7, "#CDB6E6")}`;
+}
+
+// Night sky for goodnight pages 1 and 5: deep gradient, faint horizon haze,
+// seeded stars, a handful of twinkling ones and soft far hills.
+function nightSkyFine() {
+  const R = seeded(20261237);
+  let stars = "", twinkles = "";
+  for (let i = 0; i < 40; i++) {
+    stars += `<circle cx="${num(R() * 800)}" cy="${num(20 + R() * 360)}" r="${num(0.8 + R() * 1.8)}" fill="#FFF3C4" opacity="${num(0.5 + R() * 0.5)}"/>`;
+  }
+  for (const [x, y, s, d] of [[90, 78, 1.3, 0], [212, 150, 0.8, 1.1], [332, 62, 1.0, 0.5], [478, 122, 0.8, 1.6], [716, 206, 1.1, 0.8]]) {
+    twinkles += `<g style="animation-delay:${d}s">${star(x, y, s)}</g>`;
+  }
+  return `<rect width="800" height="560" fill="url(#xg-sky)"/><ellipse cx="400" cy="440" rx="620" ry="230" fill="url(#xg-skyhaze)"/>
+    <g fill="#FFF3C4">${stars}</g>${twinkles}
+    <path d="M0,436 Q200,380 420,422 T800,406 V560 H0Z" fill="url(#xg-hillnight1)"/><path d="M0,494 Q260,454 520,490 T800,472 V560 H0Z" fill="url(#xg-hillnight2)"/>`;
+}
+
+// The moon with a gentle face: soft halo, craters, iris eyes whose lid hugs the
+// iris, blush and a small smile. Eyes carry both states like the other faces.
+function moonFine(x, y, s) {
+  const eyeOpen = (m) => `<ellipse cx="${m * 22}" cy="-4" rx="7.5" ry="9.5" fill="url(#xg-iris)"/><circle cx="${m * 22 + 2.6}" cy="-7.6" r="2.8" fill="#fff"/><circle cx="${m * 22 - 2.6}" cy="1" r="1.4" fill="#fff" opacity=".85"/>${lidLine(m * 22, -4, 7.5, 9.5, "#9A7434", 2.2)}`;
+  const eyeShut = (m) => `<path d="M${m * 22 - 9},-2 q9,9 18,0" stroke="#9A7434" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x},${y}) scale(${s})"><circle r="150" fill="url(#xg-moonglow)"/><circle r="66" fill="url(#xg-moon)" stroke="#E6BB66" stroke-width="2"/>
+    <g fill="#F3D58C" opacity=".5"><ellipse cx="-38" cy="26" rx="10" ry="7"/><ellipse cx="36" cy="-32" rx="8" ry="6"/><ellipse cx="44" cy="34" rx="12" ry="8"/><ellipse cx="-30" cy="-38" rx="6" ry="5"/></g>
+    <g class="eyes-open">${eyeOpen(-1)}${eyeOpen(1)}</g><g class="eyes-shut">${eyeShut(-1)}${eyeShut(1)}</g>
+    <circle cx="-40" cy="16" r="13" fill="url(#xg-blush)"/><circle cx="40" cy="16" r="13" fill="url(#xg-blush)"/>
+    <path d="M-13,22 Q0,35 13,22" stroke="#8A6234" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`;
 }
 
 // -- Bunny ---------------------------------------------------------------------
