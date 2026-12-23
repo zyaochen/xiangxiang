@@ -56,12 +56,12 @@ const BOOKS = [
       {
         text: ["想想也困了。", "亲亲左边，亲亲右边。"],
         tip: "读到这里，真的亲一亲：左脸一下，右脸一下。",
-        art: nightRoom + tap("妈妈和想想", "么么！", mum(290, 270, 1.3) + girl(480, 315, 1.05) + `<g class="reward">${heart(405, 185, 1.4)}${heart(480, 165, 0.9)}${heart(570, 205, 0.8)}</g>`),
+        art: nightRoomFine() + tap("妈妈和想想", "么么！", `<g transform="translate(290,270) scale(1.3)">${mumFine()}</g><g transform="translate(480,315) scale(1.05)">${girlFine()}</g><g class="reward">${heart(405, 185, 1.4)}${heart(480, 165, 0.9)}${heart(570, 205, 0.8)}</g>`),
       },
       {
         text: ["盖被被，抱抱小兔。", "晚安，想想。"],
         tip: "合上书，说一句每晚都一样的话，比如“妈妈在，睡吧”。",
-        art: nightRoom + `<rect x="150" y="215" width="500" height="250" rx="40" fill="#D9B48C"/><rect x="190" y="250" width="420" height="130" rx="40" fill="#FFF8EA"/>` + tap("想想", "晚安……", girl(330, 290, 1.05) + animal("bunny", 505, 325, 0.72) + blanket(400, 370, 500, 125, "#F2A49A"), { mode: "sleep" }),
+        art: nightRoomFine() + bed(150, 215, 500) + tap("想想", "晚安……", `<g transform="translate(330,290) scale(1.05)">${girlFine()}</g><g transform="translate(505,290) scale(0.72)">${bunnyFine()}</g>` + quilt(150, 401, 500, [305, 355, 480, 530]), { mode: "sleep" }),
       },
     ],
   },
