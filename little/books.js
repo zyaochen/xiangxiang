@@ -115,7 +115,7 @@ const BOOKS = [
       {
         text: ["大家抱一抱。", "再玩一次，好吗？"],
         tip: "孩子要“再来”就再来。同一本读很多遍，正是这个年纪喜欢的。",
-        art: meadow + tap("好朋友们", "抱一抱！", animal("bear", 165, 310, 0.88) + animal("cat", 300, 330, 0.85) + animal("frog", 535, 330, 0.85) + animal("duck", 665, 325, 0.85) + animal("bunny", 418, 320, 1) + `<g class="reward">${heart(300, 160, 1.4)}${heart(540, 170, 1.4)}${heart(170, 190, 1)}</g>`),
+        art: meadowFine() + tap("好朋友们", "抱一抱！", at(165, 310, 0.88, bearFine(0.22)) + at(300, 330, 0.85, catFine(0.22)) + at(535, 330, 0.85, frogFine()) + at(665, 325, 0.85, duckFine(0.22)) + at(418, 320, 1, bunnyFine(0.22)) + `<g class="reward">${heart(300, 160, 1.4)}${heart(540, 170, 1.4)}${heart(170, 190, 1)}</g>`),
       },
     ],
   },
@@ -153,7 +153,7 @@ const BOOKS = [
       {
         text: ["妈妈说：“我在这儿。”", "抱一抱，抱一抱。"],
         tip: "停下来抱一会儿，数五下呼吸，再翻页。",
-        art: dayRoom + tap("抱一抱", "抱抱！", mum(345, 255, 1.4) + girl(470, 320, 1.05) + `<g class="reward">${heart(490, 140, 1.6)}${heart(560, 95, 1)}${heart(220, 110, 1.1)}</g>`),
+        art: dayRoomFine() + tap("抱一抱", "抱抱！", at(300, 262, 1.4, mumFine(true) + at(122, 42, 0.75, girlFine()) + mumHugArmFine()) + `<g class="reward">${heart(490, 140, 1.6)}${heart(560, 95, 1)}${heart(220, 110, 1.1)}</g>`),
       },
       {
         text: ["再来一次。", "一块，两块，三块！"],
