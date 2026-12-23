@@ -1,5 +1,6 @@
 // Offline copy of the little books. Network first, so edits show up right away.
-const CACHE = "xiangxiang-little-v1";
+// Print PDFs under print/pdf/ are never listed here: they stay out of the offline cache.
+const CACHE = "xiangxiang-little-v2";
 const FILES = [
   "./",
   "style.css",
