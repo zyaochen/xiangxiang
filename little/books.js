@@ -36,7 +36,7 @@ const BOOKS = [
       {
         text: ["小猫困了。", "盖被被，晚安，小猫。"],
         tip: "点一下小猫，被子就盖上。可以一起轻轻拍三下。",
-        art: nightRoom + sleepy("小猫", "呼噜，呼噜……", "cat", "#F2A49A", "domestic-cat"),
+        art: nightRoomFine() + bed() + tap("小猫", "呼噜，呼噜……", `<g transform="translate(400,288) scale(1.12)">${catFine()}</g>` + quilt(), { mode: "sleep", sound: "domestic-cat" }),
       },
       {
         text: ["小熊困了。", "盖被被，晚安，小熊。"],

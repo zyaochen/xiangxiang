@@ -41,7 +41,13 @@
   </main>
 
   <script src="art.js"></script>
+  <script src="fine.js"></script>
   <script src="books.js"></script>
+  <script>
+    // One shared <defs> block, written after fine.js defines it, so the reader
+    // and each page all paint against the same gradient ids.
+    document.body.insertAdjacentHTML("afterbegin", SHARED_DEFS);
+  </script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@ const FILES = [
   "./",
   "style.css",
   "art.js",
+  "fine.js",
   "books.js",
   "app.js",
   "audio/domestic-cat.mp3",

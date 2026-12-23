@@ -7,7 +7,12 @@
 </head>
 <body>
   <script src="../little/art.js"></script>
+  <script src="../little/fine.js"></script>
   <script src="../little/books.js"></script>
+  <script>
+    // Keep the paper copy's <defs> identical to the reader's; only one copy may exist.
+    document.body.insertAdjacentHTML("afterbegin", SHARED_DEFS);
+  </script>
   <script src="cards.js"></script>
   <script src="sheet.js"></script>
 </body>
