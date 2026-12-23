@@ -7,28 +7,31 @@ const PAPER = {
   myself: { turn: [2, 3], draw: "画一画：今天我自己做了什么？" },
 };
 
-// Dark night scenes would drink a whole ink cartridge; use pale ones on paper.
-const PALE = {
-  "#3C4A74": "#D3DBF1", "#4F5D8A": "#E6EAF7", "#5E7C74": "#BAD2C4", "#4F6B66": "#BAD2C4",
-  "#5A5F86": "#E4E2F2", "#7C6A72": "#DDCDCB", "#35426B": "#A5B2DA", "#FFE08A": "#F6C94F",
+// On paper there is nothing to tap, so a few hints are reworded for the reader.
+// Each sits on the side of the leaf where it makes sense: before or after the turn.
+const PAPER_TIPS = {
+  "goodnight:2": { after: "翻过来，被子就盖上啦。可以一起轻轻拍三下。" },
+  "peekaboo:2": { before: "先读这一句，等孩子把这页翻过去，再读下一句。" },
+  "peekaboo:6": { before: "先别说答案，指一指露出来的耳朵，等三秒再翻。" },
+  "myself:3": { after: "用手指点一点泡泡，数一数有几个，再真的搓一搓手心和手背。" },
 };
-const pale = (art) => art.replace(/#[0-9A-F]{6}/g, (c) => PALE[c] || c);
+const paperTip = (book, page) => PAPER_TIPS[`${book.id}:${page}`];
 
 const picture = (art, state) => `<div class="art ${state}"><svg viewBox="0 0 800 560">${art}</svg></div>`;
 const words = (lines) => `<div class="words">${lines.map((t) => `<p>${t}</p>`).join("")}</div>`;
 
 function bookPages(book) {
   const { turn, draw } = PAPER[book.id];
-  const art = (p) => (book.night ? pale(p.art) : p.art);
   const cover = book.pages[book.id === "peekaboo" ? 6 : 0];
-  const pages = [{ cls: "cover", html: picture(art(cover), "before") + words([book.title]) }];
+  const pages = [{ cls: "cover", html: picture(cover.art, "before") + words([book.title]) }];
   book.pages.forEach((p, i) => {
-    if (turn.includes(i + 1)) {
-      if (pages.length % 2) throw new Error(`${book.id} page ${i + 1} must start a new leaf`);
-      pages.push({ html: picture(art(p), "before") + words([p.text[0]]) });
-      pages.push({ html: picture(art(p), "after") + words([p.text[1]]), tip: p.tip });
+    const n = i + 1, tips = paperTip(book, n);
+    if (turn.includes(n)) {
+      if (pages.length % 2) throw new Error(`${book.id} page ${n} must start a new leaf`);
+      pages.push({ html: picture(p.art, "before") + words([p.text[0]]), tip: tips && tips.before });
+      pages.push({ html: picture(p.art, "after") + words([p.text[1]]), tip: (tips && tips.after) || (tips ? null : p.tip) });
     } else {
-      pages.push({ html: picture(art(p), "after") + words(p.text), tip: p.tip });
+      pages.push({ html: picture(p.art, "after") + words(p.text), tip: p.tip });
     }
   });
   if (draw) pages.push({ html: `<div class="draw"></div>${words([draw])}` });

@@ -10,6 +10,40 @@ function seeded(seed) {
 }
 const num = (v) => +v.toFixed(1);
 
+// -- Night palette -------------------------------------------------------------
+// Night scenes and the gradients they use paint from named colours, so the same
+// drawing code runs against two palettes: the deep screen one in the reader, and
+// a pale one for printed sheets (print/sheet.html sets window.XX_PAPER before
+// this file loads) so the night pages stay light on ink. Day scenes never read
+// this table and look the same on both.
+const NIGHT_PALETTES = {
+  screen: {
+    wallTop: "#4C5282", wallBot: "#6D6C97", wallpaper: "#A9A6CF", wallpaperOp: ".14",
+    floorTop: "#8A6F70", floorBot: "#6B555F", floorLine: "#4E3D48", baseboard: "#B9A3AC", baseboardLine: "#E2D0D2",
+    woodTop: "#D8A878", woodBot: "#A87449", woodEdge: "#8B5D39", woodLight: "#F3CFA4", shadow: "#3E2A38",
+    windowFrame: "#D8B48C", windowSill: "#B98C62",
+    skyTop: "#222E5C", skyBot: "#4A5C96", haze: "#7E8EC0",
+    hillFarTop: "#5E8078", hillFarBot: "#476761", hillNearTop: "#4C6E66", hillNearBot: "#395650",
+    star: "#FFF3C4", twinkle: "#FFE08A", windowMoon: "#FFE9A6", windowHill: "#2C4650", curtainLine: "#A86F70",
+    rug: "#B9787A", rugStitch: "#D9A29B", rugLine: "#E6BDB0",
+    branch: "#6B5346", branchEdge: "#4E3C33", branchLight: "#8A7160", leaf: "#5E8F7E", leafEdge: "#47705F", leafVein: "#7FB29F",
+    quiltTop: "#F4AEA2", quiltBot: "#D97F78", quiltLine: "#B9625E",
+  },
+  paper: {
+    wallTop: "#DDE1F3", wallBot: "#E9EBF8", wallpaper: "#9C99C9", wallpaperOp: ".28",
+    floorTop: "#E3D6DB", floorBot: "#D4C5CE", floorLine: "#A693A0", baseboard: "#D9C9D2", baseboardLine: "#F7F1F4",
+    woodTop: "#F3DFC3", woodBot: "#D9B992", woodEdge: "#B08660", woodLight: "#FFF4E2", shadow: "#8E7D8A",
+    windowFrame: "#EAD3B0", windowSill: "#C9A57D",
+    skyTop: "#AFC3EA", skyBot: "#D9E4F8", haze: "#F2F6FE",
+    hillFarTop: "#C2DAC8", hillFarBot: "#AACBB3", hillNearTop: "#B6D2BC", hillNearBot: "#9DBFA8",
+    star: "#E2A93E", twinkle: "#E2A93E", windowMoon: "#F4C35E", windowHill: "#A9C2A9", curtainLine: "#D2A8A2",
+    rug: "#E6C5C7", rugStitch: "#F4E0E1", rugLine: "#F9EFEF",
+    branch: "#C9AE98", branchEdge: "#A78C79", branchLight: "#E6D5C4", leaf: "#B7D8C7", leafEdge: "#8FB8A5", leafVein: "#DCEFE4",
+    quiltTop: "#F7CAC3", quiltBot: "#E9A39D", quiltLine: "#C97A74",
+  },
+};
+const NIGHT = NIGHT_PALETTES[globalThis.XX_PAPER ? "paper" : "screen"];
+
 // -- Shared gradients ----------------------------------------------------------
 // One <defs> block, one id per gradient. Registry of everything pages may use:
 //   fur      kitten coat          radial, warm amber highlight -> caramel
@@ -60,11 +94,11 @@ function buildSharedDefs() {
   radial("xg-blush", [[0, "#F0857C", 0.6], [1, "#F0857C", 0]], 0.5, 0.5, 0.5);
   radial("xg-glow", [[0, "#FFE7A8", 0.75], [1, "#FFE7A8", 0]], 0.5, 0.5, 0.5);
   radial("xg-iris", [[0, "#7A5230"], [1, "#2E1C12"]], 0.5, 0.8);
-  linear("xg-wall", "#4C5282", "#6D6C97");
-  linear("xg-floor", "#8A6F70", "#6B555F");
-  linear("xg-wood", "#D8A878", "#A87449");
-  linear("xg-sky", "#222E5C", "#4A5C96");
-  linear("xg-quilt", "#F4AEA2", "#D97F78");
+  linear("xg-wall", NIGHT.wallTop, NIGHT.wallBot);
+  linear("xg-floor", NIGHT.floorTop, NIGHT.floorBot);
+  linear("xg-wood", NIGHT.woodTop, NIGHT.woodBot);
+  linear("xg-sky", NIGHT.skyTop, NIGHT.skyBot);
+  linear("xg-quilt", NIGHT.quiltTop, NIGHT.quiltBot);
   linear("xg-sheet", "#FFFDF6", "#E9DCCB");
   linear("xg-curtain", "#E8B7A6", "#C08985");
   radial("xg-bunnyfur", [[0, "#FFFDF9"], [0.6, "#F7EBDC"], [1, "#E8D2BC"]]);
@@ -90,9 +124,9 @@ function buildSharedDefs() {
   linear("xg-meadowsky", "#EAF7F5", "#CDE9EE");
   linear("xg-hill1", "#D8ECBC", "#BCDD9C");
   linear("xg-hill2", "#C4E0A2", "#A9CE88");
-  linear("xg-hillnight1", "#5E8078", "#476761");
-  linear("xg-hillnight2", "#4C6E66", "#395650");
-  radial("xg-skyhaze", [[0, "#7E8EC0", 0.42], [0.7, "#7E8EC0", 0.2], [1, "#7E8EC0", 0]], 0.5, 0.5, 0.5);
+  linear("xg-hillnight1", NIGHT.hillFarTop, NIGHT.hillFarBot);
+  linear("xg-hillnight2", NIGHT.hillNearTop, NIGHT.hillNearBot);
+  radial("xg-skyhaze", [[0, NIGHT.haze, 0.42], [0.7, NIGHT.haze, 0.2], [1, NIGHT.haze, 0]], 0.5, 0.5, 0.5);
   radial("xg-leaf", [[0, "#B5D88F"], [0.6, "#8FBB78"], [1, "#6F9E60"]], 0.38, 0.28, 0.85);
   linear("xg-bark", "#BE9268", "#93694A");
   linear("xg-card", "#E6BA84", "#C99560");
@@ -169,7 +203,7 @@ function wood(x, y, w, h, r, R) {
     const yy = y + 14 + (i * (h - 24)) / 12;
     grain += `M${x + 14},${num(yy)}q${num(w * 0.25)},${num(R() * 8 - 4)} ${num(w * 0.5)},0t${num(w * 0.5 - 28)},${num(R() * 6 - 3)}`;
   }
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#xg-wood)" stroke="#8B5D39" stroke-width="3"/><path d="${grain}" stroke="#8B5D39" stroke-width="1.6" fill="none" opacity=".4"/><path d="M${x + r},${y + 6} H${x + w - r}" stroke="#F3CFA4" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#xg-wood)" stroke="${NIGHT.woodEdge}" stroke-width="3"/><path d="${grain}" stroke="${NIGHT.woodEdge}" stroke-width="1.6" fill="none" opacity=".4"/><path d="M${x + r},${y + 6} H${x + w - r}" stroke="${NIGHT.woodLight}" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
 }
 
 // -- Bedroom -------------------------------------------------------------------
@@ -194,14 +228,14 @@ function nightRoomFine() {
     const t = (i / 120) * 6.283;
     rug += `M${num(400 + Math.cos(t) * 330)},${num(500 + Math.sin(t) * 38)}l${num(Math.cos(t) * 9)},${num(Math.sin(t) * 7 + 2)}`;
   }
-  return `<rect width="800" height="560" fill="url(#xg-wall)"/><path d="${paper}" fill="none" stroke="#A9A6CF" stroke-width="2" opacity=".14"/>
-    <rect y="428" width="800" height="132" fill="url(#xg-floor)"/><path d="${boards}" stroke="#4E3D48" stroke-width="2" opacity=".4"/><rect y="420" width="800" height="13" fill="#B9A3AC"/><path d="M0,421H800" stroke="#E2D0D2" stroke-width="2" opacity=".6"/>
+  return `<rect width="800" height="560" fill="url(#xg-wall)"/><path d="${paper}" fill="none" stroke="${NIGHT.wallpaper}" stroke-width="2" opacity="${NIGHT.wallpaperOp}"/>
+    <rect y="428" width="800" height="132" fill="url(#xg-floor)"/><path d="${boards}" stroke="${NIGHT.floorLine}" stroke-width="2" opacity=".4"/><rect y="420" width="800" height="13" fill="${NIGHT.baseboard}"/><path d="M0,421H800" stroke="${NIGHT.baseboardLine}" stroke-width="2" opacity=".6"/>
     <circle cx="690" cy="235" r="190" fill="url(#xg-glow)"/>
-    <rect x="72" y="52" width="176" height="176" rx="12" fill="url(#xg-sky)"/><g fill="#FFF3C4">${stars}</g><circle cx="190" cy="105" r="42" fill="url(#xg-glow)"/><path d="M196,82 a24,24 0 1 0 14,34 a20,20 0 0 1 -14,-34Z" fill="#FFE9A6"/><path d="M72,206 q30,-22 60,-8 t60,-6 t56,4 v32 H72Z" fill="#2C4650"/>
-    <path d="M160,52V228M72,140H248" stroke="#D8B48C" stroke-width="7"/><rect x="72" y="52" width="176" height="176" rx="12" fill="none" stroke="#D8B48C" stroke-width="11"/><path d="M60,236H260" stroke="#B98C62" stroke-width="12" stroke-linecap="round"/>
-    <g fill="url(#xg-curtain)" stroke="#A86F70" stroke-width="2"><path d="M50,40 H112 Q108,130 66,170 Q78,205 70,246 H44Z"/><path d="M270,40 H208 Q212,130 254,170 Q242,205 250,246 H276Z"/></g><path d="M66,44 Q70,110 58,160 M86,44 Q86,110 68,150 M254,44 Q250,110 262,160 M234,44 Q234,110 252,150" stroke="#A86F70" stroke-width="2" fill="none" opacity=".6"/><path d="M36,38H284" stroke="#8B5D39" stroke-width="8" stroke-linecap="round"/>
-    <ellipse cx="400" cy="502" rx="330" ry="38" fill="#B9787A"/><path d="${rug}" stroke="#D9A29B" stroke-width="3" stroke-linecap="round"/><ellipse cx="400" cy="500" rx="300" ry="30" fill="none" stroke="#E6BDB0" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
-    ${wood(630, 330, 120, 112, 10, R)}<rect x="646" y="356" width="88" height="34" rx="6" fill="none" stroke="#8B5D39" stroke-width="2.5"/><circle cx="690" cy="373" r="5" fill="#F3CFA4"/>
+    <rect x="72" y="52" width="176" height="176" rx="12" fill="url(#xg-sky)"/><g fill="${NIGHT.star}">${stars}</g><circle cx="190" cy="105" r="42" fill="url(#xg-glow)"/><path d="M196,82 a24,24 0 1 0 14,34 a20,20 0 0 1 -14,-34Z" fill="${NIGHT.windowMoon}"/><path d="M72,206 q30,-22 60,-8 t60,-6 t56,4 v32 H72Z" fill="${NIGHT.windowHill}"/>
+    <path d="M160,52V228M72,140H248" stroke="${NIGHT.windowFrame}" stroke-width="7"/><rect x="72" y="52" width="176" height="176" rx="12" fill="none" stroke="${NIGHT.windowFrame}" stroke-width="11"/><path d="M60,236H260" stroke="${NIGHT.windowSill}" stroke-width="12" stroke-linecap="round"/>
+    <g fill="url(#xg-curtain)" stroke="${NIGHT.curtainLine}" stroke-width="2"><path d="M50,40 H112 Q108,130 66,170 Q78,205 70,246 H44Z"/><path d="M270,40 H208 Q212,130 254,170 Q242,205 250,246 H276Z"/></g><path d="M66,44 Q70,110 58,160 M86,44 Q86,110 68,150 M254,44 Q250,110 262,160 M234,44 Q234,110 252,150" stroke="${NIGHT.curtainLine}" stroke-width="2" fill="none" opacity=".6"/><path d="M36,38H284" stroke="${NIGHT.woodEdge}" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="400" cy="502" rx="330" ry="38" fill="${NIGHT.rug}"/><path d="${rug}" stroke="${NIGHT.rugStitch}" stroke-width="3" stroke-linecap="round"/><ellipse cx="400" cy="500" rx="300" ry="30" fill="none" stroke="${NIGHT.rugLine}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+    ${wood(630, 330, 120, 112, 10, R)}<rect x="646" y="356" width="88" height="34" rx="6" fill="none" stroke="${NIGHT.woodEdge}" stroke-width="2.5"/><circle cx="690" cy="373" r="5" fill="${NIGHT.woodLight}"/>
     <path d="M678,326 q-8,-30 12,-46 q20,16 12,46Z" fill="#8FB9A8" stroke="#5E8979" stroke-width="2"/><path d="M652,280 L668,214 H712 L728,280Z" fill="#FFE7AE" stroke="#D9B06A" stroke-width="2.5" stroke-linejoin="round"/><path d="M672,220 l-10,54 M690,218 v56 M708,220 l10,54" stroke="#E8C27C" stroke-width="2"/>`;
 }
 
@@ -212,7 +246,7 @@ function nightRoomFine() {
 function bed(x = 222, y = 186, w = 356) {
   const R = seeded(20261224);
   const h = 296;
-  return `<ellipse cx="${x + w / 2}" cy="${y + 298}" rx="${w * 0.55}" ry="16" fill="#3E2A38" opacity=".35"/>${wood(x, y, w, h, 42, R)}<rect x="${x + 28}" y="${y + 40}" width="${w - 56}" height="236" rx="38" fill="url(#xg-sheet)"/><path d="M${x + 68},${y + 76} q${(w - 136) / 2},-34 ${w - 136},0 q18,50 0,84 q-${(w - 136) / 2},26 -${w - 136},0 q-18,-40 0,-84Z" fill="#FFFDF8" stroke="#DCC8B0" stroke-width="2.5"/><path d="M${x + 78},${y + 90} q10,14 4,28 M${x + w - 78},${y + 90} q-12,12 -6,30 M${x + 90},${y + 148} q20,2 30,-6 M${x + w - 90},${y + 148} q-18,2 -28,-6" stroke="#DCC8B0" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<ellipse cx="${x + w / 2}" cy="${y + 298}" rx="${w * 0.55}" ry="16" fill="${NIGHT.shadow}" opacity=".35"/>${wood(x, y, w, h, 42, R)}<rect x="${x + 28}" y="${y + 40}" width="${w - 56}" height="236" rx="38" fill="url(#xg-sheet)"/><path d="M${x + 68},${y + 76} q${(w - 136) / 2},-34 ${w - 136},0 q18,50 0,84 q-${(w - 136) / 2},26 -${w - 136},0 q-18,-40 0,-84Z" fill="#FFFDF8" stroke="#DCC8B0" stroke-width="2.5"/><path d="M${x + 78},${y + 90} q10,14 4,28 M${x + w - 78},${y + 90} q-12,12 -6,30 M${x + 90},${y + 148} q20,2 30,-6 M${x + w - 90},${y + 148} q-18,2 -28,-6" stroke="#DCC8B0" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
 }
 
 // The patchwork quilt over whoever is sleeping. Geometry follows the bed:
@@ -242,7 +276,7 @@ function quilt(x0 = 222, y0 = 372, w = 356, pawsAt = [354, 446], pawFill = "url(
     const toes = q.toes === false ? "" : `<path d="M-6,2v7M4,2v7" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
     return `<g transform="translate(${q.x},386)"><ellipse rx="19" ry="13" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${toes}</g>`;
   }).join("");
-  return `<g class="blanket"><path d="M${x0},${y0 + 14} q${w / 2},-22 ${w},0 v88 q0,24 -26,26 q-${w / 2 - 26},12 -${w - 52},0 q-26,-2 -26,-26Z" fill="url(#xg-quilt)" stroke="#B9625E" stroke-width="2.5"/><path d="${seams}" stroke="#B9625E" stroke-width="2.2" fill="none" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/>${motifs}<path d="M${x0 - 3},${y0 + 14} q${w / 2 + 3},-28 ${w + 6},0 v18 q-${w / 2 + 3},-24 -${w + 6},0Z" fill="url(#xg-sheet)" stroke="#D8C3AC" stroke-width="2"/>${paws}</g>`;
+  return `<g class="blanket"><path d="M${x0},${y0 + 14} q${w / 2},-22 ${w},0 v88 q0,24 -26,26 q-${w / 2 - 26},12 -${w - 52},0 q-26,-2 -26,-26Z" fill="url(#xg-quilt)" stroke="${NIGHT.quiltLine}" stroke-width="2.5"/><path d="${seams}" stroke="${NIGHT.quiltLine}" stroke-width="2.2" fill="none" stroke-dasharray="6 5" stroke-linecap="round" opacity=".7"/>${motifs}<path d="M${x0 - 3},${y0 + 14} q${w / 2 + 3},-28 ${w + 6},0 v18 q-${w / 2 + 3},-24 -${w + 6},0Z" fill="url(#xg-sheet)" stroke="#D8C3AC" stroke-width="2"/>${paws}</g>`;
 }
 
 // -- Scenes ----------------------------------------------------------------------
@@ -314,13 +348,13 @@ function nightSkyFine() {
   const R = seeded(20261237);
   let stars = "", twinkles = "";
   for (let i = 0; i < 40; i++) {
-    stars += `<circle cx="${num(R() * 800)}" cy="${num(20 + R() * 360)}" r="${num(0.8 + R() * 1.8)}" fill="#FFF3C4" opacity="${num(0.5 + R() * 0.5)}"/>`;
+    stars += `<circle cx="${num(R() * 800)}" cy="${num(20 + R() * 360)}" r="${num(0.8 + R() * 1.8)}" fill="${NIGHT.star}" opacity="${num(0.5 + R() * 0.5)}"/>`;
   }
   for (const [x, y, s, d] of [[90, 78, 1.3, 0], [212, 150, 0.8, 1.1], [332, 62, 1.0, 0.5], [478, 122, 0.8, 1.6], [716, 206, 1.1, 0.8]]) {
-    twinkles += `<g style="animation-delay:${d}s">${star(x, y, s)}</g>`;
+    twinkles += `<g style="animation-delay:${d}s">${at(x, y, s, `<path class="twinkle" d="${STAR}" fill="${NIGHT.twinkle}" stroke="${NIGHT.twinkle}" stroke-width="3" stroke-linejoin="round"/>`)}</g>`;
   }
   return `<rect width="800" height="560" fill="url(#xg-sky)"/><ellipse cx="400" cy="440" rx="620" ry="230" fill="url(#xg-skyhaze)"/>
-    <g fill="#FFF3C4">${stars}</g>${twinkles}
+    <g fill="${NIGHT.star}">${stars}</g>${twinkles}
     <path d="M0,436 Q200,380 420,422 T800,406 V560 H0Z" fill="url(#xg-hillnight1)"/><path d="M0,494 Q260,454 520,490 T800,472 V560 H0Z" fill="url(#xg-hillnight2)"/>`;
 }
 
@@ -339,10 +373,10 @@ function moonFine(x, y, s) {
 // Branch the owl sits on in goodnight page 5: one thick limb with a smaller
 // twig, leaves that read as dark teal in the night palette.
 function treeBranchFine() {
-  return `<path d="M-10,486 Q240,438 520,462 T810,448 V520 Q500,500 240,504 T-10,530Z" fill="#6B5346" stroke="#4E3C33" stroke-width="3"/>
-    <path d="M-10,492 Q240,444 520,468 T810,454" stroke="#8A7160" stroke-width="4" fill="none" opacity=".7"/>
-    <g fill="#5E8F7E" stroke="#47705F" stroke-width="2"><ellipse cx="86" cy="440" rx="48" ry="21"/><ellipse cx="690" cy="430" rx="52" ry="21"/><ellipse cx="744" cy="478" rx="42" ry="18"/><ellipse cx="150" cy="486" rx="34" ry="15"/></g>
-    <path d="M52,440 q34,-10 68,0 M658,430 q32,-10 64,0 M712,478 q30,-8 62,0" stroke="#7FB29F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  return `<path d="M-10,486 Q240,438 520,462 T810,448 V520 Q500,500 240,504 T-10,530Z" fill="${NIGHT.branch}" stroke="${NIGHT.branchEdge}" stroke-width="3"/>
+    <path d="M-10,492 Q240,444 520,468 T810,454" stroke="${NIGHT.branchLight}" stroke-width="4" fill="none" opacity=".7"/>
+    <g fill="${NIGHT.leaf}" stroke="${NIGHT.leafEdge}" stroke-width="2"><ellipse cx="86" cy="440" rx="48" ry="21"/><ellipse cx="690" cy="430" rx="52" ry="21"/><ellipse cx="744" cy="478" rx="42" ry="18"/><ellipse cx="150" cy="486" rx="34" ry="15"/></g>
+    <path d="M52,440 q34,-10 68,0 M658,430 q32,-10 64,0 M712,478 q30,-8 62,0" stroke="${NIGHT.leafVein}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
 }
 
 // -- Props -----------------------------------------------------------------------
