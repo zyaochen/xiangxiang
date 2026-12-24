@@ -26,7 +26,11 @@ svg { display: block; width: 100%; height: auto; }
 
 #reader { max-width: 940px; margin: 0 auto; padding: 12px 16px 24px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.bar button { width: 52px; height: 52px; border-radius: 50%; font-size: 1.35rem; }
+.bar-right { display: flex; align-items: center; gap: 8px; }
+.bar button { width: 52px; height: 52px; border-radius: 50%; font-size: 1.35rem; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.bar button.speaking { background: var(--accent); color: #FFFCF5; box-shadow: 0 0 0 6px rgba(201, 103, 91, 0.22); transform: scale(1.06); }
+#words { text-align: center; cursor: pointer; border-radius: 18px; padding: 4px 10px; transition: background 0.2s; }
+#words:hover { background: rgba(201, 103, 91, 0.08); }
 #dots { display: flex; gap: 8px; }
 #dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); opacity: 0.35; }
 #dots i.now { background: var(--accent); opacity: 1; transform: scale(1.4); }

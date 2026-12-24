@@ -9,6 +9,7 @@
     theme: "day",
     font: "md",
     stage: "k1", // k1 (小班 3-4) | k2 (中班 4-5) | k3 (大班 5-6)
+    voiceOn: true,
     habits: {},
     score: 0,
   };
@@ -33,9 +34,25 @@
     }
   }
 
-  // Gentle synthesized chime via Web Audio API (no external audio required).
+  // Gentle synthesized chime + Xiaoxiao neural voice playback.
   let audioCtx = null;
+  let neuralAudio = null;
+  function playVoiceClip(stem) {
+    if (!pref.voiceOn) return;
+    try {
+      if (neuralAudio) {
+        neuralAudio.pause();
+        neuralAudio.currentTime = 0;
+      }
+      neuralAudio = new Audio(`little/audio/voice/${stem}.mp3`);
+      neuralAudio.volume = 0.9;
+      neuralAudio.play().catch(() => {});
+    } catch (_) {
+      // Optional neural voice feedback.
+    }
+  }
   function playChime(ok) {
+    if (!pref.voiceOn) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -579,6 +596,22 @@
     applyThemeAndFont();
   });
 
+  const btnVoice = document.getElementById("btn-voice");
+  function syncVoiceBtn() {
+    if (!btnVoice) return;
+    btnVoice.textContent = pref.voiceOn ? "🔊 语音" : "🔇 静音";
+    btnVoice.setAttribute("aria-pressed", pref.voiceOn ? "true" : "false");
+  }
+  if (btnVoice) {
+    btnVoice.addEventListener("click", () => {
+      pref.voiceOn = !pref.voiceOn;
+      if (!pref.voiceOn && neuralAudio) neuralAudio.pause();
+      savePref();
+      syncVoiceBtn();
+    });
+    syncVoiceBtn();
+  }
+
   // Score badge
   function bumpScore() {
     pref.score = (pref.score || 0) + 1;
@@ -665,6 +698,7 @@
       b.addEventListener("click", () => {
         if (opt.ok) {
           playChime(true);
+          playVoiceClip("hub_great");
           bumpScore();
           b.classList.add("is-ok");
           fb.className = "mg-feedback ok";
@@ -672,6 +706,7 @@
           fb.querySelector(".mg-next-inline").addEventListener("click", onNext);
         } else {
           playChime(false);
+          playVoiceClip("hub_try");
           b.classList.add("is-no");
           fb.className = "mg-feedback hint";
           fb.textContent = `💡 ${hintMsg}`;
@@ -721,9 +756,13 @@
         <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/">🌙 去听 120 篇双语故事</a>
       </div>
       <div class="mg-feedback hint">💬 爸妈练表达小妙招：${tip}</div>`;
-    gameBoard.querySelector("#mg-spin").addEventListener("click", renderStorySpinner);
+    gameBoard.querySelector("#mg-spin").addEventListener("click", () => {
+      playVoiceClip("hub_story");
+      renderStorySpinner();
+    });
     gameBoard.querySelector("#mg-story-done").addEventListener("click", () => {
       playChime(true);
+      playVoiceClip("hub_great");
       bumpScore();
       const fb = gameBoard.querySelector(".mg-feedback");
       fb.className = "mg-feedback ok";
@@ -899,6 +938,7 @@
         pref.habits[h.id] = !pref.habits[h.id];
         if (pref.habits[h.id]) {
           playChime(true);
+          playVoiceClip("hub_star");
           bumpScore();
         } else {
           savePref();

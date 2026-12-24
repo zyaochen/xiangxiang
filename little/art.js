@@ -92,7 +92,7 @@ function mum(x, y, s) {
 
 const STAR = "M0,-10 L2.900,-3.200 L10,-3 L4.500,1.700 L6.300,9 L0,5 L-6.300,9 L-4.500,1.700 L-10,-3 L-2.900,-3.200Z";
 const star = (x, y, s) => at(x, y, s, `<path class="twinkle" d="${STAR}" fill="#FFE08A" stroke="#FFE08A" stroke-width="3" stroke-linejoin="round"/>`);
-const heart = (x, y, s, c) => at(x, y, s, `<path d="M0,16 C-34,-6 -18,-30 0,-14 C18,-30 34,-6 0,16Z" fill="${c || "#F28C82"}"/>`);
+const heart = (x, y, s, c) => at(x, y, s, `<path d="M0,16 C-34,-6 -18,-30 0,-14 C18,-30 34,-6 0,16Z" fill="${c || "url(#xg-heart)"}" stroke="${c ? "none" : "#C45D54"}" stroke-width="${c ? "0" : "1.4"}" stroke-linejoin="round"/>${c ? "" : '<ellipse cx="-10" cy="-10" rx="5.5" ry="3.2" transform="rotate(-24 -10 -10)" fill="#FFF8F5" opacity="0.62"/>'}`);
 const flower = (x, y, s, c) => at(x, y, s, `<g fill="${c}"><circle cy="-11" r="9"/><circle cx="10.500" cy="-3" r="9"/><circle cx="6.500" cy="9" r="9"/><circle cx="-6.500" cy="9" r="9"/><circle cx="-10.500" cy="-3" r="9"/></g><circle r="7" fill="#FFE08A"/>`);
 const moon = (x, y, s) => at(x, y, s, `<circle r="92" fill="#FFF0B8" opacity=".16"/><circle r="66" fill="#FFE9A6"/>${at(0, 4, 0.9, OPEN_EYES + SHUT_EYES)}<path d="M-12,22 q12,11 24,0" fill="none" stroke="${LINE}" stroke-width="4" stroke-linecap="round"/>${CHEEKS}`);
 const blanket = (x, y, w, h, c) => `<g class="blanket"><rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="30" fill="${c}"/><rect x="${x - w / 2}" y="${y}" width="${w}" height="26" rx="13" fill="#FFF8EA"/>${heart(x - w / 4, y + h * 0.6, 0.8, "#FFF8EA")}${heart(x, y + h * 0.6, 0.8, "#FFF8EA")}${heart(x + w / 4, y + h * 0.6, 0.8, "#FFF8EA")}</g>`;
