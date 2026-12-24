@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>想想的六馆家庭全书 · 3–6 岁亲子共读与离线游乐场</title>
-  <meta name="description" content="献给想想妈妈和想想的 3–6 岁六馆家庭全书：自然万物大百科、3–6 岁成长手账、世界地图游历馆、名画古典乐手作馆、城市生活社会馆、中国文化与时间长河馆。零广告、护眼三色温、纯本机保存、支持离线与 A4 无屏打印。">
+  <title>想想的 3–6 岁成长游乐场 · 幼儿交互游戏、有声绘本与父母知识库</title>
+  <meta name="description" content="献给想想的 3–6 岁零广告亲子交互游乐场：点一点互动小绘本、数感闯关、看图练表达、安全好习惯小剧场、有声双语故事与六大主题游乐场；底部附爸爸妈妈的六馆折叠电子书知识库与小/中/大班 3 年学前路线图。">
   <meta name="theme-color" content="#C85A32">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23FAF6EE'/><text x='32' y='44' text-anchor='middle' font-size='36'>🎠</text></svg>">
   <style>
     :root {
       --bg: #FAF6EE;
@@ -16,6 +17,8 @@
       --line: #E6DAC6;
       --accent: #C85A32;
       --accent-soft: #FDECE4;
+      --ok: #1F6E4A;
+      --ok-soft: #E5F5EC;
       --shadow: 0 6px 22px rgba(90, 62, 34, 0.07);
       --radius: 18px;
       --font-scale: 1;
@@ -39,125 +42,166 @@
       --line: #3F362D;
       --accent: #E2875A;
       --accent-soft: #3D2B22;
+      --ok: #52B788;
+      --ok-soft: #1E3329;
       --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
     }
     body.font-lg { --font-scale: 1.09; }
     body.font-xl { --font-scale: 1.18; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: calc(16px * var(--font-scale)); }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.65;
       transition: background 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    .shell { max-width: 1120px; margin: 0 auto; padding: 1.2rem 1.15rem 3.5rem; }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 1.1rem 1.1rem 3.5rem; }
 
-    /* Top utility bar */
+    /* Topbar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 1rem;
+      gap: 0.65rem;
+      padding: 0.65rem 0.95rem;
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      margin-bottom: 1.2rem;
+      border-radius: 16px;
+      margin-bottom: 1.1rem;
     }
     .brand-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--accent);
     }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .stage-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+    .stage-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .stage-btn.active { background: var(--accent); color: #fff; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
     .ctrl-btn {
       font: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
       background: var(--surface-soft);
       border: 1.5px solid var(--line);
       border-radius: 999px;
-      padding: 0.36rem 0.82rem;
+      padding: 0.34rem 0.76rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .ctrl-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .star-counter {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+    }
 
     /* Hero */
     .hero {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: 22px;
-      padding: 1.65rem 1.75rem;
+      padding: 1.55rem 1.7rem;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.92fr);
-      gap: 1.6rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.88fr);
+      gap: 1.5rem;
       align-items: center;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
     @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 1.25rem; }
+      .hero { grid-template-columns: 1fr; padding: 1.2rem; }
     }
     .eyebrow {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--accent);
       background: var(--accent-soft);
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-    .hero h1 {
-      font-size: clamp(1.6rem, 3.4vw, 2.3rem);
-      line-height: 1.28;
-      letter-spacing: 0.02em;
       margin-bottom: 0.65rem;
     }
-    .hero-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.3vw, 2.2rem);
+      line-height: 1.26;
+      margin-bottom: 0.6rem;
+    }
+    .hero-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.8rem; }
+    .stage-focus {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-radius: 12px;
+      padding: 0.5rem 0.8rem;
       margin-bottom: 1rem;
     }
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .stat-pill {
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 0.3rem 0.68rem;
-      color: var(--ink);
-    }
-    .hero-art svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 16px;
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-art svg { width: 100%; height: auto; display: block; border-radius: 16px; }
 
-    /* Tonight 3-min pick */
+    /* Buttons */
+    .btn-main, .btn-sub {
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.52rem 0.98rem;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .btn-main { background: var(--card-accent, var(--accent)); color: #fff; }
+    .btn-sub { background: var(--surface-soft); color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-main:hover, .btn-sub:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Tonight bar */
     .tonight {
       background: var(--surface);
       border: 1.5px dashed var(--accent);
       border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 1.45rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -165,55 +209,245 @@
       gap: 0.85rem;
     }
     .tonight-title { font-weight: 800; font-size: 0.98rem; color: var(--accent); }
-    .tonight-sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.18rem; }
-    .tonight-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tonight-sub { font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; }
+    .tonight-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
-    /* Little picture books */
-    .little {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: var(--surface);
-      border: 1.5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
-      color: inherit;
-      text-decoration: none;
-    }
-    .little-ico { font-size: 2.4rem; line-height: 1; }
-    .little strong { display: block; font-size: 1.1rem; }
-    .little-sub { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 0.18rem; }
-
-    /* Pavilion grid */
+    /* Section headings */
     .sec-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 0.5rem;
-      margin-bottom: 0.95rem;
+      margin: 1.65rem 0 0.85rem;
     }
-    .sec-head h2 { font-size: 1.25rem; }
+    .sec-head h2 { font-size: 1.26rem; }
     .sec-head span { font-size: 0.84rem; color: var(--muted); }
 
+    /* Built-in Kid Play Stage */
+    .play-stage {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.6rem;
+    }
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .game-tab {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 0.62rem 0.75rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .game-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .game-board {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .mg-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .mg-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+    .mg-prompt { font-size: 1.08rem; font-weight: 800; line-height: 1.45; }
+    .mg-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 2.35rem;
+      padding: 0.75rem;
+      background: var(--surface);
+      border-radius: 14px;
+    }
+    .mg-compare {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .mg-plate {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.75rem;
+      font-size: 1.7rem;
+    }
+    .mg-plate b { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .mg-vs { font-weight: 900; color: var(--accent); }
+    .mg-shapes, .mg-clock { display: flex; justify-content: center; gap: 1rem; padding: 0.5rem; background: var(--surface); border-radius: 14px; }
+    .mg-tenframe {
+      text-align: center;
+      font-size: 1.7rem;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 0.85rem;
+    }
+    .mg-tenframe .mg-op { font-weight: 900; color: var(--accent); margin: 0 0.3rem; }
+    .mg-tenframe .mg-dim { opacity: 0.25; }
+    .mg-tenframe .mg-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+    .mg-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.6rem;
+    }
+    .mg-options-col { grid-template-columns: 1fr; }
+    .mg-opt-btn {
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.78rem 0.95rem;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .mg-options-col .mg-opt-btn { text-align: left; font-size: 0.92rem; }
+    .mg-opt-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .mg-opt-btn.is-ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+    .mg-opt-btn.is-no { border-color: #D97706; opacity: 0.72; }
+    .mg-big-char { font-size: 2rem; line-height: 1.1; }
+    .mg-feedback {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .mg-feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .mg-feedback.hint { background: var(--accent-soft); color: var(--ink); }
+    .mg-next-inline {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--ok);
+      color: #fff;
+      cursor: pointer;
+    }
+    .mg-spinner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+    }
+    .mg-slot {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .mg-slot span { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .mg-slot strong { font-size: 1rem; }
+    .mg-scaffold {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 0.32rem;
+    }
+    .mg-scene-ico { font-size: 2.6rem; text-align: center; line-height: 1.1; }
+    .mg-pinyin {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.9rem;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 0.85rem;
+    }
+    .mg-pinyin span { background: var(--accent-soft); color: var(--accent); padding: 0.2rem 0.7rem; border-radius: 10px; font-weight: 900; }
+    .mg-pinyin strong { background: var(--ok-soft); color: var(--ok); padding: 0.2rem 0.8rem; border-radius: 10px; }
+    .mg-actions-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    /* Daily Habits Strip */
+    .habit-box {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+    .habit-stars { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+    .habit-pill {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.82rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .habit-pill.done { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+    /* Play Islands Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.6rem;
     }
     .pav-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-top: 4px solid var(--card-accent, var(--accent));
       border-radius: var(--radius);
-      padding: 1.25rem 1.25rem 1.1rem;
+      padding: 1.15rem 1.2rem 1.05rem;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 0.6rem;
+      transition: transform 0.2s ease;
     }
     .pav-card:hover { transform: translateY(-3px); }
     .pav-top { display: flex; align-items: center; gap: 0.7rem; }
@@ -228,66 +462,126 @@
       font-size: 1.65rem;
       flex-shrink: 0;
     }
-    .pav-title { font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
-    .pav-age { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
-    .pav-desc { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .pav-title { font-size: 1.06rem; font-weight: 800; line-height: 1.3; }
+    .pav-age { font-size: 0.78rem; color: var(--muted); margin-top: 0.08rem; }
+    .pav-desc { font-size: 0.87rem; color: var(--muted); flex: 1; }
     .pav-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .chip {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 0.16rem 0.56rem;
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--ink);
     }
-    .pav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding-top: 0.6rem;
-      border-top: 1px dashed var(--line);
+    .pav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.55rem; border-top: 1px dashed var(--line); }
+
+    /* English Media Ladder */
+    .en-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 2rem;
     }
-    .btn-main, .btn-sub {
-      text-decoration: none;
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+    .pill-tab {
+      font: inherit;
       font-size: 0.82rem;
-      font-weight: 700;
-      padding: 0.42rem 0.82rem;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-    .btn-main {
-      background: var(--card-accent, var(--accent));
-      color: #fff;
-    }
-    .btn-sub {
+      font-weight: 800;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
       background: var(--surface-soft);
       color: var(--ink);
-      border: 1px solid var(--line);
+      cursor: pointer;
     }
-    .btn-main:hover, .btn-sub:hover { opacity: 0.9; transform: translateY(-1px); }
+    .pill-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .en-tip { font-size: 0.86rem; font-weight: 700; color: var(--accent); margin-bottom: 0.75rem; }
+    .en-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem; }
+    .en-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .en-item-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .en-item p { font-size: 0.82rem; color: var(--muted); flex: 1; }
 
-    /* Family reading tips */
+    /* Parent Knowledge Base Separator */
+    .parents-zone {
+      margin-top: 2.4rem;
+      padding-top: 1.8rem;
+      border-top: 2.5px dashed var(--line);
+    }
+    .parents-banner {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .parents-banner > strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .parents-banner p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Roadmap */
+    .rm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+    .rm-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+    }
+    .rm-card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .rm-card ul { padding-left: 1.15rem; font-size: 0.83rem; color: var(--muted); display: grid; gap: 0.35rem; }
+
+    /* Compact Parent Ebook Shelf */
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .kb-row {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .kb-row strong { display: block; font-size: 0.94rem; margin-bottom: 0.15rem; }
+    .kb-row span { font-size: 0.8rem; color: var(--muted); }
+    .kb-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
     .tips-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.95rem;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.6rem;
     }
     .tip-box {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 1rem 1.1rem;
+      padding: 0.9rem 1rem;
     }
-    .tip-box h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
-    .tip-box p { font-size: 0.84rem; color: var(--muted); }
+    .tip-box h3 { font-size: 0.92rem; margin-bottom: 0.3rem; }
+    .tip-box p { font-size: 0.82rem; color: var(--muted); }
 
     footer {
       text-align: center;
-      padding-top: 1.4rem;
+      padding-top: 1.2rem;
       border-top: 1.5px solid var(--line);
       font-size: 0.8rem;
       color: var(--muted);
@@ -296,171 +590,177 @@
 </head>
 <body>
   <div class="shell">
-    <nav class="topbar" aria-label="阅读偏好设置">
-      <span class="brand-tag">🏠 想想的六馆家庭全书 · 3–6 岁</span>
+    <nav class="topbar" aria-label="阶段与护眼设置">
+      <span class="brand-tag">🎠 想想的成长游乐场 · 3–6 岁</span>
+      <div class="stage-switch" role="group" aria-label="选择幼儿园阶段">
+        <button class="stage-btn active" type="button" data-stage-btn="k1">🌱 小班</button>
+        <button class="stage-btn" type="button" data-stage-btn="k2">🌼 中班</button>
+        <button class="stage-btn" type="button" data-stage-btn="k3">🚀 大班</button>
+      </div>
       <div class="controls">
-        <button id="btn-theme" class="ctrl-btn" type="button" title="切换无波点暖纸 / 暖杏护眼 / 柔和暗夜">☀️ 暖纸护眼</button>
-        <button id="btn-font" class="ctrl-btn" type="button" title="切换标准 / 大字 / 特大字号">A 标准字号</button>
+        <span class="star-counter" title="今天和想想一起攒的小星星">⭐ <span id="star-score">0</span></span>
+        <button id="btn-theme" class="ctrl-btn" type="button">☀️ 暖纸</button>
+        <button id="btn-font" class="ctrl-btn" type="button">A 标准</button>
+        <a class="ctrl-btn" href="#parents-kb">📚 父母知识库</a>
       </div>
     </nav>
 
     <header class="hero">
       <div>
-        <span class="eyebrow">献给想想妈妈和想想的 3–6 岁私享书房</span>
-        <h1>六座会讲故事的家庭启蒙小馆</h1>
+        <span class="eyebrow">幼儿主舞台 · 零广告 · 纯本机护眼陪伴</span>
+        <h1>点一点、听一听，和想想玩着长大</h1>
         <p class="hero-desc">
-          自然、语言数感、世界地图、名画古典乐、城市生活、中国文化——六套互相关联的零广告家庭绘本与离线互动游乐场。每馆都有 3 岁指着看、4 岁为什么、5–6 岁小科学家三层温柔口播，支持一键离线缓存与 A4 无屏打印。
+          这里首先是一座陪想想每天玩 10 分钟的<strong>幼儿交互游乐场</strong>——点图有回应的小绘本、数感小闯关、看图练表达转盘、安全好习惯剧场与有声双语故事；给爸妈查方法的<strong>六馆精简电子书知识库</strong>与<strong>小/中/大班 3 年路线图</strong>静静收在页面下方。
         </p>
-        <div class="hero-stats">
-          <span class="stat-pill">🌿 240 万物 · 60 真自然音</span>
-          <span class="stat-pill">🎠 120 双语故事 · 600 英语词 · 200 象形字</span>
-          <span class="stat-pill">🌍 中国 34 省 + 世界 48 国</span>
-          <span class="stat-pill">🎨 51 传世名画 · 42 古典乐</span>
-          <span class="stat-pill">🏙️ 12 建筑 · 36 职业 · 24 食谱</span>
-          <span class="stat-pill">🏮 12 节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史</span>
+        <div class="stage-focus" id="stage-focus-line">🌱 小班（3–4 岁）重点：培养阅读与英语兴趣 · 每天 3 个象形字 · 一眼识数/比大小/识图形</div>
+        <div class="hero-cta">
+          <a class="btn-main" href="little/">🐰 玩《想想的小小绘本》</a>
+          <a class="btn-sub" href="#play-stage">🎮 就在首页玩 30 秒小游戏 ↓</a>
+          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/">🌙 听晓晓有声双语故事</a>
         </div>
       </div>
 
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 380 250" width="380" height="250" focusable="false">
+        <svg viewBox="0 0 380 245" width="380" height="245" focusable="false">
           <defs>
             <linearGradient id="hub-sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#FFF2DF" />
               <stop offset="100%" stop-color="#FAF6EE" />
             </linearGradient>
           </defs>
-          <rect x="4" y="4" width="372" height="242" rx="18" fill="url(#hub-sky)" stroke="#E6DAC6" stroke-width="2" />
-          <!-- Warm sun -->
-          <circle cx="318" cy="50" r="24" fill="#FBBF24" opacity="0.9" />
-          <g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round">
-            <line x1="318" y1="16" x2="318" y2="21" /><line x1="318" y1="79" x2="318" y2="84" />
-            <line x1="284" y1="50" x2="289" y2="50" /><line x1="347" y1="50" x2="352" y2="50" />
+          <rect x="4" y="4" width="372" height="237" rx="18" fill="url(#hub-sky)" stroke="#E6DAC6" stroke-width="2" />
+          <circle cx="322" cy="48" r="22" fill="#FBBF24" opacity="0.92" />
+          <path d="M4,200 Q110,165 205,188 T376,180 L376,241 L4,241 Z" fill="#D9F0DF" />
+          <g transform="translate(22,34)">
+            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#C85A32" stroke-width="2" />
+            <text x="51" y="29" text-anchor="middle" font-size="22">🐰</text>
+            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#C85A32">交互小绘本</text>
           </g>
-          <!-- Gentle rolling hill -->
-          <path d="M4,205 Q110,168 205,192 T376,184 L376,246 L4,246 Z" fill="#D9F0DF" />
-          <!-- Six little pavilion badges arranged like a cozy bookshelf town -->
-          <g transform="translate(26,42)">
-            <rect width="98" height="62" rx="12" fill="#FFFDF8" stroke="#1F6E4A" stroke-width="2" />
-            <text x="49" y="30" text-anchor="middle" font-size="22">🌿</text>
-            <text x="49" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1F6E4A">自然大百科</text>
+          <g transform="translate(139,24)">
+            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#1F6E4A" stroke-width="2" />
+            <text x="51" y="29" text-anchor="middle" font-size="22">🍓</text>
+            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1F6E4A">数感小闯关</text>
           </g>
-          <g transform="translate(141,30)">
-            <rect width="98" height="62" rx="12" fill="#FFFDF8" stroke="#C85A32" stroke-width="2" />
-            <text x="49" y="30" text-anchor="middle" font-size="22">🎠</text>
-            <text x="49" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#C85A32">3–6 成长手账</text>
+          <g transform="translate(256,88)">
+            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#7C4DBA" stroke-width="2" />
+            <text x="51" y="29" text-anchor="middle" font-size="22">🎤</text>
+            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7C4DBA">故事练表达</text>
           </g>
-          <g transform="translate(256,96)">
-            <rect width="98" height="62" rx="12" fill="#FFFDF8" stroke="#1D6FA5" stroke-width="2" />
-            <text x="49" y="30" text-anchor="middle" font-size="22">🌍</text>
-            <text x="49" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1D6FA5">世界地图馆</text>
+          <g transform="translate(22,114)">
+            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#1D6FA5" stroke-width="2" />
+            <text x="51" y="29" text-anchor="middle" font-size="22">🎧</text>
+            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1D6FA5">英语磨耳朵</text>
           </g>
-          <g transform="translate(26,120)">
-            <rect width="98" height="62" rx="12" fill="#FFFDF8" stroke="#7C4DBA" stroke-width="2" />
-            <text x="49" y="30" text-anchor="middle" font-size="22">🎨</text>
-            <text x="49" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#7C4DBA">名画古典乐</text>
+          <g transform="translate(139,104)">
+            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#0891B2" stroke-width="2" />
+            <text x="51" y="29" text-anchor="middle" font-size="22">🛡️</text>
+            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#0891B2">习惯与安全</text>
           </g>
-          <g transform="translate(141,108)">
-            <rect width="98" height="62" rx="12" fill="#FFFDF8" stroke="#0891B2" stroke-width="2" />
-            <text x="49" y="30" text-anchor="middle" font-size="22">🏙️</text>
-            <text x="49" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#0891B2">城市生活馆</text>
-          </g>
-          <g transform="translate(141,178)">
-            <rect width="98" height="54" rx="12" fill="#FFFDF8" stroke="#C23616" stroke-width="2" />
-            <text x="30" y="34" text-anchor="middle" font-size="20">🏮</text>
-            <text x="64" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#C23616">中国文化</text>
+          <g transform="translate(139,178)">
+            <rect width="102" height="48" rx="14" fill="#FFFDF8" stroke="#C23616" stroke-width="2" />
+            <text x="28" y="30" text-anchor="middle" font-size="18">🏮</text>
+            <text x="66" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#C23616">识字与古诗</text>
           </g>
         </svg>
       </div>
     </header>
 
-    <section class="tonight" id="tonight-box" aria-label="今晚 3 分钟家庭共读推荐">
+    <section class="tonight" aria-label="今晚陪玩组合推荐">
       <div>
-        <div class="tonight-title" id="tonight-title">🌙 今晚 3 分钟家庭共读小建议</div>
-        <div class="tonight-sub" id="tonight-sub">每天只需选 1 座小馆、看 1 张卡或听 1 首曲子，15 分钟就收书远眺。</div>
+        <div class="tonight-title" id="tonight-title">🌱 小班今晚 10 分钟陪玩组合</div>
+        <div class="tonight-sub" id="tonight-sub">点 1 本《小小绘本》→ 玩 2 题一眼识数 → 磨耳朵听 1 首《Super Simple Songs》</div>
       </div>
       <div class="tonight-actions" id="tonight-actions"></div>
     </section>
 
-    <a class="little" href="little/">
-      <span class="little-ico" aria-hidden="true">🐰</span>
-      <span>
-        <strong>想想的小小绘本（两岁半起）</strong>
-        <span class="little-sub">《晚安，盖被被》《小兔，在哪里？》《我自己来！》三本短绘本，每页一两句话，点一点图会有回应。</span>
-      </span>
-    </a>
-
-    <div class="sec-head">
-      <h2>📚 六座家庭启蒙馆（电子书 + 离线游乐场）</h2>
-      <span>点击「互动游乐场」直接玩，点击「读电子书」看完整章节与亲子问答</span>
+    <!-- Built-in 4 Kid-First Mini-Games -->
+    <div class="sec-head" id="play-stage">
+      <h2>🎮 就在首页玩 · 30 秒亲子交互试玩台</h2>
+      <span>切换顶部「小班 / 中班 / 大班」会自动调整难度与题型，大按钮专为幼儿手指设计</span>
     </div>
+    <section class="play-stage" aria-label="幼儿交互小游戏试玩台">
+      <div class="game-tabs" role="tablist">
+        <button class="game-tab active" type="button" data-game-tab="math">🍓 快乐数感闯关</button>
+        <button class="game-tab" type="button" data-game-tab="story">🎤 看图编故事（练表达）</button>
+        <button class="game-tab" type="button" data-game-tab="safety">🛡️ 好习惯与安全小剧场</button>
+        <button class="game-tab" type="button" data-game-tab="literacy">🏮 识字 / 拼音 / 古诗</button>
+      </div>
+      <div class="game-board" id="game-board"></div>
+    </section>
 
-    <section class="grid" aria-label="六馆书架">
+    <!-- Daily Habits & Sports Star Check-in -->
+    <section class="habit-box" aria-label="想想今日小星星打卡">
+      <strong>⭐ 想想今天的「好习惯 &amp; 小运动」打卡（让想想自己点亮星星，仅存本机）</strong>
+      <div class="habit-stars" id="habit-stars"></div>
+    </section>
+
+    <!-- Interactive Play Islands (Playgrounds First, No Ebook Clutter) -->
+    <div class="sec-head">
+      <h2>🎪 想想的互动游乐场（点开直接玩）</h2>
+      <span>全屏大卡片、真实音效与温柔女声，告别枯燥大段文字</span>
+    </div>
+    <section class="grid" aria-label="幼儿互动游乐场入口">
+      <article class="pav-card" style="--card-accent:#C85A32;">
+        <div class="pav-top">
+          <div class="pav-ico">🐰</div>
+          <div>
+            <div class="pav-title">想想的小小绘本（两岁半起）</div>
+            <div class="pav-age">点图互动 · 睡前安抚 / 躲猫猫 / 自己穿袜子</div>
+          </div>
+        </div>
+        <p class="pav-desc">
+          《晚安，盖被被》《小兔，在哪里？》《我自己来！》三本手绘矢量小绘本，每页只有一两句短话，点一点屏幕就有盖被、翻草丛、泡泡、真实猫呼噜与蛙鸣回应。
+        </p>
+        <div class="pav-chips">
+          <span class="chip">点图有回应</span>
+          <span class="chip">3 段真实自然音</span>
+          <span class="chip">飞行模式离线玩</span>
+        </div>
+        <div class="pav-links">
+          <a class="btn-main" href="little/">🐰 立刻翻开小绘本</a>
+          <a class="btn-sub" href="print/pdf/goodnight.pdf">🖨️ 打印纸质绘本</a>
+        </div>
+      </article>
+
+      <article class="pav-card" style="--card-accent:#E05D38;">
+        <div class="pav-top">
+          <div class="pav-ico">🌙</div>
+          <div>
+            <div class="pav-title">有声双语故事 · 600 词卡 · 200 象形字</div>
+            <div class="pav-age">语数英核心游乐场 · 晓晓 &amp; Jenny 妈妈般温柔配音</div>
+          </div>
+        </div>
+        <p class="pav-desc">
+          120 篇双图双语睡前故事（一键听温柔女声）、600 张带图英文词卡跟读、200 个象形汉字画谜（小班每天 3 字轻松认）、新加坡 CPA 十格阵数感屋与情绪安全岛。
+        </p>
+        <div class="pav-chips">
+          <span class="chip">120 有声双语故事</span>
+          <span class="chip">600 英语词跟读</span>
+          <span class="chip">200 象形字</span>
+        </div>
+        <div class="pav-links">
+          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-3to6/playground/">🎮 打开成长游乐场</a>
+        </div>
+      </article>
+
       <article class="pav-card" style="--card-accent:#1F6E4A;">
         <div class="pav-top">
           <div class="pav-ico">🌿</div>
           <div>
-            <div class="pav-title">自然万物大百科</div>
-            <div class="pav-age">科学自然 · 动物 / 植物 / 恐龙 / 天气 / 星空 / 人体</div>
+            <div class="pav-title">听声音猜动物 · 自然万物博物馆</div>
+            <div class="pav-age">自然探索 · 60 段真实音效 · 240 高清实拍</div>
           </div>
         </div>
         <p class="pav-desc">
-          240 张高清实拍 + 8 幅恐龙彩色复原 + 19 幅水彩科普图 + 60 段真实自然音效。支持听声音猜动物、和想想比身高、24 组易混物种对照与睡前熄屏电台。
+          听狮吼、鲸歌、蝉鸣猜动物，用「想想身高尺」比比长颈鹿和恐龙有多高，还能盖探险护照印章、贴想想自己在动物园拍的照片，睡前开熄屏自然电台。
         </p>
         <div class="pav-chips">
-          <span class="chip">240 万物词条</span>
-          <span class="chip">60 段真音效</span>
+          <span class="chip">听真音猜动物</span>
           <span class="chip">恐龙彩色复原</span>
+          <span class="chip">探险护照盖章</span>
         </div>
         <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-encyclopedia/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/#print">🖨️ A4 打印</a>
-        </div>
-      </article>
-
-      <article class="pav-card" style="--card-accent:#C85A32;">
-        <div class="pav-top">
-          <div class="pav-ico">🎠</div>
-          <div>
-            <div class="pav-title">3–6 岁成长手账</div>
-            <div class="pav-age">日常成长 · 双语故事 / 英语词卡 / 象形汉字 / 数感情绪</div>
-          </div>
-        </div>
-        <p class="pav-desc">
-          按月龄自动生长的成长雷达：120 篇双图双语睡前故事（240 幅手绘插画）、600 张带图核心英语词卡、200 个象形汉字魔法台、新加坡 CPA 数感屋与情绪安全岛。
-        </p>
-        <div class="pav-chips">
-          <span class="chip">120 双语故事</span>
-          <span class="chip">600 英语词卡</span>
-          <span class="chip">200 象形字</span>
-        </div>
-        <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-3to6/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/#print">🖨️ A4 打印</a>
-        </div>
-      </article>
-
-      <article class="pav-card" style="--card-accent:#1D6FA5;">
-        <div class="pav-top">
-          <div class="pav-ico">🌍</div>
-          <div>
-            <div class="pav-title">世界地图与中国游历馆</div>
-            <div class="pav-age">地理人文 · 中国 34 省 + 七大洲 48 国实拍</div>
-          </div>
-        </div>
-        <p class="pav-desc">
-          先走遍中国 34 个省级行政区，再飞跃七大洲探访 48 个国家与极地奇观。配 16 项中国与世界地理之最对比尺、12 个高铁飞机无屏游戏、实时地球昼夜小钟与 20+ 种语言你好发音墙。
-        </p>
-        <div class="pav-chips">
-          <span class="chip">中国 34 省 + 世界 48 国</span>
-          <span class="chip">16 项地理之最</span>
-          <span class="chip">昼夜小钟 &amp; 护照</span>
-        </div>
-        <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-atlas/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-atlas/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-atlas/playground/#print">🖨️ A4 护照</a>
+          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/">🎮 打开自然博物馆</a>
         </div>
       </article>
 
@@ -468,22 +768,20 @@
         <div class="pav-top">
           <div class="pav-ico">🎨</div>
           <div>
-            <div class="pav-title">名画、古典乐与亲子手作馆</div>
-            <div class="pav-age">美育启蒙 · 东西方公版名画 + 古典乐精选 + 季节手作</div>
+            <div class="pav-title">红黄蓝调色盘 &amp; 听古典乐辨乐器</div>
+            <div class="pav-age">音乐美术 · 中班起音乐律动与周末亲子手作</div>
           </div>
         </div>
         <p class="pav-desc">
-          51 幅东西方传世公版名画高清实图、42 段开放许可古典乐（配 42 张黑胶音乐会插画）与 30 张 4 步分步详案四季亲子手作卡。支持红黄蓝调色盘、听声辨乐器与看画猜名。
+          用手指混色玩红黄蓝调色实验、听 42 段开放许可古典乐猜动物和乐器、放大镜看 51 幅传世公版名画，还有 30 张 4 步四季周末手作卡。
         </p>
         <div class="pav-chips">
-          <span class="chip">51 幅传世名画</span>
-          <span class="chip">42 段古典乐</span>
+          <span class="chip">调色盘互动</span>
+          <span class="chip">42 段真古典乐</span>
           <span class="chip">30 张四季手作</span>
         </div>
         <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-art-music/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-art-music/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-art-music/playground/#print">🖨️ A4 手作卡</a>
+          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-art-music/playground/">🎮 打开艺术游乐场</a>
         </div>
       </article>
 
@@ -491,22 +789,20 @@
         <div class="pav-top">
           <div class="pav-ico">🏙️</div>
           <div>
-            <div class="pav-title">城市运转与生活社会馆</div>
-            <div class="pav-age">生活社会 · 社区建筑 / 暖心职业 / 安全食谱 / 财商食育</div>
+            <div class="pav-title">小小商店找零 · 彩虹餐盘 &amp; 急救模拟</div>
+            <div class="pav-age">生活与财商 · 大班认钱找零 · 3 个急救号码演练</div>
           </div>
         </div>
         <p class="pav-desc">
-          12 座社区建筑实拍、36 位城市职业人与 24 道零明火安全食谱（全配 60 张专属水彩插画 + 详案弹窗）、3 套急救模拟剧本与 30 张情景问答卡，附小小商店找零与彩虹餐盘。
+          在客厅玩小小商店买菜找零、给挑食变魔法的彩虹餐盘、认识 12 座社区建筑和 36 位暖心职业叔叔阿姨，还有 24 道零明火安全食谱与 30 张情景抢答卡。
         </p>
         <div class="pav-chips">
-          <span class="chip">12 建筑 · 36 职业</span>
-          <span class="chip">24 安全食谱</span>
-          <span class="chip">30 好奇问答</span>
+          <span class="chip">小小商店认钱</span>
+          <span class="chip">彩虹餐盘</span>
+          <span class="chip">110/119/120 演练</span>
         </div>
         <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-city-life/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-city-life/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-city-life/playground/#print">🖨️ A4 任务卡</a>
+          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-city-life/playground/">🎮 打开城市游乐场</a>
         </div>
       </article>
 
@@ -514,120 +810,154 @@
         <div class="pav-top">
           <div class="pav-ico">🏮</div>
           <div>
-            <div class="pav-title">中国文化与时间长河馆</div>
-            <div class="pav-age">中华传统 · 节日节气 / 十二生肖 / 经典成语 / 神话历史</div>
+            <div class="pav-title">中华小宇宙 &amp; 世界环球护照</div>
+            <div class="pav-age">文化与地理 · 100 篇成语神话历史 · 34 省 + 48 国</div>
           </div>
         </div>
         <p class="pav-desc">
-          12 个传统节日、12 生肖双面故事、60 句经典成语、20 个中华神话、20 个真实历史趣事、16 张古今对比卡（140 张全配专属水彩插画）与 24 节气完整物候轮盘，把中华五千年讲成每晚 3 分钟睡前故事。
+          玩 12 生肖、60 成语、20 神话、20 历史趣味抢答和古今翻翻卡；还能在世界地图馆点亮中国 34 省足迹、拨动实时地球昼夜小钟、听 20+ 种语言说你好。
         </p>
         <div class="pav-chips">
-          <span class="chip">140 张专属水彩插画</span>
-          <span class="chip">60 成语 · 20 神话 · 20 历史</span>
-          <span class="chip">24 节气物候轮盘</span>
+          <span class="chip">成语神话历史抢答</span>
+          <span class="chip">点亮中国 34 省</span>
+          <span class="chip">地球昼夜小钟</span>
         </div>
         <div class="pav-links">
-          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-culture-time/playground/">🎮 互动游乐场</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-culture-time/">📖 读电子书</a>
-          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-culture-time/playground/#print">🖨️ A4 闪卡</a>
+          <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-culture-time/playground/">🏮 中国文化游乐场</a>
+          <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-atlas/playground/">🌍 世界地图游乐场</a>
         </div>
       </article>
     </section>
 
-    <section class="tips-grid" aria-label="家庭共读与安全底线">
-      <div class="tip-box">
-        <h3>👀 护眼节奏：15 分钟就远眺</h3>
-        <p>3–6 岁小眼睛最珍贵。建议每次只进 1 座馆、读 2–3 张卡片就收起屏幕，或用各馆的 A4 打印中心打出来离手玩。</p>
+    <!-- English Listening Media Ladder -->
+    <div class="sec-head">
+      <h2>🎧 英语磨耳朵阶梯片单（兴趣第一 · 尊重语言静默期）</h2>
+      <span>按小班 → 中班 → 大班自然过渡，中班下学期再引入 1v1 外教开口</span>
+    </div>
+    <section class="en-panel" aria-label="英语磨耳朵四阶片单">
+      <div class="pill-tabs" role="tablist">
+        <button class="pill-tab active" type="button" data-en-tab="tpr">🎵 1. TPR 儿歌</button>
+        <button class="pill-tab" type="button" data-en-tab="starter">🐣 2. 入门动画</button>
+        <button class="pill-tab" type="button" data-en-tab="levelup">🦊 3. 能力提升</button>
+        <button class="pill-tab" type="button" data-en-tab="fluent">🐷 4. 流利运用 &amp; 分级</button>
       </div>
-      <div class="tip-box">
-        <h3>✈️ 飞机高铁无网离线</h3>
-        <p>每座游乐场右上角都配「📥 一键离线包」，提前在 Wi-Fi 下点一下，外出飞行模式也能随时听古典乐、看名画和自然图鉴。</p>
+      <div id="en-ladder-body"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARENT KNOWLEDGE BASE (Strictly Separated Below the Kid Stage)   -->
+    <!-- ================================================================ -->
+    <section class="parents-zone" id="parents-kb" aria-label="给爸爸妈妈的家庭知识库">
+      <div class="parents-banner">
+        <strong>📚 给爸爸妈妈的家庭知识库（电子书 · 3 年学前路线图 · A4 无屏打印）</strong>
+        <p>
+          下面区域专为<strong>父母备课、查方法、打纸质卡</strong>设计——6 座电子书均已完成默认折叠瘦身，打开先看 30 秒速查与口播，深度原理和典故按需展开，不给孩子直接刷长文。
+        </p>
       </div>
-      <div class="tip-box">
-        <h3>🔒 纯本机隐私零上传</h3>
-        <p>想想的打卡足迹、收藏清单、成长照片与出生年月全部只保存在自家手机或电脑本地，绝不上传任何服务器，也无广告追踪。</p>
+
+      <div class="sec-head">
+        <h2>🗺️ 幼儿园 3 年学前规划路线图（语数英 + 运动兴趣 + 生活安全）</h2>
+        <span>小班抓习惯兴趣 · 中班稳步拓展 · 大班收官学前目标（拼音/古诗/写字/20以内加减）</span>
       </div>
-      <div class="tip-box">
-        <h3>📜 全部媒体开放许可</h3>
-        <p>所有实拍照片、公版名画与古典乐音频均采自开放许可资源（Public Domain / CC0 / CC BY / CC BY-SA），各馆均附完整署名清单。</p>
+      <div class="pill-tabs" role="tablist">
+        <button class="pill-tab active" type="button" data-rm-tab="k1">🌱 小班（3–4 岁）</button>
+        <button class="pill-tab" type="button" data-rm-tab="k2">🌼 中班（4–5 岁）</button>
+        <button class="pill-tab" type="button" data-rm-tab="k3">🚀 大班（5–6 岁）</button>
       </div>
+      <div class="rm-grid" id="roadmap-grid"></div>
+
+      <div class="sec-head">
+        <h2>📖 六馆父母电子书知识库 &amp; A4 无屏打印中心</h2>
+        <span>已全部升级默认折叠排版，手机查阅零压力</span>
+      </div>
+      <div class="kb-grid">
+        <div class="kb-row">
+          <div>
+            <strong>🎠 3–6 岁成长手账（父母育儿百科）</strong>
+            <span>心理安全感 · 英语 600 词 · 新加坡 CPA · 象形字</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/#print">🖨️ 打印</a>
+          </div>
+        </div>
+        <div class="kb-row">
+          <div>
+            <strong>🌿 自然万物大百科（户外备课手册）</strong>
+            <span>240 物种三龄口播 · 24 对易混 · 自然安全红线</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-encyclopedia/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/#print">🖨️ 打印</a>
+          </div>
+        </div>
+        <div class="kb-row">
+          <div>
+            <strong>🌍 世界地图与中国游历馆</strong>
+            <span>中国 34 省 + 世界 48 国 · 高铁无屏游戏</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-atlas/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-atlas/playground/#print">🖨️ 护照</a>
+          </div>
+        </div>
+        <div class="kb-row">
+          <div>
+            <strong>🎨 名画、古典乐与亲子手作馆</strong>
+            <span>51 公版名画 · 42 古典乐 · 30 张手作详案</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-art-music/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-art-music/playground/#print">🖨️ 手作</a>
+          </div>
+        </div>
+        <div class="kb-row">
+          <div>
+            <strong>🏙️ 城市运转与生活社会馆</strong>
+            <span>12 建筑 · 36 职业 · 24 零明火食谱 · 3 急救剧本</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-city-life/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-city-life/playground/#print">🖨️ 任务卡</a>
+          </div>
+        </div>
+        <div class="kb-row">
+          <div>
+            <strong>🏮 中国文化与时间长河馆</strong>
+            <span>12 节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史</span>
+          </div>
+          <div class="kb-links">
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-culture-time/">📖 电子书</a>
+            <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-culture-time/playground/#print">🖨️ 闪卡</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="tips-grid" aria-label="家庭护眼与隐私底线">
+        <div class="tip-box">
+          <h3>👀 护眼节奏：每次 10–15 分钟</h3>
+          <p>小眼睛最珍贵！每次陪想想玩 1 个小游戏或读 1 本小绘本就远眺窗外，尽量多用 A4 打印纸质卡离屏玩。</p>
+        </div>
+        <div class="tip-box">
+          <h3>✈️ 飞机高铁离线零流量</h3>
+          <p>《小小绘本》与六大游乐场均支持离线缓存，提前在家 Wi-Fi 打开一次，出门飞行模式也能听声音看图鉴。</p>
+        </div>
+        <div class="tip-box">
+          <h3>🔒 纯本机隐私零上传</h3>
+          <p>小星星积分、每日习惯打卡、成长足迹与阶段偏好全部只保存在自家本机浏览器，零广告、无账号、绝不上传。</p>
+        </div>
+        <div class="tip-box">
+          <h3>📜 全部素材开放许可</h3>
+          <p>实拍图、公版名画与自然/古典乐音效均来自开放许可来源（PD / CC0 / CC BY / CC BY-SA），各仓库均附完整署名。</p>
+        </div>
+      </section>
     </section>
 
     <footer>
-      献给想想和妈妈的六馆家庭全书 · 零广告纯本机陪伴 · 2026 年 12 月精修版
+      献给想想和妈妈的家庭成长游乐场 &amp; 父母知识库 · 零广告纯本机陪伴 · 2026 年 12 月升级版
     </footer>
   </div>
 
-  <script>
-    (function () {
-      const KEY = "xiangxiang_hub_pref_v1";
-      const pref = (() => {
-        try { return Object.assign({ theme: "day", font: "md" }, JSON.parse(localStorage.getItem(KEY) || "{}")); }
-        catch { return { theme: "day", font: "md" }; }
-      })();
-
-      const btnTheme = document.getElementById("btn-theme");
-      const btnFont = document.getElementById("btn-font");
-      const themeNames = { day: "☀️ 暖纸护眼", sepia: "🍑 暖杏护眼", night: "🌙 柔和暗夜" };
-      const fontNames = { md: "A 标准字号", lg: "A+ 大字号", xl: "A++ 特大字号" };
-
-      function apply() {
-        document.body.classList.toggle("sepia", pref.theme === "sepia");
-        document.body.classList.toggle("night", pref.theme === "night");
-        document.body.classList.toggle("font-lg", pref.font === "lg");
-        document.body.classList.toggle("font-xl", pref.font === "xl");
-        btnTheme.textContent = themeNames[pref.theme] || themeNames.day;
-        btnFont.textContent = fontNames[pref.font] || fontNames.md;
-        try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (_) {}
-      }
-
-      btnTheme.addEventListener("click", () => {
-        const order = ["day", "sepia", "night"];
-        pref.theme = order[(order.indexOf(pref.theme) + 1) % order.length];
-        apply();
-      });
-      btnFont.addEventListener("click", () => {
-        const order = ["md", "lg", "xl"];
-        pref.font = order[(order.indexOf(pref.font) + 1) % order.length];
-        apply();
-      });
-      apply();
-
-      // Daily rotating 3-minute bedtime pairing
-      const combos = [
-        {
-          title: "🌿 自然声音 + 🎨 星空名画",
-          desc: "先去自然博物馆听 1 段真实动物声音，再看梵高《星月夜》找找弯弯月亮！",
-          links: [
-            ["🌿 听自然真音", "https://zyaochen.github.io/xiangxiang-encyclopedia/playground/"],
-            ["🎨 看传世名画", "https://zyaochen.github.io/xiangxiang-art-music/playground/"],
-          ],
-        },
-        {
-          title: "🌍 环球旅行 + 🏮 成语小故事",
-          desc: "点亮中国 1 个省份的美食地标，睡前再听 1 分钟《愚公移山》或《孔融让梨》。",
-          links: [
-            ["🌍 打开世界地图", "https://zyaochen.github.io/xiangxiang-atlas/playground/"],
-            ["🏮 听经典成语", "https://zyaochen.github.io/xiangxiang-culture-time/playground/"],
-          ],
-        },
-        {
-          title: "🎠 双语绘本 + 🏙️ 城市好朋友",
-          desc: "读 1 篇双图双语睡前故事，明天出门路上一起寻找今天认识的社区职业人！",
-          links: [
-            ["🎠 120 双语故事", "https://zyaochen.github.io/xiangxiang-3to6/playground/"],
-            ["🏙️ 认识职业人", "https://zyaochen.github.io/xiangxiang-city-life/playground/"],
-          ],
-        },
-      ];
-      const dayIdx = Math.floor(Date.now() / 86400000) % combos.length;
-      const pick = combos[dayIdx];
-      document.getElementById("tonight-title").textContent = "🌙 今日 3 分钟亲子共读搭配：" + pick.title;
-      document.getElementById("tonight-sub").textContent = pick.desc;
-      document.getElementById("tonight-actions").innerHTML = pick.links
-        .map(([label, href]) => `<a class="btn-sub" href="${href}">${label} →</a>`)
-        .join("");
-    })();
-  </script>
+  <script src="hub-games.js"></script>
 </body>
 </html>

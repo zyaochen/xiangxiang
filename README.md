@@ -9,17 +9,26 @@
 
 ## 这个仓库包含什么
 
-### 1. 六馆家庭全书总入口（`index.html`）
-汇总并直达全部六座独立启蒙馆（电子书 + 离线游乐场 + A4 打印中心），提供护眼三色温（暖纸 / 护眼米 / 深夜）、三档字号与「今晚 3 分钟家庭共读推荐」：
+### 1. 幼儿互动游乐场首页 & 父母知识库（`index.html` + `hub-games.js`）
+面向 3–6 岁家庭启蒙的统一入口，严格区分**幼儿主舞台**与**父母知识库**：
 
-| 场馆 | 主题 | 独立仓库 | 在线游乐场 |
-|---|---|---|---|
-| 🌿 自然万物大百科 | 240 万物词条 · 60 段自然真音效 · 恐龙彩色复原 | [xiangxiang-encyclopedia](https://github.com/zyaochen/xiangxiang-encyclopedia) | [打开](https://zyaochen.github.io/xiangxiang-encyclopedia/playground/) |
-| 🎠 3–6 岁成长手账 | 120 双语睡前故事（晓晓 / Jenny 有声）· 600 英语词卡 · 200 象形字 | [xiangxiang-3to6](https://github.com/zyaochen/xiangxiang-3to6) | [打开](https://zyaochen.github.io/xiangxiang-3to6/playground/) |
-| 🌍 世界地图与中国游历馆 | 中国 34 省 + 七大洲 48 国实拍 · 地理之最 · 昼夜小钟 | [xiangxiang-atlas](https://github.com/zyaochen/xiangxiang-atlas) | [打开](https://zyaochen.github.io/xiangxiang-atlas/playground/) |
-| 🎨 名画、古典乐与亲子手作馆 | 51 幅公版名画 · 42 段古典乐 · 30 张四季手作卡 | [xiangxiang-art-music](https://github.com/zyaochen/xiangxiang-art-music) | [打开](https://zyaochen.github.io/xiangxiang-art-music/playground/) |
-| 🏙️ 城市运转与生活社会馆 | 12 座社区建筑 · 36 位暖心职业 · 24 道零明火安全食谱 | [xiangxiang-city-life](https://github.com/zyaochen/xiangxiang-city-life) | [打开](https://zyaochen.github.io/xiangxiang-city-life/playground/) |
-| 🏮 中国文化与时间长河馆 | 12 节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史 · 24 节气 | [xiangxiang-culture-time](https://github.com/zyaochen/xiangxiang-culture-time) | [打开](https://zyaochen.github.io/xiangxiang-culture-time/playground/) |
+- **幼儿主舞台（打开即玩）**：
+  - 顶部「🌱 小班 / 🌼 中班 / 🚀 大班」阶段一键切换，自动联动陪玩推荐与题型难度；
+  - 内置「30 秒亲子交互试玩台」（数感闯关：小班一眼识数/比大小/识图形、中班 10 以内可视加减、大班 20 以内凑十/认钟表/认钱；看图编故事练表达转盘；生活习惯与安全情景闯关；象形识字/大班拼音碰碰卡/小学必背古诗接龙）；
+  - 每日好习惯与运动小星星打卡条（纯本机保存）+ 英语磨耳朵四阶动画/儿歌片单；
+  - 直达《想想的小小绘本》与全部 6 座主题离线游乐场。
+- **父母知识库（页面下方独立分区）**：
+  - 小班 / 中班 / 大班 3 年语数英 + 运动兴趣 + 生活安全全景路线图；
+  - 6 座已完成分层折叠瘦身的家长电子书知识库与各自 A4 无屏打印中心。
+
+| 场馆 | 主题 | 独立仓库 | 在线游乐场（给孩子） | 电子书（给父母） |
+|---|---|---|---|---|
+| 🌿 自然万物大百科 | 240 万物词条 · 60 段自然真音效 · 恐龙彩色复原 | [xiangxiang-encyclopedia](https://github.com/zyaochen/xiangxiang-encyclopedia) | [打开游乐场](https://zyaochen.github.io/xiangxiang-encyclopedia/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-encyclopedia/) |
+| 🎠 3–6 岁成长手账 | 120 双语睡前故事（晓晓 / Jenny 有声）· 600 英语词卡 · 200 象形字 | [xiangxiang-3to6](https://github.com/zyaochen/xiangxiang-3to6) | [打开游乐场](https://zyaochen.github.io/xiangxiang-3to6/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-3to6/) |
+| 🌍 世界地图与中国游历馆 | 中国 34 省 + 七大洲 48 国实拍 · 地理之最 · 昼夜小钟 | [xiangxiang-atlas](https://github.com/zyaochen/xiangxiang-atlas) | [打开游乐场](https://zyaochen.github.io/xiangxiang-atlas/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-atlas/) |
+| 🎨 名画、古典乐与亲子手作馆 | 51 幅公版名画 · 42 段古典乐 · 30 张四季手作卡 | [xiangxiang-art-music](https://github.com/zyaochen/xiangxiang-art-music) | [打开游乐场](https://zyaochen.github.io/xiangxiang-art-music/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-art-music/) |
+| 🏙️ 城市运转与生活社会馆 | 12 座社区建筑 · 36 位暖心职业 · 24 道零明火安全食谱 | [xiangxiang-city-life](https://github.com/zyaochen/xiangxiang-city-life) | [打开游乐场](https://zyaochen.github.io/xiangxiang-city-life/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-city-life/) |
+| 🏮 中国文化与时间长河馆 | 12 节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史 · 24 节气 | [xiangxiang-culture-time](https://github.com/zyaochen/xiangxiang-culture-time) | [打开游乐场](https://zyaochen.github.io/xiangxiang-culture-time/playground/) | [读电子书](https://zyaochen.github.io/xiangxiang-culture-time/) |
 
 ### 2. 想想的小小绘本（`little/`，两岁半起）
 3 本专为低龄幼童设计的短互动绘本，每页只有一两句短话和一处轻点互动（盖被闭眼、翻遮挡找小兔、点泡泡、穿袜子），全部采用手绘风格纯矢量 SVG（`little/fine.js`），配 3 段真实自然音效（猫呼噜、青蛙叫、猫头鹰），支持 Service Worker 离线访问：
@@ -69,7 +78,8 @@ python3 tools/make_pdf.py
 
 ```text
 .
-├── index.html               # 六馆家庭全书总入口首页
+├── index.html               # 幼儿互动游乐场首页 & 父母知识库总入口
+├── hub-games.js             # 首页内置幼儿小游戏、阶段切换、习惯打卡与 3 年路线图逻辑
 ├── little/                  # 两岁半起《想想的小小绘本》
 │   ├── index.html           # 书架与绘本阅读器
 │   ├── books.js             # 3 本绘本文案与互动定义
