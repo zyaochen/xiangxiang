@@ -144,6 +144,8 @@ function buildSharedDefs() {
   linear("xg-counter", "#CDE6E1", "#A9D1CB");
   linear("xg-bowl", "#AFD8E1", "#73AEC0");
   radial("xg-soap", [[0, "#FFFFFF", 0.95], [0.7, "#F1FAFD", 0.55], [1, "#BFE3F2", 0.45]], 0.4, 0.35, 0.75);
+  radial("xg-bubble", [[0, "#FFFFFF", 0.92], [0.55, "#EAF7FD", 0.52], [0.85, "#CBE9F8", 0.48], [1, "#F7D9EA", 0.58]], 0.32, 0.28, 0.78);
+  radial("xg-heart", [[0, "#FFCBC4"], [0.52, "#F28C82"], [1, "#D6655B"]], 0.34, 0.28, 0.82);
   linear("xg-ceramic", "#FFFFFF", "#D5E9E8");
   return defs.join("");
 }

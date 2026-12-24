@@ -11,13 +11,47 @@
     console.warn("sound preference unavailable", err);
   }
 
+  let voice = null;
+
+  function stopVoice() {
+    if (voice) {
+      voice.pause();
+      voice.currentTime = 0;
+    }
+    voice = null;
+    if ($("read-aloud")) $("read-aloud").classList.remove("speaking");
+  }
+
   function stopSound() {
     if (sound) sound.pause();
     sound = null;
+    stopVoice();
+  }
+
+  function readPage() {
+    if (!book) return;
+    if (voice) {
+      stopVoice();
+      return;
+    }
+    if (muted) {
+      muted = false;
+      try { localStorage.setItem("xx-little-muted", "0"); } catch (_) {}
+      showMute();
+    }
+    if (sound) { sound.pause(); sound = null; }
+    const clip = new Audio(`audio/voice/${book.id}_${page + 1}.mp3`);
+    clip.volume = book.night ? 0.72 : 0.92;
+    voice = clip;
+    if ($("read-aloud")) $("read-aloud").classList.add("speaking");
+    clip.addEventListener("ended", stopVoice);
+    clip.addEventListener("error", stopVoice);
+    clip.play().catch(() => stopVoice());
   }
 
   function play(name) {
-    stopSound();
+    if (sound) sound.pause();
+    sound = null;
     if (muted || !name) return;
     const clip = new Audio(`audio/${name}.mp3`);
     clip.volume = book && book.night ? 0.25 : 0.5;
@@ -130,6 +164,8 @@
 
   $("prev").addEventListener("click", () => go(-1));
   $("next").addEventListener("click", () => go(1));
+  $("read-aloud")?.addEventListener("click", readPage);
+  $("words")?.addEventListener("click", readPage);
   $("home").addEventListener("click", () => {
     location.hash = "";
   });
