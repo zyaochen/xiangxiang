@@ -1,0 +1,56 @@
+name: "💡 内容建议 / 新增故事或小游戏"
+description: 提议新的绘本主题、名画/科普/文化词条、亲子小游戏，或反馈儿童适龄性改进建议
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: pavilion
+    attributes:
+      label: 涉及哪个场馆？
+      description: 不确定时选“主仓首页 / 还不确定”即可
+      options:
+        - 主仓首页 / 试玩台 / 小小绘本 / 打印包（xiangxiang）
+        - 3–6 岁成长手账（xiangxiang-3to6）
+        - 自然万物大百科（xiangxiang-encyclopedia）
+        - 世界地图与中国游历馆（xiangxiang-atlas）
+        - 名画、古典乐与亲子手作馆（xiangxiang-art-music）
+        - 城市运转与生活社会馆（xiangxiang-city-life）
+        - 中国文化与时间长河馆（xiangxiang-culture-time）
+        - 还不确定
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: age_stage
+    attributes:
+      label: 适合哪个阶段的小朋友？
+      options:
+        - label: 两岁半起（小小绘本 / 启蒙认知）
+        - label: 🌱 小班（3–4 岁）
+        - label: 🌼 中班（4–5 岁）
+        - label: 🚀 大班（5–6 岁）
+        - label: 📚 爸爸妈妈知识库（父母阅读）
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的想法或建议
+      description: 描述想新增或优化的内容，以及小朋友玩/看时的预期体验
+      placeholder: 例如：希望在名画馆增加一幅色彩鲜艳的公版动物名画，或给中班数感加一个拼图小游戏……
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: 参考资料或开放版权素材来源（选填）
+      description: 如涉及图片/音频，请优先附 Wikimedia Commons 等 CC0 / Public Domain 链接
+      placeholder: https://commons.wikimedia.org/...
+
+  - type: checkboxes
+    id: willing_pr
+    attributes:
+      label: 参与方式
+      options:
+        - label: 我只提供想法和建议（无需写代码）
+        - label: 方案确认后，我愿意自己 Fork 提 PR 实现

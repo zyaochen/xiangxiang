@@ -85,14 +85,22 @@ def check_all() -> int:
     if missing:
         print(f"MISSING/EMPTY voice clips ({len(missing)}): {missing}", file=sys.stderr)
         return 1
-    total_kb = sum((VOICE_DIR / f"{s}.mp3").stat().st_size for s, *_ in VOICE_CLIPS) / 1024
-    print(f"OK: {len(VOICE_CLIPS)} Xiaoxiao voice clips verified ({total_kb:.1f} KB total).")
+    total_kb = (
+        sum((VOICE_DIR / f"{s}.mp3").stat().st_size for s, *_ in VOICE_CLIPS) / 1024
+    )
+    print(
+        f"OK: {len(VOICE_CLIPS)} Xiaoxiao voice clips verified ({total_kb:.1f} KB total)."
+    )
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build or check Xiaoxiao neural voice MP3s.")
-    ap.add_argument("--check", action="store_true", help="Verify all MP3s exist and are non-empty.")
+    ap = argparse.ArgumentParser(
+        description="Build or check Xiaoxiao neural voice MP3s."
+    )
+    ap.add_argument(
+        "--check", action="store_true", help="Verify all MP3s exist and are non-empty."
+    )
     ap.add_argument("--force", action="store_true", help="Re-synthesize all MP3s.")
     args = ap.parse_args()
     if args.check:
