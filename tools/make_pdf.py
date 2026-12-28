@@ -31,7 +31,9 @@ def main() -> None:
             errors: list[str] = []
             page.on("pageerror", lambda e, errors=errors: errors.append(str(e)))
             page.goto(f"{base}?{item}", wait_until="networkidle")
-            broken = page.evaluate("[...document.images].filter((i) => !i.naturalWidth).length")
+            broken = page.evaluate(
+                "[...document.images].filter((i) => !i.naturalWidth).length"
+            )
             if errors or broken:
                 raise SystemExit(f"{item}: errors={errors} broken images={broken}")
             out = ROOT / "print" / "pdf" / f"{item}.pdf"

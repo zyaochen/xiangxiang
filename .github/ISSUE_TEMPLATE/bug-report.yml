@@ -1,0 +1,41 @@
+name: "🐛 问题反馈 / 错别字 / 画面或音频异常"
+description: 反馈错别字、图片裁切异常、语音无法播放、排版错位或离线缓存问题
+title: "[反馈] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: pavilion
+    attributes:
+      label: 发生在哪个场馆？
+      options:
+        - 主仓首页 / 试玩台 / 小小绘本 / 打印包（xiangxiang）
+        - 3–6 岁成长手账（xiangxiang-3to6）
+        - 自然万物大百科（xiangxiang-encyclopedia）
+        - 世界地图与中国游历馆（xiangxiang-atlas）
+        - 名画、古典乐与亲子手作馆（xiangxiang-art-music）
+        - 城市运转与生活社会馆（xiangxiang-city-life）
+        - 中国文化与时间长河馆（xiangxiang-culture-time）
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: 页面链接或章节 / 卡片名称
+      placeholder: 例如：https://zyaochen.github.io/xiangxiang-art-music/playground/ 或《晚安，盖被被》第 3 页
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 使用的设备与浏览器（选填）
+      placeholder: 例如：iPad Safari / iPhone 微信内置浏览器 / macOS Chrome
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与截图
+      description: 简述看到了什么问题；可直接把截图拖进输入框，最方便定位
+    validations:
+      required: true

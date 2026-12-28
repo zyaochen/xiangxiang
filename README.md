@@ -110,7 +110,15 @@ python3 tools/make_pdf.py
 - **PDF 重建字体依赖**：`tools/make_pdf.py` 建议在 macOS 上运行以使用圆体字 `Yuanti SC`；在 Linux/Windows 缺少该字体时会回退到系统默认无衬线字体，但排版不会出错。
 - **浏览器兼容**：离线缓存依赖 Service Worker，音效播放需用户首次点击页面解锁浏览器音频策略。
 
-## 素材署名与隐私
+## 素材署名、许可与隐私
 
-- 音效与实拍照片均使用 Wikimedia Commons 等开放许可来源，完整作者与协议见 [`little/CREDITS.md`](little/CREDITS.md) 与 [`print/CREDITS.md`](print/CREDITS.md)。
-- 零第三方统计、零广告、不向任何服务器上传数据；护眼色温与字号等设置仅保存在浏览器 `localStorage`。
+- **开源许可**：本仓库代码与原创静态内容基于 [`LICENSE`](LICENSE)（MIT License）开源。
+- **素材署名**：音效与实拍照片均使用 Wikimedia Commons 等开放许可来源，完整作者与协议见 [`little/CREDITS.md`](little/CREDITS.md) 与 [`print/CREDITS.md`](print/CREDITS.md)。
+- **隐私承诺**：零第三方统计、零广告、不向任何服务器上传数据；护眼色温与字号等设置仅保存在浏览器 `localStorage`。
+
+## 参与共建
+
+欢迎家长、幼师、插画师与开发者一起完善这套家庭启蒙书架！
+
+- **不写代码也能参与**：直接在 [Issues](https://github.com/zyaochen/xiangxiang/issues/new/choose) 纠错或提新故事/游戏想法，或在 [Discussions](https://github.com/zyaochen/xiangxiang/discussions) 交流陪玩经验。
+- **提交代码 / 素材 / 插画**：请先阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md) 了解 7 个仓库分工、SSOT 生成规范、儿童适龄标准与素材版权红线，然后 Fork 提交 Pull Request。
