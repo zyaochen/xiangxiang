@@ -586,6 +586,19 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .footer-links {
+      margin-top: 0.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.7rem;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-links a:hover { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -955,7 +968,14 @@
     </section>
 
     <footer>
-      献给想想和妈妈的家庭成长游乐场 &amp; 父母知识库 · 零广告纯本机陪伴 · 2026 年 12 月升级版
+      <div>献给想想和妈妈的家庭成长游乐场 &amp; 父母知识库 · 零广告纯本机陪伴 · 2026 年 12 月升级版</div>
+      <div class="footer-links">
+        <span>开源免费（MIT）</span>
+        <a href="https://github.com/zyaochen/xiangxiang" target="_blank" rel="noopener">GitHub 源码</a>
+        <a href="https://github.com/zyaochen/xiangxiang/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">参与共建</a>
+        <a href="https://github.com/zyaochen/xiangxiang/issues/new/choose" target="_blank" rel="noopener">提建议 / 纠错</a>
+        <a href="https://github.com/zyaochen/xiangxiang/discussions" target="_blank" rel="noopener">家长交流区</a>
+      </div>
     </footer>
   </div>
 
