@@ -1,4 +1,5 @@
 {
+  "id": "./app.html",
   "name": "想想的家庭启蒙书架 · 六馆总入口",
   "short_name": "想想启蒙馆",
   "description": "献给想想的 2.5–6 岁零广告家庭启蒙总入口：9 本水彩互动小绘本、120 部 4 幕水彩双语绘本、跨馆睡前熄屏电台与六大离线主题馆。",
@@ -13,19 +14,25 @@
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
