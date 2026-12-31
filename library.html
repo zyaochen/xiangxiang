@@ -224,13 +224,70 @@
       gap: 0.5rem;
       margin: 1.65rem 0 0.85rem;
     }
-    .sec-head h2 { font-size: 1.26rem; }
+    .sec-head h2 {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: 1.24rem;
+      letter-spacing: 0.01em;
+    }
     .sec-head span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Hero Editorial Watercolor Collage */
+    .hero h1 {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.55rem;
+      padding: 0.55rem;
+      border-radius: 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .hero-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #ffffff;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 4px 14px rgba(68, 52, 32, 0.08);
+    }
+    .hero-collage .hc-main { grid-row: 1 / 3; aspect-ratio: 4 / 3; object-fit: contain; background: #ffffff; padding: 6px; }
+    .hero-collage .hc-sub { aspect-ratio: 4 / 3; object-fit: contain; background: #ffffff; padding: 4px; }
+
+    /* Editorial Pavilion Gallery Cards */
+    .pav-cover {
+      margin: -1.15rem -1.2rem 0.75rem;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 0.45rem 0.55rem 0.35rem;
+      overflow: hidden;
+    }
+    .pav-cover img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .pav-card {
+      border-width: 1px !important;
+      border-top-width: 1px !important;
+      box-shadow: 0 6px 22px rgba(68, 52, 32, 0.06) !important;
+    }
+    .pav-title {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: 1.04rem !important;
+    }
 
     /* Built-in Kid Play Stage */
     .play-stage {
       background: var(--surface);
-      border: 2px solid var(--accent);
+      border: 1px solid var(--line);
       border-radius: 22px;
       padding: 1.2rem 1.25rem;
       box-shadow: var(--shadow);
@@ -704,7 +761,10 @@
 <body>
   <div class="shell">
     <nav class="topbar" aria-label="阶段与护眼设置">
-      <span class="brand-tag">🎠 想想的成长游乐场 · 3–6 岁</span>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <a class="ctrl-btn" href="./">← 首页</a>
+        <span class="brand-tag">🎠 想想的全部内容库 · 3–6 岁</span>
+      </div>
       <div class="stage-switch" role="group" aria-label="选择幼儿园阶段">
         <button class="stage-btn active" type="button" data-stage-btn="k1">🌱 小班</button>
         <button class="stage-btn" type="button" data-stage-btn="k2">🌼 中班</button>
@@ -734,48 +794,10 @@
         </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 380 245" width="380" height="245" focusable="false">
-          <defs>
-            <linearGradient id="hub-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFF2DF" />
-              <stop offset="100%" stop-color="#FAF6EE" />
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="372" height="237" rx="18" fill="url(#hub-sky)" stroke="#E6DAC6" stroke-width="2" />
-          <circle cx="322" cy="48" r="22" fill="#FBBF24" opacity="0.92" />
-          <path d="M4,200 Q110,165 205,188 T376,180 L376,241 L4,241 Z" fill="#D9F0DF" />
-          <g transform="translate(22,34)">
-            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#C85A32" stroke-width="2" />
-            <text x="51" y="29" text-anchor="middle" font-size="22">🐰</text>
-            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#C85A32">交互小绘本</text>
-          </g>
-          <g transform="translate(139,24)">
-            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#1F6E4A" stroke-width="2" />
-            <text x="51" y="29" text-anchor="middle" font-size="22">🍓</text>
-            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1F6E4A">数感小闯关</text>
-          </g>
-          <g transform="translate(256,88)">
-            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#7C4DBA" stroke-width="2" />
-            <text x="51" y="29" text-anchor="middle" font-size="22">🎤</text>
-            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#7C4DBA">故事练表达</text>
-          </g>
-          <g transform="translate(22,114)">
-            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#1D6FA5" stroke-width="2" />
-            <text x="51" y="29" text-anchor="middle" font-size="22">🎧</text>
-            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1D6FA5">英语磨耳朵</text>
-          </g>
-          <g transform="translate(139,104)">
-            <rect width="102" height="60" rx="14" fill="#FFFDF8" stroke="#0891B2" stroke-width="2" />
-            <text x="51" y="29" text-anchor="middle" font-size="22">🛡️</text>
-            <text x="51" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#0891B2">习惯与安全</text>
-          </g>
-          <g transform="translate(139,178)">
-            <rect width="102" height="48" rx="14" fill="#FFFDF8" stroke="#C23616" stroke-width="2" />
-            <text x="28" y="30" text-anchor="middle" font-size="18">🏮</text>
-            <text x="66" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#C23616">识字与古诗</text>
-          </g>
-        </svg>
+      <div class="hero-collage" aria-hidden="true">
+        <img class="hc-main" src="assets/covers/3to6.webp" alt="水彩双语绘本插画" />
+        <img class="hc-sub" src="assets/covers/culture.webp" alt="东方矿物水彩国风插画" />
+        <img class="hc-sub" src="assets/covers/art.webp" alt="古典乐水彩意境插画" />
       </div>
     </header>
 
@@ -815,19 +837,20 @@
     </div>
     <section class="grid" aria-label="幼儿互动游乐场入口">
       <article class="pav-card" style="--card-accent:#C85A32;">
+        <div class="pav-cover"><img src="assets/covers/little.webp" alt="想想的小小绘本水彩封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🐰</div>
           <div>
             <div class="pav-title">想想的小小绘本（两岁半起）</div>
-            <div class="pav-age">点图互动 · 睡前安抚 / 躲猫猫 / 自己穿袜子</div>
+            <div class="pav-age">9 本 64 页水彩互动 · 刷牙/水果/情绪/四季/数数</div>
           </div>
         </div>
         <p class="pav-desc">
-          《晚安，盖被被》《小兔，在哪里？》《我自己来！》等九本原创水彩互动小绘本（64 页），每页只有一两句短话，点一点水彩画面就有柔光动画、戳泡泡、晓晓温柔配音与真实猫呼噜、蛙鸣回应。
+          九本原创日法水彩互动小绘本（64 页），每页一两句短童谣，点一点画面有柔光弹跳、戳泡泡、68 条晓晓温柔配音与真实猫呼噜、蛙鸣回应。
         </p>
         <div class="pav-chips">
-          <span class="chip">点图有回应</span>
-          <span class="chip">3 段真实自然音</span>
+          <span class="chip">64 页水彩互动</span>
+          <span class="chip">晓晓温柔配音</span>
           <span class="chip">飞行模式离线玩</span>
         </div>
         <div class="pav-links">
@@ -837,20 +860,21 @@
       </article>
 
       <article class="pav-card" style="--card-accent:#E05D38;">
+        <div class="pav-cover"><img src="assets/covers/3to6.webp" alt="3-6岁成长手账水彩封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🌙</div>
           <div>
-            <div class="pav-title">有声双语故事 · 600 词卡 · 200 象形字</div>
-            <div class="pav-age">语数英核心游乐场 · 晓晓 &amp; Jenny 妈妈般温柔配音</div>
+            <div class="pav-title">有声双语绘本 · 600 词卡 · 200 象形字</div>
+            <div class="pav-age">语数英核心游乐场 · 480 幅水彩画 + 4 幕随声翻页</div>
           </div>
         </div>
         <p class="pav-desc">
-          120 篇双图双语睡前故事（一键听温柔女声）、600 张带图英文词卡跟读、200 个象形汉字画谜（小班每天 3 字轻松认）、新加坡 CPA 十格阵数感屋与情绪安全岛。
+          120 部 4 幕水彩双语睡前绘本（共 480 幅水彩画，支持自动翻页、0.85× 哄睡慢速与 4 页 A4 小书打印）、600 张英语词卡、200 象形字与 CPA 数感屋。
         </p>
         <div class="pav-chips">
-          <span class="chip">120 有声双语故事</span>
-          <span class="chip">600 英语词跟读</span>
-          <span class="chip">200 象形字</span>
+          <span class="chip">480 幅水彩绘本</span>
+          <span class="chip">4 幕自动翻页</span>
+          <span class="chip">4 页 A4 打印</span>
         </div>
         <div class="pav-links">
           <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-3to6/">🎮 打开成长游乐场</a>
@@ -858,6 +882,7 @@
       </article>
 
       <article class="pav-card" style="--card-accent:#1F6E4A;">
+        <div class="pav-cover"><img src="assets/covers/encyclopedia.webp" alt="自然万物博物馆封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🌿</div>
           <div>
@@ -879,20 +904,21 @@
       </article>
 
       <article class="pav-card" style="--card-accent:#7C4DBA;">
+        <div class="pav-cover"><img src="assets/covers/art.webp" alt="名画古典乐水彩封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🎨</div>
           <div>
-            <div class="pav-title">红黄蓝调色盘 &amp; 听古典乐辨乐器</div>
-            <div class="pav-age">音乐美术 · 中班起音乐律动与周末亲子手作</div>
+            <div class="pav-title">传世名画 · 古典乐意境 &amp; 四季手作</div>
+            <div class="pav-age">音乐美术 · 51 幅高清名画 + 72 幅水彩乐境与手作</div>
           </div>
         </div>
         <p class="pav-desc">
-          用手指混色玩红黄蓝调色实验、听 42 段开放许可古典乐猜动物和乐器、放大镜看 51 幅传世公版名画，还有 30 张 4 步四季周末手作卡。
+          用手指混色玩红黄蓝调色实验、听 42 段配水彩意境画的古典乐猜动物和乐器、放大镜看 51 幅传世公版名画，还有 30 张带水彩成品图的周末亲子手作卡。
         </p>
         <div class="pav-chips">
-          <span class="chip">调色盘互动</span>
-          <span class="chip">42 段真古典乐</span>
-          <span class="chip">30 张四季手作</span>
+          <span class="chip">51 幅传世名画</span>
+          <span class="chip">42 首水彩古典乐</span>
+          <span class="chip">30 张水彩手作</span>
         </div>
         <div class="pav-links">
           <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-art-music/">🎮 打开艺术游乐场</a>
@@ -900,19 +926,20 @@
       </article>
 
       <article class="pav-card" style="--card-accent:#0891B2;">
+        <div class="pav-cover"><img src="assets/covers/city.webp" alt="城市生活水彩封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🏙️</div>
           <div>
-            <div class="pav-title">小小商店找零 · 彩虹餐盘 &amp; 急救模拟</div>
-            <div class="pav-age">生活与财商 · 大班认钱找零 · 3 个急救号码演练</div>
+            <div class="pav-title">小小商店找零 · 暖心职业 &amp; 亲子食谱</div>
+            <div class="pav-age">生活与财商 · 12 座实拍建筑 + 60 幅水彩职业食谱</div>
           </div>
         </div>
         <p class="pav-desc">
-          在客厅玩小小商店买菜找零、给挑食变魔法的彩虹餐盘、认识 12 座社区建筑和 36 位暖心职业叔叔阿姨，还有 24 道零明火安全食谱与 30 张情景抢答卡。
+          在客厅玩小小商店买菜找零、给挑食变魔法的彩虹餐盘、认识 12 座社区建筑和 36 位水彩暖心职业叔叔阿姨，还有 24 道零明火安全水彩食谱与急救演练。
         </p>
         <div class="pav-chips">
-          <span class="chip">小小商店认钱</span>
-          <span class="chip">彩虹餐盘</span>
+          <span class="chip">36 位水彩职业</span>
+          <span class="chip">24 道免开火食谱</span>
           <span class="chip">110/119/120 演练</span>
         </div>
         <div class="pav-links">
@@ -921,20 +948,21 @@
       </article>
 
       <article class="pav-card" style="--card-accent:#C23616;">
+        <div class="pav-cover"><img src="assets/covers/culture.webp" alt="中国文化东方矿物水彩封面" loading="lazy" /></div>
         <div class="pav-top">
           <div class="pav-ico">🏮</div>
           <div>
             <div class="pav-title">中华小宇宙 &amp; 世界环球护照</div>
-            <div class="pav-age">文化与地理 · 100 篇成语神话历史 · 34 省 + 48 国</div>
+            <div class="pav-age">文化与地理 · 164 幅国风矿物水彩 · 34 省 + 48 国</div>
           </div>
         </div>
         <p class="pav-desc">
-          玩 12 生肖、60 成语、20 神话、20 历史趣味抢答和古今翻翻卡；还能在世界地图馆点亮中国 34 省足迹、拨动实时地球昼夜小钟、听 20+ 种语言说你好。
+          赏 164 幅东方矿物水彩国风插画（12 节日、12 生肖、60 成语、20 神话、20 历史、16 古今对比与 24 节气）；还能在世界地图馆点亮中国 34 省足迹与地球昼夜小钟。
         </p>
         <div class="pav-chips">
-          <span class="chip">成语神话历史抢答</span>
+          <span class="chip">164 幅国风矿物水彩</span>
+          <span class="chip">24 节气画册</span>
           <span class="chip">点亮中国 34 省</span>
-          <span class="chip">地球昼夜小钟</span>
         </div>
         <div class="pav-links">
           <a class="btn-main" href="https://zyaochen.github.io/xiangxiang-culture-time/">🏮 中国文化游乐场</a>
