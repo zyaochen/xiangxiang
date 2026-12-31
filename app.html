@@ -6,6 +6,7 @@
   <title>想想启蒙馆 · 七馆合一 App</title>
   <meta name="description" content="一个图标畅玩想想全部 7 座启蒙馆：首页、9 本水彩小绘本、120 部 4 幕水彩双语故事、中国文化、名画古典乐、城市生活、世界地图与自然百科。">
   <meta name="theme-color" content="#FAF6EE">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="想想启蒙馆">
@@ -49,6 +50,8 @@
       display: flex;
       flex-direction: column;
       width: 100%;
+      height: 100%;
+      height: 100vh;
       height: 100dvh;
       padding-top: env(safe-area-inset-top);
       background: var(--bg);
@@ -67,6 +70,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.2rem;
       padding: 0.36rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+      background: var(--surface);
       background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -218,6 +222,12 @@
           }
         }
       } catch (_) {}
+
+      window.__xxDeferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", (ev) => {
+        ev.preventDefault();
+        window.__xxDeferredInstallPrompt = ev;
+      });
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -1,6 +1,6 @@
 // Offline copy of the little books (9 watercolor interactive books, 64 pages + voice). Network first.
 // Print PDFs under print/pdf/ are never listed here: they stay out of the offline cache.
-const CACHE = "xiangxiang-little-v6";
+const CACHE = "xiangxiang-little-v7";
 const FILES = [
   "./",
   "style.css",

@@ -1,6 +1,6 @@
 // Dual-cache Service Worker for Xiangxiang Hub root (/xiangxiang/).
 // SHELL_CACHE updates cleanly on deploy; MEDIA_CACHE persists offline voice & audio across updates.
-const SHELL_CACHE = "xiangxiang-hub-shell-v8";
+const SHELL_CACHE = "xiangxiang-hub-shell-v9";
 const MEDIA_CACHE = "xiangxiang-hub-media-v1";
 
 const SHELL_URLS = [
@@ -14,6 +14,7 @@ const SHELL_URLS = [
   "./icon.svg",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
+  "./icons/icon-512.png",
   "./assets/bedtime-cover.webp",
   "./shared/xx_core.css",
   "./shared/xx_core.js",
