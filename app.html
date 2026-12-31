@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>想想启蒙馆 · 七馆合一 App</title>
+  <meta name="description" content="一个图标畅玩想想全部 7 座启蒙馆：首页、9 本水彩小绘本、120 部 4 幕水彩双语故事、中国文化、名画古典乐、城市生活、世界地图与自然百科。">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="想想启蒙馆">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --line: #E5DAC6;
+      --muted: #766656;
+      --accent: #C85A32;
+      --accent-soft: #F9EBE4;
+    }
+    body.sepia {
+      --bg: #F1E6D2;
+      --surface: #FAF2E3;
+      --line: #D8C6A6;
+      --muted: #6E5C48;
+    }
+    body.night {
+      --bg: #171513;
+      --surface: #211E1B;
+      --line: #3B342D;
+      --muted: #B0A291;
+      --accent: #E58E62;
+      --accent-soft: rgba(229, 142, 98, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      background: var(--bg);
+    }
+    .app-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      display: block;
+      background: var(--bg);
+    }
+    .app-nav {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.2rem;
+      padding: 0.36rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 22px rgba(47, 38, 30, 0.07);
+    }
+    body.xx-kid-mode .app-nav {
+      display: none;
+    }
+    .app-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.1;
+      min-height: 46px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14rem;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .app-tab .ico { font-size: 1.18rem; line-height: 1; }
+    .app-tab.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <iframe
+      id="xx-frame"
+      name="xx-frame"
+      class="app-frame"
+      src="./index.html"
+      title="想想启蒙馆"
+      allow="autoplay; fullscreen"
+    ></iframe>
+    <nav class="app-nav" aria-label="七馆合一底部导航">
+      <button type="button" class="app-tab active" data-tab="home"><span class="ico">🏠</span><span>首页</span></button>
+      <button type="button" class="app-tab" data-tab="little"><span class="ico">🐰</span><span>小绘本</span></button>
+      <button type="button" class="app-tab" data-tab="stories"><span class="ico">🌙</span><span>故事馆</span></button>
+      <button type="button" class="app-tab" data-tab="library"><span class="ico">📚</span><span>全六馆</span></button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const frame = document.getElementById("xx-frame");
+      const tabs = Array.from(document.querySelectorAll(".app-tab"));
+      const isGhPages = location.hostname === "zyaochen.github.io";
+      const ROUTES = {
+        home: "./index.html",
+        little: "./little/index.html",
+        stories: isGhPages ? "/xiangxiang-3to6/?tab=library" : "../xiangxiang-3to6/playground/index.html?tab=library",
+        library: "./library.html",
+      };
+
+      function syncSharedVisuals() {
+        try {
+          const raw = localStorage.getItem("xiangxiang_shared_v1");
+          const s = raw ? JSON.parse(raw) : {};
+          document.body.classList.remove("sepia", "night");
+          if (s.theme === "sepia" || s.theme === "night") document.body.classList.add(s.theme);
+          document.body.classList.toggle("xx-kid-mode", Boolean(s.kid_mode));
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute("content", s.theme === "night" ? "#171513" : s.theme === "sepia" ? "#F1E6D2" : "#FAF6EE");
+          }
+        } catch (_) {}
+      }
+
+      function setActiveTab(key) {
+        tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === key));
+      }
+
+      function detectTabFromPath(pathname) {
+        const p = String(pathname || "");
+        if (p.includes("/little")) return "little";
+        if (p.includes("xiangxiang-3to6")) return "stories";
+        if (p.includes("library.html") || /xiangxiang-(art-music|atlas|city-life|culture-time|encyclopedia)/.test(p)) {
+          return "library";
+        }
+        return "home";
+      }
+
+      function navigate(url, tabHint) {
+        if (tabHint) setActiveTab(tabHint);
+        frame.src = url;
+        try { sessionStorage.setItem("xx_app_last_url", url); } catch (_) {}
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.tab;
+          if (ROUTES[key]) navigate(ROUTES[key], key);
+        });
+      });
+
+      frame.addEventListener("load", () => {
+        syncSharedVisuals();
+        try {
+          const loc = frame.contentWindow.location;
+          if (loc && loc.origin === location.origin) {
+            setActiveTab(detectTabFromPath(loc.pathname));
+            sessionStorage.setItem("xx_app_last_url", loc.href);
+            // Keep internal same-origin links inside this single-app shell
+            const doc = frame.contentDocument;
+            if (doc) {
+              doc.querySelectorAll('a[target="_blank"], a[target="_top"]').forEach((a) => {
+                try {
+                  const u = new URL(a.href, loc.href);
+                  if (u.origin === location.origin && !u.pathname.endsWith(".pdf")) {
+                    a.removeAttribute("target");
+                  }
+                } catch (_) {}
+              });
+            }
+          }
+        } catch (_) {}
+      });
+
+      window.addEventListener("storage", syncSharedVisuals);
+      syncSharedVisuals();
+
+      // Optional deep-link ?go=... (same-origin only) or restore last tab within session
+      try {
+        const params = new URLSearchParams(location.search);
+        const go = params.get("go");
+        if (go) {
+          const u = new URL(go, location.href);
+          if (u.origin === location.origin) {
+            navigate(u.href, detectTabFromPath(u.pathname));
+            return;
+          }
+        }
+        const saved = sessionStorage.getItem("xx_app_last_url");
+        if (saved) {
+          const u = new URL(saved, location.href);
+          if (u.origin === location.origin && !u.pathname.endsWith("/app.html")) {
+            navigate(u.href, detectTabFromPath(u.pathname));
+          }
+        }
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
