@@ -125,7 +125,7 @@ async def _synth_all(force: bool) -> None:
                     if tmp.exists() and tmp.stat().st_size > 1000:
                         tmp.replace(out)
                         return
-                except Exception:  # noqa: BLE001
+                except Exception:
                     tmp.unlink(missing_ok=True)
                     if attempt == 3:
                         raise
