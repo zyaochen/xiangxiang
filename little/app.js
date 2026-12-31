@@ -214,6 +214,7 @@
     stopSound();
     $("shelf").hidden = Boolean(book);
     $("reader").hidden = !book;
+    document.body.classList.toggle("xx-reading-little", Boolean(book));
     document.body.classList.toggle("night", Boolean(book && book.night));
     if (!book) {
       document.title = "想想的小小绘本";
