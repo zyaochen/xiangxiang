@@ -430,9 +430,31 @@
       text-decoration: none;
     }
 
+    /* Bedtime editorial layout with subtle watercolor cover */
+    .bedtime-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 172px;
+      gap: 1.15rem;
+      align-items: center;
+    }
+    .bedtime-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #fffdf9;
+      padding: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+    .card h1, .card h2 {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
     @media (max-width: 600px) {
       .bar { flex-wrap: wrap; }
       .scene-grid { grid-template-columns: 1fr; }
+      .bedtime-grid { grid-template-columns: 1fr; }
+      .bedtime-art { max-width: 210px; }
     }
   </style>
 </head>
@@ -454,13 +476,18 @@
     <main class="stack">
       <!-- 1. 今晚哄睡 -->
       <section class="card card-bedtime" id="bedtime-radio" aria-label="今晚哄睡">
-        <div class="kicker">🌙 场景一 · 睡前不看屏幕</div>
-        <h1 id="radio-title">今晚晚安曲准备好了</h1>
-        <p class="sub" id="radio-sub">点一下直接关灯听，15 分钟后自动渐弱停播，支持手机锁屏切歌。</p>
-        <div class="actions">
-          <button type="button" class="btn-primary" id="btn-radio-play">▶ 开始今晚晚安曲</button>
-          <button type="button" class="btn-ghost" id="btn-radio-blackout">🌑 熄屏护眼</button>
-          <button type="button" class="btn-ghost" id="btn-radio-next">⏭ 换一首</button>
+        <div class="bedtime-grid">
+          <div>
+            <div class="kicker">🌙 场景一 · 睡前不看屏幕</div>
+            <h1 id="radio-title">今晚晚安曲准备好了</h1>
+            <p class="sub" id="radio-sub">点一下直接关灯听，15 分钟后自动渐弱停播，支持手机锁屏切歌。</p>
+            <div class="actions">
+              <button type="button" class="btn-primary" id="btn-radio-play">▶ 开始今晚晚安曲</button>
+              <button type="button" class="btn-ghost" id="btn-radio-blackout">🌑 熄屏护眼</button>
+              <button type="button" class="btn-ghost" id="btn-radio-next">⏭ 换一首</button>
+            </div>
+          </div>
+          <img class="bedtime-art" src="assets/bedtime-cover.webp" alt="想想水彩晚安绘本封面" loading="lazy" />
         </div>
         <details class="track-fold">
           <summary>想自己挑？展开 11 首晚安曲（故事 · 古典乐 · 自然声）</summary>
@@ -508,7 +535,7 @@
             <span class="scene-ico">📖</span>
             <div>
               <strong>睡前故事 &amp; 词卡</strong>
-              <span>双幅手绘插画和温柔跟读</span>
+              <span>4 幕水彩绘本与温柔跟读</span>
             </div>
           </a>
           <a class="scene-tile" href="library.html#museums">

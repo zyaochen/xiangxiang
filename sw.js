@@ -1,6 +1,6 @@
 // Dual-cache Service Worker for Xiangxiang Hub root (/xiangxiang/).
 // SHELL_CACHE updates cleanly on deploy; MEDIA_CACHE persists offline voice & audio across updates.
-const SHELL_CACHE = "xiangxiang-hub-shell-v2";
+const SHELL_CACHE = "xiangxiang-hub-shell-v3";
 const MEDIA_CACHE = "xiangxiang-hub-media-v1";
 
 const SHELL_URLS = [
@@ -11,6 +11,7 @@ const SHELL_URLS = [
   "./hub-games.js",
   "./manifest.json",
   "./icon.svg",
+  "./assets/bedtime-cover.webp",
   "./shared/xx_core.css",
   "./shared/xx_core.js",
 ];
