@@ -17,9 +17,17 @@
   function loadPref() {
     try {
       const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
-      return Object.assign({}, DEFAULT_PREF, saved, {
+      const merged = Object.assign({}, DEFAULT_PREF, saved, {
         habits: Object.assign({}, saved.habits || {}),
       });
+      if (window.XXCore) {
+        const sh = window.XXCore.getShared();
+        merged.theme = sh.theme;
+        merged.font = sh.font;
+        merged.stage = sh.stage;
+        merged.voiceOn = sh.voiceOn;
+      }
+      return merged;
     } catch {
       return Object.assign({}, DEFAULT_PREF, { habits: {} });
     }
@@ -29,6 +37,14 @@
   function savePref() {
     try {
       localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+      if (window.XXCore) {
+        window.XXCore.setShared({
+          theme: pref.theme,
+          font: pref.font,
+          stage: pref.stage,
+          voiceOn: pref.voiceOn,
+        });
+      }
     } catch (_) {
       // Ignore storage quota / private mode errors.
     }
@@ -87,8 +103,8 @@
       tonightSub: "点 1 本《小小绘本》→ 玩 2 题一眼识数 → 磨耳朵听 1 首《Super Simple Songs》",
       tonightLinks: [
         ["🐰 玩小小绘本", "little/"],
-        ["🌿 听自然真音", "https://zyaochen.github.io/xiangxiang-encyclopedia/playground/"],
-        ["🎠 600 英语词卡", "https://zyaochen.github.io/xiangxiang-3to6/playground/"],
+        ["🌿 听自然真音", "https://zyaochen.github.io/xiangxiang-encyclopedia/playground/?tab=quiz&mode=audio"],
+        ["🎠 600 英语词卡", "https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=words"],
       ],
     },
     k2: {
@@ -97,9 +113,9 @@
       tonightTitle: "🌼 中班今晚 10 分钟陪玩组合",
       tonightSub: "听 1 篇晓晓双语故事并让想想复述 3 句话 → 玩 3 题 10 以内加减 → 摇一次看图编故事",
       tonightLinks: [
-        ["🌙 双语有声故事", "https://zyaochen.github.io/xiangxiang-3to6/playground/"],
-        ["🎨 听古典乐猜画", "https://zyaochen.github.io/xiangxiang-art-music/playground/"],
-        ["🏮 听成语小故事", "https://zyaochen.github.io/xiangxiang-culture-time/playground/"],
+        ["🌙 双语有声故事", "https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=library"],
+        ["🎨 听古典乐猜画", "https://zyaochen.github.io/xiangxiang-art-music/playground/?tab=quiz"],
+        ["🏮 听成语小故事", "https://zyaochen.github.io/xiangxiang-culture-time/playground/?tab=idioms"],
       ],
     },
     k3: {
@@ -108,9 +124,9 @@
       tonightTitle: "🚀 大班今晚 10 分钟陪玩组合",
       tonightSub: "玩 2 题 20 以内加减与认钟表 → 接龙 1 首必背古诗/拼音碰碰卡 → 逛小小商店算找零",
       tonightLinks: [
-        ["🏙️ 小小商店找零", "https://zyaochen.github.io/xiangxiang-city-life/playground/"],
-        ["🌍 地球昼夜小钟", "https://zyaochen.github.io/xiangxiang-atlas/playground/"],
-        ["🏮 20 神话 & 20 历史", "https://zyaochen.github.io/xiangxiang-culture-time/playground/"],
+        ["🏙️ 小小商店找零", "https://zyaochen.github.io/xiangxiang-city-life/playground/?tab=shop"],
+        ["🌍 地球昼夜小钟", "https://zyaochen.github.io/xiangxiang-atlas/playground/?tab=clock"],
+        ["🏮 20 神话 & 20 历史", "https://zyaochen.github.io/xiangxiang-culture-time/playground/?tab=myths"],
       ],
     },
   };
@@ -421,7 +437,7 @@
       tip: "兴趣是第一位！每天放 10–15 分钟当背景音，边听边做动作，不考翻译、不逼开口。",
       items: [
         { name: "《Super Simple Songs》", tag: "洗脑律动", desc: "旋律超洗脑、语速友好，配合肢体动作孩子自然会跟着哼唱。" },
-        { name: "游乐场 600 有声英语词卡", tag: "Jenny 甜美女声", desc: "点图听美式甜美女声朗读，随时跟读生活高频词。", url: "https://zyaochen.github.io/xiangxiang-3to6/playground/" },
+        { name: "游乐场 600 有声英语词卡", tag: "Jenny 甜美女声", desc: "点图听美式甜美女声朗读，随时跟读生活高频词。", url: "https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=words" },
       ],
     },
     starter: {
@@ -753,7 +769,7 @@
       </div>
       <div class="mg-actions-row">
         <button type="button" class="btn-main" id="mg-story-done">⭐ 想想讲完啦！领星星</button>
-        <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/">🌙 去听 120 篇双语故事</a>
+        <a class="btn-sub" href="https://zyaochen.github.io/xiangxiang-3to6/playground/?tab=library">🌙 去听 120 篇双语故事</a>
       </div>
       <div class="mg-feedback hint">💬 爸妈练表达小妙招：${tip}</div>`;
     gameBoard.querySelector("#mg-spin").addEventListener("click", () => {
@@ -949,6 +965,213 @@
     });
   }
 
+  // ---------- Cross-Museum Bedtime Screen-Off Radio ----------
+  const BEDTIME_TRACKS = [
+    { title: "🌙 《晚安，盖被被》晚安口播 · 1", album: "小小绘本 · 晓晓女声", src: "little/audio/voice/goodnight_1.mp3" },
+    { title: "🌙 《晚安，盖被被》晚安口播 · 2", album: "小小绘本 · 晓晓女声", src: "little/audio/voice/goodnight_6.mp3" },
+    { title: "🌙 《晚安，盖被被》温柔说晚安", album: "小小绘本 · 晓晓女声", src: "little/audio/voice/goodnight_7.mp3" },
+    { title: "🎹 德彪西 · 月光（Clair de Lune）", album: "名画古典乐馆 · 开放许可", src: "https://zyaochen.github.io/xiangxiang-art-music/assets/audio/clair-de-lune.mp3" },
+    { title: "🎻 巴赫 · G 弦上的咏叹调", album: "名画古典乐馆 · 开放许可", src: "https://zyaochen.github.io/xiangxiang-art-music/assets/audio/bach-air.mp3" },
+    { title: "🔔 轻柔摇篮曲（Bell Lullaby）", album: "名画古典乐馆 · 开放许可", src: "https://zyaochen.github.io/xiangxiang-art-music/assets/audio/bell-lullaby.mp3" },
+    { title: "🦢 圣-桑 · 天鹅", album: "名画古典乐馆 · 开放许可", src: "https://zyaochen.github.io/xiangxiang-art-music/assets/audio/animal-carnival-swan.mp3" },
+    { title: "🎹 帕赫贝尔 · 卡农", album: "名画古典乐馆 · 开放许可", src: "https://zyaochen.github.io/xiangxiang-art-music/assets/audio/canon-pachelbel.mp3" },
+    { title: "🐋 蓝鲸深海歌声", album: "自然万物大百科 · 真实自然音", src: "https://zyaochen.github.io/xiangxiang-encyclopedia/assets/audio/blue-whale.mp3" },
+    { title: "🌿 夏夜温柔蝉鸣", album: "自然万物大百科 · 真实自然音", src: "https://zyaochen.github.io/xiangxiang-encyclopedia/assets/audio/cicada.mp3" },
+    { title: "🐸 池塘小青蛙晚安曲", album: "自然万物大百科 · 真实自然音", src: "https://zyaochen.github.io/xiangxiang-encyclopedia/assets/audio/chinese-edible-frog.mp3" },
+  ];
+
+  function initBedtimeRadio() {
+    const trackWrap = document.getElementById("xx-radio-tracks");
+    const nowEl = document.getElementById("xx-radio-now");
+    const subEl = document.getElementById("xx-radio-sub");
+    const btnPlay = document.getElementById("xx-radio-play");
+    const btnPrev = document.getElementById("xx-radio-prev");
+    const btnNext = document.getElementById("xx-radio-next");
+    const selTimer = document.getElementById("xx-radio-timer");
+    const btnBlackout = document.getElementById("xx-radio-blackout");
+    const blackout = document.getElementById("xx-blackout");
+    const boTitle = document.getElementById("xx-bo-title");
+    const boSub = document.getElementById("xx-bo-sub");
+    const boWake = document.getElementById("xx-bo-wake");
+    if (!trackWrap || !btnPlay) return;
+
+    const player = new Audio();
+    player.preload = "none";
+    let idx = 0;
+    let playing = false;
+    let stopAt = 0;
+    let tickId = null;
+
+    function renderTracks() {
+      trackWrap.innerHTML = "";
+      BEDTIME_TRACKS.forEach((tr, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "radio-track-btn" + (i === idx && playing ? " playing" : "");
+        b.innerHTML = `<span>${tr.title}</span><small>${tr.album}</small>`;
+        b.addEventListener("click", () => startTrack(i));
+        trackWrap.appendChild(b);
+      });
+    }
+
+    function syncMeta() {
+      const tr = BEDTIME_TRACKS[idx];
+      if (nowEl) nowEl.textContent = playing ? `🔊 正在播放：${tr.title}` : `🌙 已暂停：${tr.title}`;
+      if (boTitle) boTitle.textContent = playing ? tr.title : "🌙 睡前电台已暂停";
+      btnPlay.textContent = playing ? "⏸ 暂停" : "▶ 开始连播";
+      if (window.XXCore) {
+        window.XXCore.setMediaSession({
+          title: tr.title,
+          artist: "想想的睡前熄屏电台",
+          album: tr.album,
+          onPlay: () => resumeRadio(),
+          onPause: () => pauseRadio(),
+          onPrev: () => startTrack((idx - 1 + BEDTIME_TRACKS.length) % BEDTIME_TRACKS.length),
+          onNext: () => startTrack((idx + 1) % BEDTIME_TRACKS.length),
+        });
+      }
+      renderTracks();
+    }
+
+    function armTimer() {
+      const mins = Number(selTimer ? selTimer.value : 0) || 0;
+      stopAt = mins > 0 ? Date.now() + mins * 60 * 1000 : 0;
+      if (tickId) clearInterval(tickId);
+      if (stopAt > 0) {
+        tickId = setInterval(() => {
+          if (!playing || !stopAt) return;
+          const left = stopAt - Date.now();
+          if (left <= 0) {
+            pauseRadio();
+            if (subEl) subEl.textContent = "🌙 定时已到，电台已温柔淡出停播，祝想想好梦！";
+            if (boSub) boSub.textContent = "定时已到，祝想想晚安好梦";
+            return;
+          }
+          if (left < 15000) {
+            player.volume = Math.max(0.05, (left / 15000) * 0.85);
+          } else {
+            player.volume = 0.85;
+          }
+          const m = Math.ceil(left / 60000);
+          const msg = `⏱ 约 ${m} 分钟后温柔淡出停播 · 支持锁屏切歌`;
+          if (subEl) subEl.textContent = msg;
+          if (boSub) boSub.textContent = msg;
+        }, 1000);
+      } else if (subEl) {
+        subEl.textContent = "支持手机/iPad 锁屏切歌与暂停 · 循环播放 11 首晚安音频";
+      }
+    }
+
+    function startTrack(nextIdx) {
+      idx = (nextIdx + BEDTIME_TRACKS.length) % BEDTIME_TRACKS.length;
+      player.src = BEDTIME_TRACKS[idx].src;
+      player.volume = 0.85;
+      playing = true;
+      armTimer();
+      player.play().catch(() => {
+        playing = false;
+        syncMeta();
+      });
+      syncMeta();
+    }
+
+    function resumeRadio() {
+      if (!player.src) {
+        startTrack(idx);
+        return;
+      }
+      playing = true;
+      player.volume = 0.85;
+      armTimer();
+      player.play().catch(() => {});
+      syncMeta();
+    }
+
+    function pauseRadio() {
+      playing = false;
+      player.pause();
+      if (tickId) {
+        clearInterval(tickId);
+        tickId = null;
+      }
+      syncMeta();
+    }
+
+    player.addEventListener("ended", () => {
+      if (playing) startTrack(idx + 1);
+    });
+    btnPlay.addEventListener("click", () => (playing ? pauseRadio() : resumeRadio()));
+    btnPrev?.addEventListener("click", () => startTrack(idx - 1));
+    btnNext?.addEventListener("click", () => startTrack(idx + 1));
+    selTimer?.addEventListener("change", () => {
+      if (playing) armTimer();
+    });
+    btnBlackout?.addEventListener("click", () => {
+      if (!playing) startTrack(idx);
+      blackout?.classList.add("open");
+      blackout?.setAttribute("aria-hidden", "false");
+    });
+    boWake?.addEventListener("click", () => {
+      blackout?.classList.remove("open");
+      blackout?.setAttribute("aria-hidden", "true");
+    });
+    renderTracks();
+  }
+
+  // ---------- Unified 6-Museum Family Passport & Full Backup ----------
+  function renderFamilyPassport() {
+    const grid = document.getElementById("xx-passport-grid");
+    const eyeEl = document.getElementById("xx-passport-eye");
+    const statusEl = document.getElementById("xx-passport-status");
+    const btnExport = document.getElementById("xx-btn-export-all");
+    const inputImport = document.getElementById("xx-input-import-all");
+    if (!grid || !window.XXCore) return;
+
+    function refresh() {
+      const data = window.XXCore.readAllPassports();
+      if (eyeEl) {
+        eyeEl.textContent = `👀 今日全六馆累计用屏 ${data.todayEyeMin} 分钟 · 首页小星星 ${data.hub.stars} 颗 · 今日习惯 ${data.hub.habitsToday}/7`;
+      }
+      grid.innerHTML = data.museums
+        .map(
+          (m) => `
+          <a class="passport-tile" href="${m.url}">
+            <strong>${m.name}</strong>
+            <span>${m.summary}</span>
+          </a>`
+        )
+        .join("");
+    }
+    refresh();
+
+    btnExport?.addEventListener("click", async () => {
+      try {
+        const res = await window.XXCore.exportFamilyBackup();
+        if (statusEl) {
+          statusEl.textContent = `✓ 已导出全六馆完整备份（${res.lsKeys} 份成长记录 + ${res.photoCount} 张实拍照片），妥善保存即可跨设备恢复！`;
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `⚠️ 导出失败：${e.message || e}`;
+      }
+    });
+
+    inputImport?.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const res = await window.XXCore.importFamilyBackup(file);
+        if (statusEl) {
+          statusEl.textContent = `✓ 恢复成功（已写回 ${res.lsCount} 份成长记录与 ${res.photoCount} 张照片），正在刷新视图…`;
+        }
+        setTimeout(() => location.reload(), 700);
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `⚠️ 导入失败：${e.message || e}`;
+      } finally {
+        inputImport.value = "";
+      }
+    });
+  }
+
   // ---------- Boot ----------
   const scoreEl = document.getElementById("star-score");
   if (scoreEl) scoreEl.textContent = String(pref.score || 0);
@@ -956,4 +1179,34 @@
   setStage(pref.stage || "k1");
   renderEnLadder("tpr");
   renderHabits();
+  initBedtimeRadio();
+  renderFamilyPassport();
+
+  if (window.XXCore) {
+    window.XXCore.startEyeTimer({
+      pillContainer: document.querySelector(".controls"),
+      tip: "抱想想看看窗外远处 20 秒，或切到「🌙 跨馆睡前熄屏电台」闭眼听吧。",
+    });
+    window.XXCore.initKidMode({
+      container: document.querySelector(".controls"),
+    });
+    window.XXCore.onSharedChange((sh) => {
+      let changed = false;
+      if (sh.theme !== pref.theme) {
+        pref.theme = sh.theme;
+        changed = true;
+      }
+      if (sh.font !== pref.font) {
+        pref.font = sh.font;
+        changed = true;
+      }
+      if (changed) applyThemeAndFont();
+    });
+  }
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();

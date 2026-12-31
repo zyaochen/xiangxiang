@@ -6,7 +6,10 @@
   <title>想想的 3–6 岁成长游乐场 · 幼儿交互游戏、有声绘本与父母知识库</title>
   <meta name="description" content="献给想想的 3–6 岁零广告亲子交互游乐场：点一点互动小绘本、数感闯关、看图练表达、安全好习惯小剧场、有声双语故事与六大主题游乐场；底部附爸爸妈妈的六馆折叠电子书知识库与小/中/大班 3 年学前路线图。">
   <meta name="theme-color" content="#C85A32">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23FAF6EE'/><text x='32' y='44' text-anchor='middle' font-size='36'>🎠</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/xx_core.css">
   <style>
     :root {
       --bg: #FAF6EE;
@@ -599,6 +602,103 @@
       text-underline-offset: 2px;
     }
     .footer-links a:hover { color: var(--ink); }
+    /* Bedtime cross-museum radio & unified family passport */
+    .radio-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 1.15rem 1.3rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+    }
+    .radio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .radio-now {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .radio-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .radio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .radio-tracks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.5rem;
+    }
+    .radio-track-btn {
+      text-align: left;
+      font: inherit;
+      font-size: 0.82rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .radio-track-btn:hover { border-color: var(--accent); }
+    .radio-track-btn.playing {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+    .radio-track-btn small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    .passport-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.4rem;
+    }
+    .passport-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.65rem;
+    }
+    .passport-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+    .passport-tile:hover { border-color: var(--accent); }
+    .passport-tile strong { font-size: 0.88rem; }
+    .passport-tile span { font-size: 0.78rem; color: var(--muted); }
+    .passport-status { font-size: 0.8rem; color: var(--ok); margin-top: 0.6rem; min-height: 1.1rem; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -843,6 +943,34 @@
       </article>
     </section>
 
+    <!-- Cross-Museum Bedtime Screen-Off Radio -->
+    <div class="sec-head" id="bedtime-radio">
+      <h2>🌙 跨馆睡前熄屏电台（支持锁屏播放 · 定时自动淡出）</h2>
+      <span>串联双语晚安绘本 + 古典催眠乐 + 真实自然白噪音，不看屏幕也能听</span>
+    </div>
+    <section class="radio-panel" aria-label="跨馆睡前熄屏电台">
+      <div class="radio-top">
+        <div>
+          <div class="radio-now" id="xx-radio-now">🌙 点「▶ 开始睡前连播」，今晚先听温柔晚安曲</div>
+          <div class="radio-sub" id="xx-radio-sub">支持手机/iPad 锁屏切歌与暂停 · 定时结束前 15 秒平滑淡出</div>
+        </div>
+        <div class="radio-controls">
+          <button type="button" class="btn-main" id="xx-radio-play">▶ 开始连播</button>
+          <button type="button" class="ctrl-btn" id="xx-radio-prev">⏮ 上一首</button>
+          <button type="button" class="ctrl-btn" id="xx-radio-next">⏭ 下一首</button>
+          <select id="xx-radio-timer" class="ctrl-btn" aria-label="定时关闭">
+            <option value="0">⏱ 不定时</option>
+            <option value="10">⏱ 10 分钟后停</option>
+            <option value="15" selected>⏱ 15 分钟后停</option>
+            <option value="20">⏱ 20 分钟后停</option>
+            <option value="30">⏱ 30 分钟后停</option>
+          </select>
+          <button type="button" class="ctrl-btn" id="xx-radio-blackout">🌑 熄屏护眼</button>
+        </div>
+      </div>
+      <div class="radio-tracks" id="xx-radio-tracks"></div>
+    </section>
+
     <!-- English Listening Media Ladder -->
     <div class="sec-head">
       <h2>🎧 英语磨耳朵阶梯片单（兴趣第一 · 尊重语言静默期）</h2>
@@ -861,12 +989,34 @@
     <!-- ================================================================ -->
     <!-- PARENT KNOWLEDGE BASE (Strictly Separated Below the Kid Stage)   -->
     <!-- ================================================================ -->
-    <section class="parents-zone" id="parents-kb" aria-label="给爸爸妈妈的家庭知识库">
+    <section class="parents-zone xx-parent-only" id="parents-kb" aria-label="给爸爸妈妈的家庭知识库">
       <div class="parents-banner">
-        <strong>📚 给爸爸妈妈的家庭知识库（电子书 · 3 年学前路线图 · A4 无屏打印）</strong>
+        <strong>📚 给爸爸妈妈的家庭知识库（全馆护照备份 · 电子书 · 3 年路线图 · A4 无屏打印）</strong>
         <p>
-          下面区域专为<strong>父母备课、查方法、打纸质卡</strong>设计——6 座电子书均已完成默认折叠瘦身，打开先看 30 秒速查与口播，深度原理和典故按需展开，不给孩子直接刷长文。
+          下面区域专为<strong>父母备课、查方法、打纸质卡与全馆备份</strong>设计——开启顶部「👶 宝宝模式」后本区会自动隐藏，不给孩子直接刷长文。
         </p>
+      </div>
+
+      <div class="sec-head" id="family-passport">
+        <h2>🛂 想想的六馆联合护照 &amp; 一键全馆备份</h2>
+        <span id="xx-passport-eye">正在统计今日全六馆累计用屏与点亮记录…</span>
+      </div>
+      <div class="passport-panel">
+        <div class="passport-head">
+          <div>
+            <strong>7 站进度 + 4 馆实拍照片一次打包</strong>
+            <div class="radio-sub">全部数据仅存自家浏览器，换手机 / 换 iPad 时点一次导出即可完整迁移。</div>
+          </div>
+          <div class="radio-controls">
+            <button type="button" class="btn-main" id="xx-btn-export-all">💾 一键导出全六馆备份</button>
+            <label class="ctrl-btn" style="cursor:pointer;">
+              📂 一键恢复全馆备份
+              <input type="file" id="xx-input-import-all" accept="application/json" style="display:none;">
+            </label>
+          </div>
+        </div>
+        <div class="passport-grid" id="xx-passport-grid"></div>
+        <div class="passport-status" id="xx-passport-status" aria-live="polite"></div>
       </div>
 
       <div class="sec-head">
@@ -979,6 +1129,13 @@
     </footer>
   </div>
 
+  <div class="xx-blackout" id="xx-blackout" aria-hidden="true">
+    <div class="xx-bo-title" id="xx-bo-title">🌙 睡前熄屏电台播放中…</div>
+    <div class="xx-bo-sub" id="xx-bo-sub">屏幕已压暗护眼，放心闭上眼睛听故事与音乐</div>
+    <button type="button" class="xx-bo-btn" id="xx-bo-wake">轻点亮屏</button>
+  </div>
+
+  <script src="shared/xx_core.js"></script>
   <script src="hub-games.js"></script>
 </body>
 </html>
