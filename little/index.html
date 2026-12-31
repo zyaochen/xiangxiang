@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>想想的小小绘本</title>
   <meta name="description" content="给两岁半到五岁的想想：九本短短的亲子互动绘本，每页一两句话，点一点有动画和晓晓温柔回应。">
-  <meta name="theme-color" content="#FBF3E6">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="想想启蒙馆">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/xx_core.css">
 </head>
 <body>
   <main id="shelf">
@@ -67,6 +73,7 @@
     // and each page all paint against the same gradient ids.
     document.body.insertAdjacentHTML("afterbegin", SHARED_DEFS);
   </script>
+  <script src="../shared/xx_core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

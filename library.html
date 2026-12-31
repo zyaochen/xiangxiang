@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>全部内容库与父母工具箱 · 想想的启蒙馆</title>
   <meta name="description" content="献给想想的 3–6 岁零广告亲子交互游乐场：点一点互动小绘本、数感闯关、看图练表达、安全好习惯小剧场、有声双语故事与六大主题游乐场；底部附爸爸妈妈的六馆折叠电子书知识库与小/中/大班 3 年学前路线图。">
-  <meta name="theme-color" content="#C85A32">
+  <meta name="theme-color" content="#FAF6EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="想想启蒙馆">
@@ -113,6 +113,19 @@
     .stage-btn.active { background: var(--accent); color: #fff; }
 
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    @media (max-width: 720px) {
+      .topbar { padding: 0.55rem 0.68rem; gap: 0.45rem; }
+      .controls {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.1rem;
+      }
+      .controls::-webkit-scrollbar { display: none; }
+      .controls > * { flex: 0 0 auto; white-space: nowrap; }
+    }
     .ctrl-btn {
       font: inherit;
       font-size: 0.8rem;
@@ -766,7 +779,7 @@
   <div class="shell">
     <nav class="topbar" aria-label="阶段与护眼设置">
       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <a class="ctrl-btn" href="./">← 首页</a>
+        <a class="ctrl-btn xx-lib-back" href="./">← 首页</a>
         <span class="brand-tag">🎠 想想的全部内容库 · 3–6 岁</span>
       </div>
       <div class="stage-switch" role="group" aria-label="选择幼儿园阶段">
