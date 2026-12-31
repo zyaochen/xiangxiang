@@ -5,6 +5,12 @@ const PAPER = {
   goodnight: { turn: [2, 3, 4, 7] },
   peekaboo: { turn: [2, 3, 4, 5, 6], draw: "画一画：小兔这次藏在哪里？" },
   myself: { turn: [2, 3], draw: "画一画：今天我自己做了什么？" },
+  bath: { turn: [] },
+  fruits: { turn: [] },
+  vehicles: { turn: [] },
+  emotions: { turn: [] },
+  seasons: { turn: [] },
+  counting: { turn: [] },
 };
 
 // On paper there is nothing to tap, so a few hints are reworded for the reader.
