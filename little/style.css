@@ -9,13 +9,14 @@ button:focus-visible, a:focus-visible { outline: 4px solid var(--accent); outlin
 svg { display: block; width: 100%; height: auto; }
 
 #shelf { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
-#shelf h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 18px 0 6px; }
-#shelf .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0 0 24px; }
-#books { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-.book { display: block; background: var(--card); border-radius: 28px; overflow: hidden; text-decoration: none; padding-bottom: 18px; border-bottom: 8px solid var(--c); box-shadow: 0 8px 24px rgba(90, 62, 34, 0.1); }
+#shelf h1 { font-family: "Songti SC", "Noto Serif SC", "STSong", "Yuanti SC", serif; font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 16px 0 6px; letter-spacing: 0.01em; }
+#shelf .lead { color: var(--muted); font-size: 1.02rem; line-height: 1.7; margin: 0 0 24px; }
+#books { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+.book { display: block; background: var(--card); border-radius: 24px; overflow: hidden; text-decoration: none; padding-bottom: 16px; border: 1px solid #E8DEC9; border-bottom: 7px solid var(--c); box-shadow: 0 8px 24px rgba(90, 62, 34, 0.08); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.book:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(90, 62, 34, 0.13); }
 .book svg { pointer-events: none; }
-.book strong { display: block; font-size: 1.5rem; padding: 14px 20px 2px; }
-.book span { color: var(--muted); padding: 0 20px; }
+.book strong { display: block; font-family: "Songti SC", "Noto Serif SC", "STSong", "Yuanti SC", serif; font-size: 1.32rem; padding: 14px 18px 3px; }
+.book span { display: block; font-size: 0.88rem; color: var(--muted); padding: 0 18px; }
 .print { margin-top: 30px; color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
 .print h2 { color: var(--ink); font-size: 1.1rem; margin: 0 0 6px; }
 .print p { margin: 0 0 8px; }
