@@ -1,11 +1,13 @@
 // Dual-cache Service Worker for Xiangxiang Hub root (/xiangxiang/).
 // SHELL_CACHE updates cleanly on deploy; MEDIA_CACHE persists offline voice & audio across updates.
-const SHELL_CACHE = "xiangxiang-hub-shell-v1";
+const SHELL_CACHE = "xiangxiang-hub-shell-v2";
 const MEDIA_CACHE = "xiangxiang-hub-media-v1";
 
 const SHELL_URLS = [
   "./",
   "./index.html",
+  "./home-minimal.js",
+  "./library.html",
   "./hub-games.js",
   "./manifest.json",
   "./icon.svg",
@@ -67,7 +69,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for Hub shell so updates arrive immediately while keeping offline fallback.
   event.respondWith(
     fetch(req)
       .then((res) => {

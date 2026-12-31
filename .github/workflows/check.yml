@@ -19,5 +19,5 @@ jobs:
           python-version: "3.12"
       - run: pip install ruff==0.17.6
       - run: ruff check tools && ruff format --check tools
-      - run: for f in hub-games.js sw.js shared/xx_core.js little/*.js print/*.js; do node --check "$f"; done
+      - run: for f in home-minimal.js hub-games.js sw.js shared/xx_core.js little/*.js print/*.js; do node --check "$f"; done
       - run: python tools/build_voice.py --check
